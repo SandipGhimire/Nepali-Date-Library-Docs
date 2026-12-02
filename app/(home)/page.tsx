@@ -11,7 +11,7 @@ import {
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Nepali Date - Bikram Sambat Library & Converter (BS to AD)",
+    absolute: DEFAULT_TITLE,
   },
   description: DEFAULT_DESCRIPTION,
   keywords: SEO_KEYWORDS,
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    title: "Nepali Date - Bikram Sambat Library & Converter (BS to AD)",
+    title: DEFAULT_TITLE,
     description: DEFAULT_DESCRIPTION,
     url: `${SITE_URL}/`,
     siteName: SITE_NAME,
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
         url: `${SITE_URL}/Logo/Dark/Logo.png`,
         width: 1200,
         height: 630,
-        alt: "Nepali Date - Bikram Sambat Multi-language Library",
+        alt: "Nepali Date - Nepali Package Date & Bikram Sambat Library",
       },
     ],
   },
@@ -43,9 +43,14 @@ export const metadata: Metadata = {
 
 const homeFAQs = [
   {
-    question: "What is Nepali Date Library?",
+    question: "What is Nepali Date Library (Nepali Package Date)?",
     answer:
-      "Nepali Date Library is a multi-language ecosystem (NodeJS/TypeScript, Python, and PHP) engineered for working with Nepali (Bikram Sambat / BS) dates. It provides bidirectional BS-to-AD and AD-to-BS date conversion, calendar arithmetic, Nepal Government fiscal year calculations, and localization.",
+      "Nepali Date Library (hosted at Nepali Package Date / nepali-pkg.date) is a multi-language ecosystem for NodeJS/TypeScript, Python, and PHP engineered for working with Nepali (Bikram Sambat / BS) dates. It provides bidirectional BS-to-AD and AD-to-BS date conversion, extensible custom calendar maps, calendar arithmetic, Nepal Government fiscal year calculations, and Devanagari localization.",
+  },
+  {
+    question: "Can I extend NepaliDate with custom calendar maps?",
+    answer:
+      "Yes. You can subclass NepaliDate in Node.js, Python, or PHP and override the static constants() hook using defineConstants() / NepaliConstants::define() / define_constants() to add future years, adjust month lengths, or customize localized labels.",
   },
   {
     question: "How do I convert Nepali Date (BS) to English Date (AD)?",

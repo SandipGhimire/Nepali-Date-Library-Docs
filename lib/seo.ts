@@ -4,12 +4,19 @@ export const SITE_URL =
 export const SITE_NAME = "Nepali Date Library";
 
 export const DEFAULT_TITLE =
-  "Nepali Date - Bikram Sambat Library & Converter (BS to AD)";
+  "Nepali Date | Nepali Package Date - Bikram Sambat Library & Converter (BS to AD)";
 
 export const DEFAULT_DESCRIPTION =
-  "Universal multi-language library for Bikram Sambat (BS) Nepali dates. Bidirectional conversion (BS to AD / AD to BS), accurate calendar math, fiscal year quarter calculations, and Devanagari formatting across NodeJS, Python, and PHP.";
+  "Nepali Date (Nepali Package Date / nepali-pkg.date) is a universal multi-language library and online converter for Bikram Sambat (BS) dates. Bidirectional BS to AD / AD to BS conversion, extensible custom calendar maps, fiscal year quarters, and Devanagari formatting across NodeJS, Python, and PHP.";
 
 export const SEO_KEYWORDS = [
+  // Brand & Core Search Terms
+  "nepali date",
+  "nepali package date",
+  "nepali pkg date",
+  "nepali-pkg.date",
+  "nepali date package",
+  "nepali date pkg",
   // Primary Converter & Calendar Keywords
   "date converter",
   "nepali date converter",
@@ -99,6 +106,7 @@ export function getWebSiteSchema() {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: SITE_NAME,
+    alternateName: ["Nepali Date", "Nepali Package Date", "nepali-pkg.date"],
     url: SITE_URL,
     description: DEFAULT_DESCRIPTION,
     inLanguage: ["en", "ne"],
@@ -123,6 +131,7 @@ export function getSoftwareApplicationSchema() {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     name: SITE_NAME,
+    alternateName: ["Nepali Date", "Nepali Package Date", "nepali-date-library"],
     operatingSystem: "Cross-platform (NodeJS, Python, PHP, Browser)",
     applicationCategory: "DeveloperApplication",
     offers: {
