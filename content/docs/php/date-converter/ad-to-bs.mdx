@@ -19,7 +19,7 @@ use function NepaliDateLibrary\ADtoBS;
 ## Signature
 
 ```php
-function ADtoBS(string $adDate): string;
+function ADtoBS(string $adDate, string $dateClass = NepaliDate::class): string;
 ```
 
 ---
@@ -29,6 +29,7 @@ function ADtoBS(string $adDate): string;
 | Parameter | Type | Required | Description |
 | :--- | :--- | :---: | :--- |
 | `$adDate` | `string` | Yes | Gregorian date string formatted strictly as `YYYY-MM-DD`. |
+| `$dateClass` | `class-string<NepaliDate>` | No | Optional `NepaliDate` subclass whose custom calendar data should be used. Defaults to `NepaliDate::class`. |
 
 ---
 

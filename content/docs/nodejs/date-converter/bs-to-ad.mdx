@@ -23,7 +23,10 @@ const { BStoAD } = require("nepali-date-library");
 ## Signature
 
 ```typescript
-function BStoAD(bsDate: string): string;
+function BStoAD(
+  bsDate: string,
+  DateClass?: typeof NepaliDate
+): string;
 ```
 
 ---
@@ -33,6 +36,7 @@ function BStoAD(bsDate: string): string;
 | Parameter | Type | Required | Description |
 | :--- | :--- | :---: | :--- |
 | `bsDate` | `string` | Yes | Bikram Sambat date string formatted strictly as `YYYY-MM-DD`. |
+| `DateClass` | `typeof NepaliDate` | No | Optional `NepaliDate` subclass whose custom calendar data should be used. Defaults to `NepaliDate`. |
 
 ---
 
@@ -105,4 +109,5 @@ function prepareUserForStorage(input: UserRegistrationInput) {
 
 * [`ADtoBS()`](/docs/nodejs/date-converter/ad-to-bs): Reciprocal conversion from AD to BS.
 * [`date.getEnglishDate()`](/docs/nodejs/methods/get-english-date): Method on `NepaliDate` instance returning a JavaScript `Date`.
+* [`Extending NepaliDate`](/docs/nodejs/class/extending): Supplying a custom `NepaliDate` subclass to `BStoAD()`.
 

@@ -108,7 +108,9 @@ echo $bs->getFiscalYear(); // 2081/82
 - [Installation](https://nepali-pkg.date/docs/installation): Install Nepali Date Library in your project using your preferred package manager across Node.js, Python, or PHP.
 - [Overview (NodeJS)](https://nepali-pkg.date/docs/nodejs): [NodeJS] Complete documentation and feature guide for the Nepali Date Library in Node.js and TypeScript applications. Official API reference and code examples for NodeJS / TypeScript.
 - [new NepaliDate() (NodeJS)](https://nepali-pkg.date/docs/nodejs/class/constructor): [NodeJS] Constructor overloads and initialization options for creating NepaliDate instances in Node.js and TypeScript. Official API reference and code examples for NodeJS / TypeScript.
+- [Extending NepaliDate (NodeJS)](https://nepali-pkg.date/docs/nodejs/class/extending): [NodeJS] Subclass NepaliDate to plug in custom calendar tables, epochs, or localized month, weekday, and numeral labels. Official API reference and code examples for NodeJS / TypeScript.
 - [Instance Properties (NodeJS)](https://nepali-pkg.date/docs/nodejs/class/properties): [NodeJS] Reference for public instance properties available on every NepaliDate object including year, month, day, and underlying timestamp. Official API reference and code examples for NodeJS / TypeScript.
+- [Custom Constants (NodeJS)](https://nepali-pkg.date/docs/nodejs/constants/custom-constants): [NodeJS] Helpers and bundled constants for building and validating pluggable calendar definitions in Node.js and TypeScript. Official API reference and code examples for NodeJS / TypeScript.
 - [MONTH_EN (NodeJS)](https://nepali-pkg.date/docs/nodejs/constants/month-en): [NodeJS] Array containing standard romanized English names of all twelve Bikram Sambat calendar months. Official API reference and code examples for NodeJS / TypeScript.
 - [MONTH_NP (NodeJS)](https://nepali-pkg.date/docs/nodejs/constants/month-np): [NodeJS] Array containing official Devanagari Nepali names of all twelve Bikram Sambat calendar months. Official API reference and code examples for NodeJS / TypeScript.
 - [MONTH_SHORT_EN (NodeJS)](https://nepali-pkg.date/docs/nodejs/constants/month-short-en): [NodeJS] Array containing three letter abbreviated English names for all twelve Bikram Sambat months. Official API reference and code examples for NodeJS / TypeScript.
@@ -180,11 +182,13 @@ echo $bs->getFiscalYear(); // 2081/82
 - [Project Overview](https://nepali-pkg.date/docs/overview): Comprehensive overview of the Nepali Date Library multi-language ecosystem, live package metrics, architecture, and developer profile.
 - [Overview (PHP)](https://nepali-pkg.date/docs/php): [PHP] Complete documentation and feature guide for the Nepali Date Library in PHP applications. Official API reference and code examples for PHP.
 - [new NepaliDate() (PHP)](https://nepali-pkg.date/docs/php/class/constructor): [PHP] Constructor overloads and initialization options for creating NepaliDate instances in PHP. Official API reference and code examples for PHP.
+- [Extending NepaliDate (PHP)](https://nepali-pkg.date/docs/php/class/extending): [PHP] Subclass NepaliDate in PHP to plug in custom calendar tables, epochs, or localized month, weekday, and numeral labels. Official API reference and code examples for PHP.
 - [Instance Properties & Getters (PHP)](https://nepali-pkg.date/docs/php/class/properties): [PHP] Guide to property encapsulation and public getters available on every NepaliDate instance in PHP. Official API reference and code examples for PHP.
 - [Constants::$MONTH_EN (PHP)](https://nepali-pkg.date/docs/php/constants/month-en): [PHP] Array containing standard romanized English names of all twelve Bikram Sambat calendar months. Official API reference and code examples for PHP.
 - [Constants::$MONTH_NP (PHP)](https://nepali-pkg.date/docs/php/constants/month-np): [PHP] Array containing official Devanagari Nepali names of all twelve Bikram Sambat calendar months. Official API reference and code examples for PHP.
 - [Constants::$MONTH_SHORT_EN (PHP)](https://nepali-pkg.date/docs/php/constants/month-short-en): [PHP] Array containing three letter abbreviated English names for all twelve Bikram Sambat months. Official API reference and code examples for PHP.
 - [Constants::$MONTH_SHORT_NP (PHP)](https://nepali-pkg.date/docs/php/constants/month-short-np): [PHP] Array containing abbreviated Devanagari Nepali names for all twelve Bikram Sambat calendar months. Official API reference and code examples for PHP.
+- [NepaliConstants (PHP)](https://nepali-pkg.date/docs/php/constants/nepali-constants): [PHP] Helper class for defining and validating pluggable calendar definitions in PHP. Official API reference and code examples for PHP.
 - [Constants::$NEPALI_DATE_MAP (PHP)](https://nepali-pkg.date/docs/php/constants/nepali-date-map): [PHP] Historical calendar mapping table storing verified day counts for every Bikram Sambat month between 1976 and 2100 BS. Official API reference and code examples for PHP.
 - [Constants::$NUMBER_NP (PHP)](https://nepali-pkg.date/docs/php/constants/number-np): [PHP] Array containing Devanagari numeral glyphs for digits zero through nine used for Nepali number localization. Official API reference and code examples for PHP.
 - [Constants::$WEEK_EN (PHP)](https://nepali-pkg.date/docs/php/constants/week-en): [PHP] Array containing full English names for all seven days of the week starting from Sunday. Official API reference and code examples for PHP.
@@ -250,7 +254,9 @@ echo $bs->getFiscalYear(); // 2081/82
 - [NepaliDate::minimum() (PHP)](https://nepali-pkg.date/docs/php/static/minimum): [PHP] Static method returning the minimum supported date boundary for the NepaliDate calendar engine. Official API reference and code examples for PHP.
 - [Overview (PYTHON)](https://nepali-pkg.date/docs/python): [PYTHON] Complete documentation and feature guide for the Nepali Date Library in Python applications. Official API reference and code examples for Python.
 - [NepaliDate() (PYTHON)](https://nepali-pkg.date/docs/python/class/constructor): [PYTHON] Constructor overloads and initialization options for creating NepaliDate instances in Python. Official API reference and code examples for Python.
+- [Extending NepaliDate (PYTHON)](https://nepali-pkg.date/docs/python/class/extending): [PYTHON] Subclass NepaliDate in Python to plug in custom calendar tables, epochs, or localized month, weekday, and numeral labels. Official API reference and code examples for Python.
 - [Instance Properties (PYTHON)](https://nepali-pkg.date/docs/python/class/properties): [PYTHON] Reference for public instance properties available on every NepaliDate object including year, month, day, and underlying timestamp. Official API reference and code examples for Python.
+- [Custom Constants (PYTHON)](https://nepali-pkg.date/docs/python/constants/custom-constants): [PYTHON] Helpers and bundled constants for building and validating pluggable calendar definitions in Python. Official API reference and code examples for Python.
 - [month_en (PYTHON)](https://nepali-pkg.date/docs/python/constants/month-en): [PYTHON] Array containing standard romanized English names of all twelve Bikram Sambat calendar months. Official API reference and code examples for Python.
 - [month_np (PYTHON)](https://nepali-pkg.date/docs/python/constants/month-np): [PYTHON] Array containing official Devanagari Nepali names of all twelve Bikram Sambat calendar months. Official API reference and code examples for Python.
 - [month_short_en (PYTHON)](https://nepali-pkg.date/docs/python/constants/month-short-en): [PYTHON] Array containing three letter abbreviated English names for all twelve Bikram Sambat months. Official API reference and code examples for Python.
@@ -709,6 +715,83 @@ console.log(date.format("yyyy mmmm dd, dddd"));
 
 ---
 
+## 6. Extending `NepaliDate` with Custom Calendar Data
+
+Subclass `NepaliDate` to add future BS years (such as `2101`), adjust month lengths, or customize localized labels. Static helpers and `ADtoBS` / `BStoAD` converters automatically respect your subclass.
+
+### Node.js / TypeScript
+```typescript
+import { NepaliDate, BUNDLED_CONSTANTS, defineConstants, ADtoBS } from "nepali-date-library";
+
+const MY_CALENDAR = defineConstants({
+  dateMap: [
+    ...BUNDLED_CONSTANTS.dateMap,
+    { year: 2101, days: [31, 32, 31, 32, 31, 30, 30, 30, 29, 29, 30, 31] },
+  ],
+});
+
+class MyNepaliDate extends NepaliDate {
+  protected static override constants() {
+    return MY_CALENDAR;
+  }
+}
+
+console.log(new MyNepaliDate(2101, 0, 1).format("YYYY-MM-DD")); // "2101-01-01"
+console.log(MyNepaliDate.isValid(2101, 0, 1)); // true
+console.log(ADtoBS("2044-04-13", MyNepaliDate)); // "2101-01-01"
+```
+
+### PHP
+```php
+use NepaliDateLibrary\Helper\Constants;
+use NepaliDateLibrary\Helper\NepaliConstants;
+use NepaliDateLibrary\NepaliDate;
+use function NepaliDateLibrary\ADtoBS;
+
+class MyNepaliDate extends NepaliDate
+{
+    private static ?NepaliConstants $calendar = null;
+
+    protected static function constants(): NepaliConstants
+    {
+        return self::$calendar ??= NepaliConstants::define([
+            'dateMap' => array_merge(Constants::$NEPALI_DATE_MAP, [
+                ['year' => 2101, 'days' => [31, 32, 31, 32, 31, 30, 30, 30, 29, 29, 30, 31]],
+            ]),
+        ]);
+    }
+}
+
+echo (new MyNepaliDate(2101, 0, 1))->format('YYYY-MM-DD'); // "2101-01-01"
+var_dump(MyNepaliDate::isValid(2101, 0, 1)); // true
+echo ADtoBS('2044-04-13', MyNepaliDate::class); // "2101-01-01"
+```
+
+### Python
+```python
+from nepali_date_library import ADtoBS, BUNDLED_CONSTANTS, NepaliDate, define_constants
+
+MY_CALENDAR = define_constants({
+    "dateMap": [
+        *BUNDLED_CONSTANTS["dateMap"],
+        {"year": 2101, "days": [31, 32, 31, 32, 31, 30, 30, 30, 29, 29, 30, 31]},
+    ],
+})
+
+
+class MyNepaliDate(NepaliDate):
+    @classmethod
+    def constants(cls):
+        return MY_CALENDAR
+
+
+print(MyNepaliDate(2101, 0, 1).format("YYYY-MM-DD"))  # "2101-01-01"
+print(MyNepaliDate.is_valid(2101, 0, 1))  # True
+print(ADtoBS("2044-04-13", MyNepaliDate))  # "2101-01-01"
+```
+
+---
+
 ## Page: Installation (/docs/installation)
 Description: Install Nepali Date Library in your project using your preferred package manager across Node.js, Python, or PHP.
 
@@ -924,6 +1007,7 @@ const ad = BStoAD("2081-07-30"); // "2024-11-15"
 - **Strict TypeScript Types**: Fully typed with comprehensive IntelliSense and autocomplete.
 - **Zero Runtime Dependencies**: Ultra-lightweight footprint suitable for Node.js, React, Next.js, and edge workers.
 - **Bidirectional Conversion**: Accurate conversion between Gregorian (AD) and Bikram Sambat (BS) from 1976 to 2100 BS.
+- **Extensible Calendar Data**: Subclass `NepaliDate` to supply custom `dateMap` entries, epochs, or localized labels via `defineConstants()`.
 - **Date Arithmetic**: Add and subtract days, months, and years with accurate month-day boundary clamping.
 - **Fiscal Year Engine**: Built-in calculation for Nepali fiscal years (Shrawan to Ashadh) and financial quarters.
 - **Devanagari Localization**: Native formatting with Nepali numerals (`२०८१`), month names (`कार्तिक`), and weekdays (`शुक्रबार`).
@@ -1071,6 +1155,119 @@ const copy = new NepaliDate(parsed);
 
 ---
 
+## Page: Extending NepaliDate (NodeJS) (/docs/nodejs/class/extending)
+Description: [NodeJS] Subclass NepaliDate to plug in custom calendar tables, epochs, or localized month, weekday, and numeral labels. Official API reference and code examples for NodeJS / TypeScript.
+
+The calendar tables used by `NepaliDate` are pluggable. By subclassing `NepaliDate` and overriding the static `constants()` hook, you can add new Bikram Sambat years, adjust month lengths, or customize localized labels without waiting for a library release.
+
+---
+
+## Quick Example
+
+```typescript
+import {
+  NepaliDate,
+  BUNDLED_CONSTANTS,
+  defineConstants,
+  ADtoBS,
+} from "nepali-date-library";
+
+const MY_CALENDAR = defineConstants({
+  // Anything omitted falls back to the bundled calendar data
+  dateMap: [
+    ...BUNDLED_CONSTANTS.dateMap,
+    { year: 2101, days: [31, 32, 31, 32, 31, 30, 30, 30, 29, 29, 30, 31] },
+  ],
+});
+
+class MyNepaliDate extends NepaliDate {
+  protected static override constants() {
+    return MY_CALENDAR; // Return the same object every time
+  }
+}
+
+const date = new MyNepaliDate(2101, 0, 1);
+console.log(date.format("YYYY-MM-DD")); // "2101-01-01"
+
+// Static helpers automatically follow your subclass
+console.log(MyNepaliDate.isValid(2101, 0, 1)); // true
+
+// Converters accept your subclass as an optional second argument
+console.log(ADtoBS("2044-04-13", MyNepaliDate)); // "2101-01-01"
+```
+
+---
+
+## Class Hooks
+
+### `protected static constants(): NepaliConstants`
+
+Override this method in your subclass to return a `NepaliConstants` object (typically built with [`defineConstants()`](/docs/nodejs/constants/custom-constants)).
+
+> [!IMPORTANT]
+> Return the **same object reference** on every call to `constants()`. `NepaliDate` validates and snapshots your constants on first use and caches the processed table per class. Later mutations to the returned object are ignored; to change the calendar, return a different object or create a separate subclass.
+
+### `public static getConstants(): ProcessedNepaliConstants`
+
+Returns the validated, processed, and frozen constants used by `NepaliDate` or your subclass (with `totalDays` and `daysTillNow` computed for every `dateMap` entry).
+
+```typescript
+const constants = MyNepaliDate.getConstants();
+console.log(constants.dateMap[constants.dateMap.length - 1].year); // 2101
+```
+
+---
+
+## Overrideable Fields
+
+`defineConstants(overrides)` accepts any subset of the following fields in `NepaliConstants`:
+
+| Field | Type | Default / Constraint |
+| :--- | :--- | :--- |
+| `dateMap` | `NepaliDateMapEntry[]` | Non-empty array of `{ year, days }` with consecutive years and 12 integers (`1`–`32`) per year. |
+| `epoch` | `number` | UTC timestamp (ms) of the first day of `dateMap[0].year`. |
+| `utcOffsetMs` | `number` | UTC offset in milliseconds (default Nepal Time `+05:45` = `20700000`). |
+| `weekEn` | `string[]` | 7 full English weekday names (Sunday to Saturday). |
+| `weekShortEn` | `string[]` | 7 short English weekday names. |
+| `weekNp` | `string[]` | 7 full Nepali weekday names. |
+| `weekShortNp` | `string[]` | 7 short Nepali weekday names. |
+| `monthEn` | `string[]` | 12 full English month names (Baisakh to Chaitra). |
+| `monthShortEn` | `string[]` | 12 short English month names. |
+| `monthNp` | `string[]` | 12 full Nepali month names. |
+| `monthShortNp` | `string[]` | 12 short Nepali month names. |
+| `numberNp` | `string[]` | 10 Nepali digit characters (`0` through `9`). |
+
+---
+
+## TypeScript Types
+
+```typescript
+import type {
+  NepaliConstants,
+  NepaliDateMapEntry,
+  ProcessedDateMapEntry,
+  ProcessedNepaliConstants,
+} from "nepali-date-library";
+```
+
+---
+
+## Important Behavior Notes
+
+* **`BUNDLED_CONSTANTS` is frozen**: Build custom calendars with `defineConstants()` instead of mutating `BUNDLED_CONSTANTS` directly.
+* **Validation happens once**: `NepaliDate` validates consecutive years, 12-month arrays with 1–32 days each, and matching label array lengths on first use.
+* **Static methods & converters**: `MyNepaliDate.isValid()`, `MyNepaliDate.minimum()`, `MyNepaliDate.maximum()`, `MyNepaliDate.getCalendarDays()`, `ADtoBS(ad, MyNepaliDate)`, and `BStoAD(bs, MyNepaliDate)` all use `MyNepaliDate`'s calendar.
+* **Time-dependent helpers**: Methods like `getCurrentFiscalYear()` use today's date, so they throw if today falls outside your custom calendar's range. Pass an explicit year when working with custom historical or future-only ranges.
+
+---
+
+## Related
+
+* [`Custom Constants Helpers`](/docs/nodejs/constants/custom-constants): Reference for `BUNDLED_CONSTANTS`, `defineConstants()`, and `validateConstants()`.
+* [`ADtoBS()`](/docs/nodejs/date-converter/ad-to-bs) & [`BStoAD()`](/docs/nodejs/date-converter/bs-to-ad): Passing your subclass to converter functions.
+
+---
+
 ## Page: Instance Properties (NodeJS) (/docs/nodejs/class/properties)
 Description: [NodeJS] Reference for public instance properties available on every NepaliDate object including year, month, day, and underlying timestamp. Official API reference and code examples for NodeJS / TypeScript.
 
@@ -1127,6 +1324,73 @@ date.setDate(16); // Safely validates days in month and recalculates timestamp
 
 * [`new NepaliDate()`](/docs/nodejs/class/constructor): Instantiating a `NepaliDate` object.
 * [`date.getEnglishDate()`](/docs/nodejs/methods/get-english-date): Retrieve the native JavaScript `Date`.
+
+---
+
+## Page: Custom Constants (NodeJS) (/docs/nodejs/constants/custom-constants)
+Description: [NodeJS] Helpers and bundled constants for building and validating pluggable calendar definitions in Node.js and TypeScript. Official API reference and code examples for NodeJS / TypeScript.
+
+Use `BUNDLED_CONSTANTS`, `defineConstants()`, and `validateConstants()` to construct custom calendar tables for [`NepaliDate` subclasses](/docs/nodejs/class/extending).
+
+---
+
+## Import
+
+```typescript
+import {
+  BUNDLED_CONSTANTS,
+  defineConstants,
+  validateConstants,
+} from "nepali-date-library";
+```
+
+---
+
+## `BUNDLED_CONSTANTS`
+
+A frozen `NepaliConstants` object containing all default calendar tables (`dateMap`, `epoch`, `utcOffsetMs`, month/week names, and `numberNp`). Because it is frozen, spread or clone the fields you want to extend rather than mutating it in place.
+
+---
+
+## `defineConstants(overrides?)`
+
+```typescript
+function defineConstants(
+  overrides?: Partial<NepaliConstants>
+): NepaliConstants;
+```
+
+Merges partial `overrides` on top of `BUNDLED_CONSTANTS` and returns a complete `NepaliConstants` object. Any field you omit falls back to the bundled default.
+
+```typescript
+const CUSTOM = defineConstants({
+  monthEn: [
+    "Baishakh", "Jestha", "Ashadh", "Shrawan",
+    "Bhadra", "Ashwin", "Kartik", "Mangsir",
+    "Poush", "Magh", "Falgun", "Chaitra",
+  ],
+});
+```
+
+---
+
+## `validateConstants(constants)`
+
+```typescript
+function validateConstants(constants: NepaliConstants): void;
+```
+
+Validates a `NepaliConstants` object and throws an `Error` if any constraint is violated:
+- `dateMap` must be non-empty with strictly consecutive integer years and 12 months (`1`–`32` days each).
+- `epoch` and `utcOffsetMs` must be finite numbers.
+- Weekday arrays must have 7 strings; month arrays must have 12 strings; `numberNp` must have 10 strings.
+
+---
+
+## Related
+
+* [`Extending NepaliDate`](/docs/nodejs/class/extending): How to wire custom constants into a `NepaliDate` subclass.
+* [`NEPALI_DATE_MAP`](/docs/nodejs/constants/nepali-date-map): Default 1976–2100 BS calendar table.
 
 ---
 
@@ -1518,6 +1782,7 @@ console.log(`2081 Baisakh has ${baisakhDays} days.`);
 * [`NepaliDate.minimum()`](/docs/nodejs/static/minimum): Lower calendar limit.
 * [`NepaliDate.maximum()`](/docs/nodejs/static/maximum): Upper calendar limit.
 * [`date.daysInMonth()`](/docs/nodejs/methods/days-in-month): Query days in a month.
+* [`Extending NepaliDate`](/docs/nodejs/class/extending): Extending `BUNDLED_CONSTANTS.dateMap` with custom years.
 
 ---
 
@@ -1952,7 +2217,10 @@ const { ADtoBS } = require("nepali-date-library");
 ## Signature
 
 ```typescript
-function ADtoBS(adDate: string): string;
+function ADtoBS(
+  adDate: string,
+  DateClass?: typeof NepaliDate
+): string;
 ```
 
 ---
@@ -1962,6 +2230,7 @@ function ADtoBS(adDate: string): string;
 | Parameter | Type | Required | Description |
 | :--- | :--- | :---: | :--- |
 | `adDate` | `string` | Yes | Gregorian date string formatted strictly as `YYYY-MM-DD`. |
+| `DateClass` | `typeof NepaliDate` | No | Optional `NepaliDate` subclass whose custom calendar data should be used. Defaults to `NepaliDate`. |
 
 ---
 
@@ -2035,6 +2304,7 @@ console.log(safeADtoBS("invalid")); // null
 
 * [`BStoAD()`](/docs/nodejs/date-converter/bs-to-ad): Reciprocal conversion from BS to AD.
 * [`new NepaliDate(date)`](/docs/nodejs/class/constructor): Converting a JavaScript Date object into a full `NepaliDate` instance.
+* [`Extending NepaliDate`](/docs/nodejs/class/extending): Supplying a custom `NepaliDate` subclass to `ADtoBS()`.
 
 ---
 
@@ -2060,7 +2330,10 @@ const { BStoAD } = require("nepali-date-library");
 ## Signature
 
 ```typescript
-function BStoAD(bsDate: string): string;
+function BStoAD(
+  bsDate: string,
+  DateClass?: typeof NepaliDate
+): string;
 ```
 
 ---
@@ -2070,6 +2343,7 @@ function BStoAD(bsDate: string): string;
 | Parameter | Type | Required | Description |
 | :--- | :--- | :---: | :--- |
 | `bsDate` | `string` | Yes | Bikram Sambat date string formatted strictly as `YYYY-MM-DD`. |
+| `DateClass` | `typeof NepaliDate` | No | Optional `NepaliDate` subclass whose custom calendar data should be used. Defaults to `NepaliDate`. |
 
 ---
 
@@ -2142,6 +2416,7 @@ function prepareUserForStorage(input: UserRegistrationInput) {
 
 * [`ADtoBS()`](/docs/nodejs/date-converter/ad-to-bs): Reciprocal conversion from AD to BS.
 * [`date.getEnglishDate()`](/docs/nodejs/methods/get-english-date): Method on `NepaliDate` instance returning a JavaScript `Date`.
+* [`Extending NepaliDate`](/docs/nodejs/class/extending): Supplying a custom `NepaliDate` subclass to `BStoAD()`.
 
 ---
 
@@ -2175,6 +2450,8 @@ The financial year is divided into four 3-month quarters:
 
 > [!NOTE]
 > Notice that **Q4** takes place in the succeeding Bikram Sambat calendar year (Baisakh, Jestha, Ashadh). The library automatically increments the calendar year when calculating Q4 boundaries.
+>
+> When using a [`NepaliDate` subclass](/docs/nodejs/class/extending) with a custom calendar range, time-dependent helpers such as `getCurrentFiscalYear()` use today's date and will throw if today falls outside your custom calendar—pass an explicit year instead.
 
 ---
 
@@ -6227,7 +6504,7 @@ console.log(NepaliDate.getMonthName(0, true, true)); // "बै"
 ## Page: NepaliDate.isValid() (NodeJS) (/docs/nodejs/static/is-valid)
 Description: [NodeJS] Static validation function to verify whether a given year, month, and day combination forms a valid Bikram Sambat date. Official API reference and code examples for NodeJS / TypeScript.
 
-The static `isValid` method verifies whether a specified Bikram Sambat year, month index, and day number represent a real calendar date. It consults verified historical data tables to confirm that the year falls within the supported range of 1976 through 2100 BS and that the day number does not exceed the actual number of days in that specific month.
+The static `isValid` method verifies whether a specified Bikram Sambat year, month index, and day number represent a real calendar date. It consults the class's calendar table (by default the bundled 1976–2100 BS table, or the custom table of any [`NepaliDate` subclass](/docs/nodejs/class/extending)) to confirm that the year falls within range and that the day number does not exceed the actual number of days in that specific month.
 
 ---
 
@@ -6772,6 +7049,7 @@ Native support for Nepal's official fiscal calendar (*Aarthik Barsha*), running 
 | :--- | :---: | :---: | :---: |
 | **Bidirectional AD ↔ BS Conversion** | Yes | Yes | Yes |
 | **Supported Range (1976 – 2100 BS)** | Yes | Yes | Yes |
+| **Extensible Calendar & Custom Maps** | Yes | Yes | Yes |
 | **Date Arithmetic (+/- Days, Months, Years)** | Yes | Yes | Yes |
 | **Custom Format Tokens (`YYYY-MM-DD`, etc.)** | Yes | Yes | Yes |
 | **Nepali Fiscal Year & Quarter Calculation** | Yes | Yes | Yes |
@@ -6889,6 +7167,7 @@ $adDate = BStoAD('2081-07-30');
 | Feature | Support | Description |
 | :--- | :---: | :--- |
 | **Bikram Sambat Calendar Engine** | Yes | Calendar matrix spanning 1976 through 2100 BS, audited and updated annually each Ashwin. |
+| **Extensible Calendar Data** | Yes | Subclass `NepaliDate` to supply custom `dateMap` entries, epochs, or localized labels via `NepaliConstants::define()`. |
 | **Bidirectional AD to BS Conversion** | Yes | Standalone conversion functions and full object instances. |
 | **Date Arithmetic** | Yes | Add and subtract days, months, and years with automatic rollover. |
 | **Fiscal Year Operations** | Yes | Official Nepalese fiscal calendar starting on 1 Shrawan. |
@@ -7010,6 +7289,109 @@ echo $nd->format('YYYY-MM-DD'); // "2081-07-15"
 
 * [`Instance Properties`](/docs/php/class/properties): Getters for calendar coordinates.
 * [`date->set()`](/docs/php/methods/set): Update year, month, and day coordinates simultaneously.
+
+---
+
+## Page: Extending NepaliDate (PHP) (/docs/php/class/extending)
+Description: [PHP] Subclass NepaliDate in PHP to plug in custom calendar tables, epochs, or localized month, weekday, and numeral labels. Official API reference and code examples for PHP.
+
+The calendar tables used by `NepaliDate` are pluggable. By extending `NepaliDateLibrary\NepaliDate` and overriding the static `constants()` hook, you can add new Bikram Sambat years, adjust month lengths, or customize localized labels without waiting for a library release.
+
+---
+
+## Quick Example
+
+```php
+<?php
+
+use NepaliDateLibrary\Helper\Constants;
+use NepaliDateLibrary\Helper\NepaliConstants;
+use NepaliDateLibrary\NepaliDate;
+use function NepaliDateLibrary\ADtoBS;
+
+class MyNepaliDate extends NepaliDate
+{
+    private static ?NepaliConstants $calendar = null;
+
+    protected static function constants(): NepaliConstants
+    {
+        if (self::$calendar === null) {
+            self::$calendar = NepaliConstants::define([
+                // Anything omitted falls back to the bundled calendar data
+                'dateMap' => array_merge(Constants::$NEPALI_DATE_MAP, [
+                    ['year' => 2101, 'days' => [31, 32, 31, 32, 31, 30, 30, 30, 29, 29, 30, 31]],
+                ]),
+            ]);
+        }
+
+        return self::$calendar; // Return the same instance every time
+    }
+}
+
+$date = new MyNepaliDate(2101, 0, 1);
+echo $date->format('YYYY-MM-DD'); // "2101-01-01"
+
+// Static helpers automatically follow your subclass
+var_dump(MyNepaliDate::isValid(2101, 0, 1)); // bool(true)
+
+// Converters accept your class name as an optional second argument
+echo ADtoBS('2044-04-13', MyNepaliDate::class); // "2101-01-01"
+```
+
+---
+
+## Class Hooks
+
+### `protected static function constants(): NepaliConstants`
+
+Override this method in your subclass to return a `NepaliConstants` instance (typically built with [`NepaliConstants::define()`](/docs/php/constants/nepali-constants)).
+
+> [!IMPORTANT]
+> Return the **same `NepaliConstants` instance** on every call to `constants()`. `NepaliDate` validates and snapshots your constants on first use per subclass. Later mutations are ignored; to change the calendar, return a different `NepaliConstants` instance or create a separate subclass.
+
+### `public static function getConstants(): NepaliConstants`
+
+Returns the validated `NepaliConstants` instance used by `NepaliDate` or your subclass.
+
+```php
+$constants = MyNepaliDate::getConstants();
+```
+
+---
+
+## Accepted Override Keys
+
+`NepaliConstants::define(array $overrides = [])` accepts any subset of the following keys (unknown keys throw an `\InvalidArgumentException`):
+
+| Key | Type | Default / Constraint |
+| :--- | :--- | :--- |
+| `dateMap` | `array` | Non-empty list of `['year' => int, 'days' => int[]]` with consecutive years and 12 integers (`1`–`32`) per year. |
+| `epoch` | `int` | UTC timestamp (ms) of the first day of `dateMap[0]['year']`. |
+| `utcOffsetMs` | `int` | UTC offset in milliseconds (default Nepal Time `+05:45` = `20700000`). |
+| `weekEn` | `string[]` | 7 full English weekday names (Sunday to Saturday). |
+| `weekShortEn` | `string[]` | 7 short English weekday names. |
+| `weekNp` | `string[]` | 7 full Nepali weekday names. |
+| `weekShortNp` | `string[]` | 7 short Nepali weekday names. |
+| `monthEn` | `string[]` | 12 full English month names (Baisakh to Chaitra). |
+| `monthShortEn` | `string[]` | 12 short English month names. |
+| `monthNp` | `string[]` | 12 full Nepali month names. |
+| `monthShortNp` | `string[]` | 12 short Nepali month names. |
+| `numberNp` | `string[]` | 10 Nepali digit characters (`0` through `9`). |
+
+---
+
+## Important Behavior Notes
+
+* **Validation happens once**: `NepaliConstants` validates consecutive years, 12-month arrays with 1–32 days each, and matching label array lengths when constructed.
+* **Static methods & converters**: `MyNepaliDate::isValid()`, `MyNepaliDate::minimum()`, `MyNepaliDate::maximum()`, `MyNepaliDate::getCalendarDays()`, `ADtoBS($ad, MyNepaliDate::class)`, and `BStoAD($bs, MyNepaliDate::class)` all use `MyNepaliDate`'s calendar.
+* **Time-dependent helpers**: Methods like `getCurrentFiscalYear()` use today's date, so they throw if today falls outside your custom calendar's range. Pass an explicit year when working with custom historical or future-only ranges.
+
+---
+
+## Related
+
+* [`NepaliConstants`](/docs/php/constants/nepali-constants): Reference for `NepaliConstants::define()` and `NepaliConstants::fromArray()`.
+* [`ADtoBS()`](/docs/php/date-converter/ad-to-bs) & [`BStoAD()`](/docs/php/date-converter/bs-to-ad): Passing your subclass to converter functions.
 
 ---
 
@@ -7360,6 +7742,49 @@ echo Constants::$MONTH_SHORT_NP[$date->getMonth()]; // "का"
 
 * [`Constants::$MONTH_NP`](/docs/php/constants/month-np): Full Devanagari month names.
 * [`Constants::$MONTH_SHORT_EN`](/docs/php/constants/month-short-en): Three letter English month abbreviations.
+
+---
+
+## Page: NepaliConstants (PHP) (/docs/php/constants/nepali-constants)
+Description: [PHP] Helper class for defining and validating pluggable calendar definitions in PHP. Official API reference and code examples for PHP.
+
+`NepaliDateLibrary\Helper\NepaliConstants` holds the validated, processed calendar data used by `NepaliDate` and its subclasses.
+
+---
+
+## Import
+
+```php
+use NepaliDateLibrary\Helper\Constants;
+use NepaliDateLibrary\Helper\NepaliConstants;
+```
+
+---
+
+## `NepaliConstants::define(array $overrides = []): self`
+
+Creates a `NepaliConstants` instance by merging `$overrides` onto the bundled defaults (`Constants::$NEPALI_DATE_MAP`, month/week names, `numberNp`, `epoch`, and `utcOffsetMs`). Unknown keys throw `\InvalidArgumentException`.
+
+```php
+$custom = NepaliConstants::define([
+    'dateMap' => array_merge(Constants::$NEPALI_DATE_MAP, [
+        ['year' => 2101, 'days' => [31, 32, 31, 32, 31, 30, 30, 30, 29, 29, 30, 31]],
+    ]),
+]);
+```
+
+---
+
+## `NepaliConstants::fromArray(array $data): self`
+
+Builds and validates a `NepaliConstants` instance from a complete associative array containing all required calendar fields (without falling back to bundled defaults).
+
+---
+
+## Related
+
+* [`Extending NepaliDate`](/docs/php/class/extending): Wiring `NepaliConstants` into a `NepaliDate` subclass.
+* [`Constants::$NEPALI_DATE_MAP`](/docs/php/constants/nepali-date-map): Default 1976–2100 BS calendar table.
 
 ---
 
@@ -7831,7 +8256,7 @@ use function NepaliDateLibrary\ADtoBS;
 ## Signature
 
 ```php
-function ADtoBS(string $adDate): string;
+function ADtoBS(string $adDate, string $dateClass = NepaliDate::class): string;
 ```
 
 ---
@@ -7841,6 +8266,7 @@ function ADtoBS(string $adDate): string;
 | Parameter | Type | Required | Description |
 | :--- | :--- | :---: | :--- |
 | `$adDate` | `string` | Yes | Gregorian date string formatted strictly as `YYYY-MM-DD`. |
+| `$dateClass` | `class-string<NepaliDate>` | No | Optional `NepaliDate` subclass whose custom calendar data should be used. Defaults to `NepaliDate::class`. |
 
 ---
 
@@ -7911,7 +8337,7 @@ use function NepaliDateLibrary\BStoAD;
 ## Signature
 
 ```php
-function BStoAD(string $bsDate): string;
+function BStoAD(string $bsDate, string $dateClass = NepaliDate::class): string;
 ```
 
 ---
@@ -7921,6 +8347,7 @@ function BStoAD(string $bsDate): string;
 | Parameter | Type | Required | Description |
 | :--- | :--- | :---: | :--- |
 | `$bsDate` | `string` | Yes | Bikram Sambat date string formatted strictly as `YYYY-MM-DD`. |
+| `$dateClass` | `class-string<NepaliDate>` | No | Optional `NepaliDate` subclass whose custom calendar data should be used. Defaults to `NepaliDate::class`. |
 
 ---
 
@@ -8008,6 +8435,9 @@ The financial year in Nepal is divided into four three month trimesters:
 | [`NepaliDate::getFiscalYearQuarter()`](/docs/php/fiscal-year/get-fiscal-year-quarter) | Static | Returns start and end boundaries for any specified quarter and year. |
 | [`NepaliDate::getFiscalYearQuarters()`](/docs/php/fiscal-year/get-fiscal-year-quarters) | Static | Returns boundary dates for all four fiscal trimesters of a given year. |
 | [`Calendar Quarters Guide`](/docs/php/fiscal-year/calendar-quarters) | Guide | Explains standard Bikram Sambat calendar quarters vs fiscal trimesters. |
+
+> [!NOTE]
+> When using a [`NepaliDate` subclass](/docs/php/class/extending) with a custom calendar range, time-dependent helpers such as `getCurrentFiscalYear()` use today's date and will throw if today falls outside your custom calendar—pass an explicit year instead.
 
 ---
 
@@ -11031,7 +11461,7 @@ echo NepaliDate::getMonthName(6, true, true) . PHP_EOL; // "का"
 ## Page: NepaliDate::isValid() (PHP) (/docs/php/static/is-valid)
 Description: [PHP] Static validation function to verify whether a given year, month, and day combination forms a valid Bikram Sambat date. Official API reference and code examples for PHP.
 
-The static `isValid` method verifies whether a specified Bikram Sambat year, month index, and day number represent a real calendar date. It consults verified historical data tables to confirm that the year falls within the supported range of 1976 through 2100 BS and that the day number does not exceed the actual number of days in that specific month.
+The static `isValid` method verifies whether a specified Bikram Sambat year, month index, and day number represent a real calendar date. It consults the class's calendar table (by default the bundled 1976–2100 BS table, or the custom table of any [`NepaliDate` subclass](/docs/php/class/extending)) to confirm that the year falls within range and that the day number does not exceed the actual number of days in that specific month.
 
 ---
 
@@ -11285,6 +11715,7 @@ ad_date = BStoAD("2081-07-30")
 | Feature | Support | Description |
 | :--- | :---: | :--- |
 | **Bikram Sambat Calendar Engine** | Yes | Calendar matrix spanning 1976 through 2100 BS, audited and updated annually each Ashwin. |
+| **Extensible Calendar Data** | Yes | Subclass `NepaliDate` to supply custom `dateMap` entries, epochs, or localized labels via `define_constants()`. |
 | **Bidirectional AD to BS Conversion** | Yes | Standalone conversion functions and full object instances. |
 | **Date Arithmetic** | Yes | Add and subtract days, months, and years with automatic rollover. |
 | **Fiscal Year Operations** | Yes | Official Nepalese fiscal calendar starting on 1 Shrawan. |
@@ -11407,6 +11838,119 @@ print(nd.format("YYYY-MM-DD")) # "2081-07-15"
 
 ---
 
+## Page: Extending NepaliDate (PYTHON) (/docs/python/class/extending)
+Description: [PYTHON] Subclass NepaliDate in Python to plug in custom calendar tables, epochs, or localized month, weekday, and numeral labels. Official API reference and code examples for Python.
+
+The calendar tables used by `NepaliDate` are pluggable. By subclassing `NepaliDate` and overriding the `constants()` classmethod, you can add new Bikram Sambat years, adjust month lengths, or customize localized labels without waiting for a library release.
+
+---
+
+## Quick Example
+
+```python
+from nepali_date_library import (
+    ADtoBS,
+    BUNDLED_CONSTANTS,
+    NepaliDate,
+    define_constants,
+)
+
+MY_CALENDAR = define_constants({
+    # Anything omitted falls back to the bundled calendar data
+    "dateMap": [
+        *BUNDLED_CONSTANTS["dateMap"],
+        {"year": 2101, "days": [31, 32, 31, 32, 31, 30, 30, 30, 29, 29, 30, 31]},
+    ],
+})
+
+
+class MyNepaliDate(NepaliDate):
+    @classmethod
+    def constants(cls):
+        return MY_CALENDAR  # Return the same object every time
+
+
+date = MyNepaliDate(2101, 0, 1)
+print(date.format("YYYY-MM-DD"))  # "2101-01-01"
+
+# Class helpers automatically follow your subclass
+print(MyNepaliDate.is_valid(2101, 0, 1))  # True
+
+# Converters accept your class as an optional second argument
+print(ADtoBS("2044-04-13", MyNepaliDate))  # "2101-01-01"
+```
+
+---
+
+## Class Hooks
+
+### `@classmethod def constants(cls) -> Mapping[str, Any]`
+
+Override this classmethod in your subclass to return a constants mapping (typically built with [`define_constants()`](/docs/python/constants/custom-constants)).
+
+> [!IMPORTANT]
+> Return the **same dict reference** on every call to `constants()`. `NepaliDate` validates and snapshots your constants on first use per subclass. Later edits to your dict are ignored; to change the calendar, return a different dict or create a separate subclass.
+
+### `@classmethod def get_constants(cls) -> ProcessedNepaliConstants`
+
+Returns the validated, processed constants used by `NepaliDate` or your subclass (with `totalDays` and `daysTillNow` computed for every `dateMap` entry).
+
+```python
+constants = MyNepaliDate.get_constants()
+print(constants["dateMap"][-1]["year"])  # 2101
+```
+
+---
+
+## Settable Keys
+
+`define_constants(overrides)` accepts any subset of the following keys (unknown keys raise `ValueError`):
+
+| Key | Type | Default / Constraint |
+| :--- | :--- | :--- |
+| `dateMap` | `Sequence[NepaliDateMapEntry]` | Non-empty sequence of `{"year": int, "days": [...]}` with consecutive years and 12 integers (`1`–`32`) per year. |
+| `epoch` | `int` | UTC timestamp (ms) of the first day of `dateMap[0]["year"]`. |
+| `utcOffsetMs` | `int` | UTC offset in milliseconds (default Nepal Time `+05:45` = `20700000`). |
+| `weekEn` | `Sequence[str]` | 7 full English weekday names (Sunday to Saturday). |
+| `weekShortEn` | `Sequence[str]` | 7 short English weekday names. |
+| `weekNp` | `Sequence[str]` | 7 full Nepali weekday names. |
+| `weekShortNp` | `Sequence[str]` | 7 short Nepali weekday names. |
+| `monthEn` | `Sequence[str]` | 12 full English month names (Baisakh to Chaitra). |
+| `monthShortEn` | `Sequence[str]` | 12 short English month names. |
+| `monthNp` | `Sequence[str]` | 12 full Nepali month names. |
+| `monthShortNp` | `Sequence[str]` | 12 short Nepali month names. |
+| `numberNp` | `Sequence[str]` | 10 Nepali digit characters (`0` through `9`). |
+
+---
+
+## Type Hints
+
+```python
+from nepali_date_library import (
+    NepaliConstants,
+    NepaliDateMapEntry,
+    ProcessedDateMapEntry,
+    ProcessedNepaliConstants,
+)
+```
+
+---
+
+## Important Behavior Notes
+
+* **Validation happens once**: `NepaliDate` validates consecutive years, 12-month sequences with 1–32 days each, and matching label sequence lengths on first use.
+* **Class methods & converters**: `MyNepaliDate.is_valid()`, `MyNepaliDate.minimum()`, `MyNepaliDate.maximum()`, `MyNepaliDate.get_calendar_days()`, `ADtoBS(ad, MyNepaliDate)`, and `BStoAD(bs, MyNepaliDate)` all use `MyNepaliDate`'s calendar.
+* **Time-dependent helpers**: Methods like `current_fiscal_year()` use today's date, so they raise if today falls outside your custom calendar's range. Pass an explicit year when working with custom historical or future-only ranges.
+
+---
+
+## Related
+
+* [`Custom Constants Helpers`](/docs/python/constants/custom-constants): Reference for `BUNDLED_CONSTANTS`, `define_constants()`, and `validate_constants()`.
+* [`ADtoBS()`](/docs/python/date-converter/ad-to-bs) & [`BStoAD()`](/docs/python/date-converter/bs-to-ad): Passing your subclass to converter functions.
+
+---
+
 ## Page: Instance Properties (PYTHON) (/docs/python/class/properties)
 Description: [PYTHON] Reference for public instance properties available on every NepaliDate object including year, month, day, and underlying timestamp. Official API reference and code examples for Python.
 
@@ -11456,6 +12000,73 @@ print(date.get_month_name(date.month)) # "Kartik"
 * [`date.get_year()`](/docs/python/methods/get-year): Getter method for year.
 * [`date.get_month()`](/docs/python/methods/get-month): Getter method for month index.
 * [`date.get_date()`](/docs/python/methods/get-date): Getter method for day of month.
+
+---
+
+## Page: Custom Constants (PYTHON) (/docs/python/constants/custom-constants)
+Description: [PYTHON] Helpers and bundled constants for building and validating pluggable calendar definitions in Python. Official API reference and code examples for Python.
+
+Use `BUNDLED_CONSTANTS`, `define_constants()`, and `validate_constants()` to construct custom calendar tables for [`NepaliDate` subclasses](/docs/python/class/extending).
+
+---
+
+## Import
+
+```python
+from nepali_date_library import (
+    BUNDLED_CONSTANTS,
+    define_constants,
+    validate_constants,
+)
+```
+
+---
+
+## `BUNDLED_CONSTANTS`
+
+A `NepaliConstants` mapping containing all default calendar tables (`dateMap`, `epoch`, `utcOffsetMs`, month/week names, and `numberNp`). Copy or unpack its entries when extending rather than mutating it in place.
+
+---
+
+## `define_constants(overrides=None)`
+
+```python
+def define_constants(
+    overrides: Optional[NepaliConstants] = None,
+) -> NepaliConstants:
+```
+
+Merges `overrides` on top of `BUNDLED_CONSTANTS` and returns a complete `NepaliConstants` dictionary. Any key you omit falls back to the bundled default. Unknown keys raise `ValueError`.
+
+```python
+custom = define_constants({
+    "monthEn": [
+        "Baishakh", "Jestha", "Ashadh", "Shrawan",
+        "Bhadra", "Ashwin", "Kartik", "Mangsir",
+        "Poush", "Magh", "Falgun", "Chaitra",
+    ],
+})
+```
+
+---
+
+## `validate_constants(constants)`
+
+```python
+def validate_constants(constants: Mapping[str, Any]) -> None:
+```
+
+Validates a constants mapping and raises `ValueError` if any constraint is violated:
+- `dateMap` must be non-empty with strictly consecutive integer years and 12 months (`1`–`32` days each).
+- `epoch` and `utcOffsetMs` must be integers.
+- Weekday sequences must have 7 strings; month sequences must have 12 strings; `numberNp` must have 10 strings.
+
+---
+
+## Related
+
+* [`Extending NepaliDate`](/docs/python/class/extending): How to wire custom constants into a `NepaliDate` subclass.
+* [`nepali_date_map`](/docs/python/constants/nepali-date-map): Default 1976–2100 BS calendar table.
 
 ---
 
@@ -12215,7 +12826,10 @@ from nepali_date_library import ADtoBS
 ## Signature
 
 ```python
-def ADtoBS(adDate: str) -> str:
+def ADtoBS(
+    adDate: str,
+    date_class: Optional[Type[NepaliDate]] = None,
+) -> str:
 ```
 
 ---
@@ -12225,6 +12839,7 @@ def ADtoBS(adDate: str) -> str:
 | Parameter | Type | Required | Description |
 | :--- | :--- | :---: | :--- |
 | `adDate` | `str` | Yes | Gregorian date string formatted strictly as `YYYY-MM-DD`. |
+| `date_class` | `Optional[Type[NepaliDate]]` | No | Optional `NepaliDate` subclass whose custom calendar data should be used. Defaults to `NepaliDate`. |
 
 ---
 
@@ -12295,7 +12910,10 @@ from nepali_date_library import BStoAD
 ## Signature
 
 ```python
-def BStoAD(bsDate: str) -> str:
+def BStoAD(
+    bsDate: str,
+    date_class: Optional[Type[NepaliDate]] = None,
+) -> str:
 ```
 
 ---
@@ -12305,6 +12923,7 @@ def BStoAD(bsDate: str) -> str:
 | Parameter | Type | Required | Description |
 | :--- | :--- | :---: | :--- |
 | `bsDate` | `str` | Yes | Bikram Sambat date string formatted strictly as `YYYY-MM-DD`. |
+| `date_class` | `Optional[Type[NepaliDate]]` | No | Optional `NepaliDate` subclass whose custom calendar data should be used. Defaults to `NepaliDate`. |
 
 ---
 
@@ -12394,6 +13013,9 @@ The financial year in Nepal is divided into four three month trimesters:
 | [`NepaliDate.get_fiscal_quarter()`](/docs/python/fiscal-year/get-fiscal-quarter) | Static | Returns start and end boundaries for any specified quarter and year. |
 | [`NepaliDate.get_fiscal_quarters()`](/docs/python/fiscal-year/get-fiscal-quarters) | Static | Returns boundary dates for all four fiscal trimesters of a given year. |
 | [`Calendar Quarters Guide`](/docs/python/fiscal-year/calendar-quarters) | Guide | Explains standard Bikram Sambat calendar quarters vs fiscal trimesters. |
+
+> [!NOTE]
+> When using a [`NepaliDate` subclass](/docs/python/class/extending) with a custom calendar range, time-dependent helpers such as `current_fiscal_year()` use today's date and will raise if today falls outside your custom calendar—pass an explicit year instead.
 
 ---
 
@@ -15416,7 +16038,7 @@ print(NepaliDate.get_month_name(6, short=True, nepali=True)) # "का"
 ## Page: NepaliDate.is_valid() (PYTHON) (/docs/python/static/is-valid)
 Description: [PYTHON] Static validation function to verify whether a given year, month, and day combination forms a valid Bikram Sambat date. Official API reference and code examples for Python.
 
-The static `is_valid` method verifies whether a specified Bikram Sambat year, month index, and day number represent a real calendar date. It consults verified historical data tables to confirm that the year falls within the supported range of 1976 through 2100 BS and that the day number does not exceed the actual number of days in that specific month.
+The static `is_valid` method verifies whether a specified Bikram Sambat year, month index, and day number represent a real calendar date. It consults the class's calendar table (by default the bundled 1976–2100 BS table, or the custom table of any [`NepaliDate` subclass](/docs/python/class/extending)) to confirm that the year falls within range and that the day number does not exceed the actual number of days in that specific month.
 
 ---
 

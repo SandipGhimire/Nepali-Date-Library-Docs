@@ -19,7 +19,10 @@ from nepali_date_library import BStoAD
 ## Signature
 
 ```python
-def BStoAD(bsDate: str) -> str:
+def BStoAD(
+    bsDate: str,
+    date_class: Optional[Type[NepaliDate]] = None,
+) -> str:
 ```
 
 ---
@@ -29,6 +32,7 @@ def BStoAD(bsDate: str) -> str:
 | Parameter | Type | Required | Description |
 | :--- | :--- | :---: | :--- |
 | `bsDate` | `str` | Yes | Bikram Sambat date string formatted strictly as `YYYY-MM-DD`. |
+| `date_class` | `Optional[Type[NepaliDate]]` | No | Optional `NepaliDate` subclass whose custom calendar data should be used. Defaults to `NepaliDate`. |
 
 ---
 

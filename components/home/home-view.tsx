@@ -17,6 +17,7 @@ import {
   FileCode2,
   RefreshCw,
   CalendarDays,
+  Puzzle,
 } from "lucide-react";
 import { GithubStarButton } from "@/components/github-star";
 import { WovenBackground } from "@/components/home/woven-background";
@@ -103,6 +104,14 @@ const features = [
       "Zero runtime bloat. Extremely fast execution and minimal footprint designed for high-concurrency servers and web apps.",
     highlight: "Zero Bloat",
     span: "lg:col-span-1",
+  },
+  {
+    icon: Puzzle,
+    title: "Extensible Class & Custom Calendar Maps",
+    description:
+      "Subclass NepaliDate to plug in your own dateMap years, adjust month lengths, or customize epochs and localized labels—with static helpers and ADtoBS/BStoAD automatically following your subclass.",
+    highlight: "Pluggable Data",
+    span: "lg:col-span-2",
   },
 ];
 

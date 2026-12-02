@@ -31,6 +31,8 @@ The financial year is divided into four 3-month quarters:
 
 > [!NOTE]
 > Notice that **Q4** takes place in the succeeding Bikram Sambat calendar year (Baisakh, Jestha, Ashadh). The library automatically increments the calendar year when calculating Q4 boundaries.
+>
+> When using a [`NepaliDate` subclass](/docs/nodejs/class/extending) with a custom calendar range, time-dependent helpers such as `getCurrentFiscalYear()` use today's date and will throw if today falls outside your custom calendar—pass an explicit year instead.
 
 ---
 

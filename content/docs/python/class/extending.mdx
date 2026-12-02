@@ -1,0 +1,113 @@
+---
+title: Extending NepaliDate
+description: Subclass NepaliDate in Python to plug in custom calendar tables, epochs, or localized month, weekday, and numeral labels.
+icon: Puzzle
+---
+
+The calendar tables used by `NepaliDate` are pluggable. By subclassing `NepaliDate` and overriding the `constants()` classmethod, you can add new Bikram Sambat years, adjust month lengths, or customize localized labels without waiting for a library release.
+
+---
+
+## Quick Example
+
+```python
+from nepali_date_library import (
+    ADtoBS,
+    BUNDLED_CONSTANTS,
+    NepaliDate,
+    define_constants,
+)
+
+MY_CALENDAR = define_constants({
+    # Anything omitted falls back to the bundled calendar data
+    "dateMap": [
+        *BUNDLED_CONSTANTS["dateMap"],
+        {"year": 2101, "days": [31, 32, 31, 32, 31, 30, 30, 30, 29, 29, 30, 31]},
+    ],
+})
+
+
+class MyNepaliDate(NepaliDate):
+    @classmethod
+    def constants(cls):
+        return MY_CALENDAR  # Return the same object every time
+
+
+date = MyNepaliDate(2101, 0, 1)
+print(date.format("YYYY-MM-DD"))  # "2101-01-01"
+
+# Class helpers automatically follow your subclass
+print(MyNepaliDate.is_valid(2101, 0, 1))  # True
+
+# Converters accept your class as an optional second argument
+print(ADtoBS("2044-04-13", MyNepaliDate))  # "2101-01-01"
+```
+
+---
+
+## Class Hooks
+
+### `@classmethod def constants(cls) -> Mapping[str, Any]`
+
+Override this classmethod in your subclass to return a constants mapping (typically built with [`define_constants()`](/docs/python/constants/custom-constants)).
+
+> [!IMPORTANT]
+> Return the **same dict reference** on every call to `constants()`. `NepaliDate` validates and snapshots your constants on first use per subclass. Later edits to your dict are ignored; to change the calendar, return a different dict or create a separate subclass.
+
+### `@classmethod def get_constants(cls) -> ProcessedNepaliConstants`
+
+Returns the validated, processed constants used by `NepaliDate` or your subclass (with `totalDays` and `daysTillNow` computed for every `dateMap` entry).
+
+```python
+constants = MyNepaliDate.get_constants()
+print(constants["dateMap"][-1]["year"])  # 2101
+```
+
+---
+
+## Settable Keys
+
+`define_constants(overrides)` accepts any subset of the following keys (unknown keys raise `ValueError`):
+
+| Key | Type | Default / Constraint |
+| :--- | :--- | :--- |
+| `dateMap` | `Sequence[NepaliDateMapEntry]` | Non-empty sequence of `{"year": int, "days": [...]}` with consecutive years and 12 integers (`1`–`32`) per year. |
+| `epoch` | `int` | UTC timestamp (ms) of the first day of `dateMap[0]["year"]`. |
+| `utcOffsetMs` | `int` | UTC offset in milliseconds (default Nepal Time `+05:45` = `20700000`). |
+| `weekEn` | `Sequence[str]` | 7 full English weekday names (Sunday to Saturday). |
+| `weekShortEn` | `Sequence[str]` | 7 short English weekday names. |
+| `weekNp` | `Sequence[str]` | 7 full Nepali weekday names. |
+| `weekShortNp` | `Sequence[str]` | 7 short Nepali weekday names. |
+| `monthEn` | `Sequence[str]` | 12 full English month names (Baisakh to Chaitra). |
+| `monthShortEn` | `Sequence[str]` | 12 short English month names. |
+| `monthNp` | `Sequence[str]` | 12 full Nepali month names. |
+| `monthShortNp` | `Sequence[str]` | 12 short Nepali month names. |
+| `numberNp` | `Sequence[str]` | 10 Nepali digit characters (`0` through `9`). |
+
+---
+
+## Type Hints
+
+```python
+from nepali_date_library import (
+    NepaliConstants,
+    NepaliDateMapEntry,
+    ProcessedDateMapEntry,
+    ProcessedNepaliConstants,
+)
+```
+
+---
+
+## Important Behavior Notes
+
+* **Validation happens once**: `NepaliDate` validates consecutive years, 12-month sequences with 1–32 days each, and matching label sequence lengths on first use.
+* **Class methods & converters**: `MyNepaliDate.is_valid()`, `MyNepaliDate.minimum()`, `MyNepaliDate.maximum()`, `MyNepaliDate.get_calendar_days()`, `ADtoBS(ad, MyNepaliDate)`, and `BStoAD(bs, MyNepaliDate)` all use `MyNepaliDate`'s calendar.
+* **Time-dependent helpers**: Methods like `current_fiscal_year()` use today's date, so they raise if today falls outside your custom calendar's range. Pass an explicit year when working with custom historical or future-only ranges.
+
+---
+
+## Related
+
+* [`Custom Constants Helpers`](/docs/python/constants/custom-constants): Reference for `BUNDLED_CONSTANTS`, `define_constants()`, and `validate_constants()`.
+* [`ADtoBS()`](/docs/python/date-converter/ad-to-bs) & [`BStoAD()`](/docs/python/date-converter/bs-to-ad): Passing your subclass to converter functions.

@@ -19,7 +19,10 @@ from nepali_date_library import ADtoBS
 ## Signature
 
 ```python
-def ADtoBS(adDate: str) -> str:
+def ADtoBS(
+    adDate: str,
+    date_class: Optional[Type[NepaliDate]] = None,
+) -> str:
 ```
 
 ---
@@ -29,6 +32,7 @@ def ADtoBS(adDate: str) -> str:
 | Parameter | Type | Required | Description |
 | :--- | :--- | :---: | :--- |
 | `adDate` | `str` | Yes | Gregorian date string formatted strictly as `YYYY-MM-DD`. |
+| `date_class` | `Optional[Type[NepaliDate]]` | No | Optional `NepaliDate` subclass whose custom calendar data should be used. Defaults to `NepaliDate`. |
 
 ---
 

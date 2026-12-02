@@ -1,0 +1,67 @@
+---
+title: Custom Constants
+description: Helpers and bundled constants for building and validating pluggable calendar definitions in Node.js and TypeScript.
+icon: Sliders
+---
+
+Use `BUNDLED_CONSTANTS`, `defineConstants()`, and `validateConstants()` to construct custom calendar tables for [`NepaliDate` subclasses](/docs/nodejs/class/extending).
+
+---
+
+## Import
+
+```typescript
+import {
+  BUNDLED_CONSTANTS,
+  defineConstants,
+  validateConstants,
+} from "nepali-date-library";
+```
+
+---
+
+## `BUNDLED_CONSTANTS`
+
+A frozen `NepaliConstants` object containing all default calendar tables (`dateMap`, `epoch`, `utcOffsetMs`, month/week names, and `numberNp`). Because it is frozen, spread or clone the fields you want to extend rather than mutating it in place.
+
+---
+
+## `defineConstants(overrides?)`
+
+```typescript
+function defineConstants(
+  overrides?: Partial<NepaliConstants>
+): NepaliConstants;
+```
+
+Merges partial `overrides` on top of `BUNDLED_CONSTANTS` and returns a complete `NepaliConstants` object. Any field you omit falls back to the bundled default.
+
+```typescript
+const CUSTOM = defineConstants({
+  monthEn: [
+    "Baishakh", "Jestha", "Ashadh", "Shrawan",
+    "Bhadra", "Ashwin", "Kartik", "Mangsir",
+    "Poush", "Magh", "Falgun", "Chaitra",
+  ],
+});
+```
+
+---
+
+## `validateConstants(constants)`
+
+```typescript
+function validateConstants(constants: NepaliConstants): void;
+```
+
+Validates a `NepaliConstants` object and throws an `Error` if any constraint is violated:
+- `dateMap` must be non-empty with strictly consecutive integer years and 12 months (`1`–`32` days each).
+- `epoch` and `utcOffsetMs` must be finite numbers.
+- Weekday arrays must have 7 strings; month arrays must have 12 strings; `numberNp` must have 10 strings.
+
+---
+
+## Related
+
+* [`Extending NepaliDate`](/docs/nodejs/class/extending): How to wire custom constants into a `NepaliDate` subclass.
+* [`NEPALI_DATE_MAP`](/docs/nodejs/constants/nepali-date-map): Default 1976–2100 BS calendar table.

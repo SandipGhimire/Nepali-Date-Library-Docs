@@ -4,7 +4,7 @@ description: Static validation function to verify whether a given year, month, a
 icon: ShieldCheck
 ---
 
-The static `isValid` method verifies whether a specified Bikram Sambat year, month index, and day number represent a real calendar date. It consults verified historical data tables to confirm that the year falls within the supported range of 1976 through 2100 BS and that the day number does not exceed the actual number of days in that specific month.
+The static `isValid` method verifies whether a specified Bikram Sambat year, month index, and day number represent a real calendar date. It consults the class's calendar table (by default the bundled 1976–2100 BS table, or the custom table of any [`NepaliDate` subclass](/docs/nodejs/class/extending)) to confirm that the year falls within range and that the day number does not exceed the actual number of days in that specific month.
 
 ---
 

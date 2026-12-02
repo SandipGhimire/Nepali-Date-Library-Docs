@@ -41,3 +41,6 @@ The financial year in Nepal is divided into four three month trimesters:
 | [`NepaliDate.get_fiscal_quarter()`](/docs/python/fiscal-year/get-fiscal-quarter) | Static | Returns start and end boundaries for any specified quarter and year. |
 | [`NepaliDate.get_fiscal_quarters()`](/docs/python/fiscal-year/get-fiscal-quarters) | Static | Returns boundary dates for all four fiscal trimesters of a given year. |
 | [`Calendar Quarters Guide`](/docs/python/fiscal-year/calendar-quarters) | Guide | Explains standard Bikram Sambat calendar quarters vs fiscal trimesters. |
+
+> [!NOTE]
+> When using a [`NepaliDate` subclass](/docs/python/class/extending) with a custom calendar range, time-dependent helpers such as `current_fiscal_year()` use today's date and will raise if today falls outside your custom calendar—pass an explicit year instead.

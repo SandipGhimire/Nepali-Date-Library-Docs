@@ -23,7 +23,10 @@ const { ADtoBS } = require("nepali-date-library");
 ## Signature
 
 ```typescript
-function ADtoBS(adDate: string): string;
+function ADtoBS(
+  adDate: string,
+  DateClass?: typeof NepaliDate
+): string;
 ```
 
 ---
@@ -33,6 +36,7 @@ function ADtoBS(adDate: string): string;
 | Parameter | Type | Required | Description |
 | :--- | :--- | :---: | :--- |
 | `adDate` | `string` | Yes | Gregorian date string formatted strictly as `YYYY-MM-DD`. |
+| `DateClass` | `typeof NepaliDate` | No | Optional `NepaliDate` subclass whose custom calendar data should be used. Defaults to `NepaliDate`. |
 
 ---
 
@@ -106,4 +110,5 @@ console.log(safeADtoBS("invalid")); // null
 
 * [`BStoAD()`](/docs/nodejs/date-converter/bs-to-ad): Reciprocal conversion from BS to AD.
 * [`new NepaliDate(date)`](/docs/nodejs/class/constructor): Converting a JavaScript Date object into a full `NepaliDate` instance.
+* [`Extending NepaliDate`](/docs/nodejs/class/extending): Supplying a custom `NepaliDate` subclass to `ADtoBS()`.
 

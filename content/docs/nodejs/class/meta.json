@@ -3,6 +3,7 @@
   "icon": "Box",
   "pages": [
     "constructor",
-    "properties"
+    "properties",
+    "extending"
   ]
 }

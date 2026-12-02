@@ -1,0 +1,43 @@
+---
+title: NepaliConstants
+description: Helper class for defining and validating pluggable calendar definitions in PHP.
+icon: Sliders
+---
+
+`NepaliDateLibrary\Helper\NepaliConstants` holds the validated, processed calendar data used by `NepaliDate` and its subclasses.
+
+---
+
+## Import
+
+```php
+use NepaliDateLibrary\Helper\Constants;
+use NepaliDateLibrary\Helper\NepaliConstants;
+```
+
+---
+
+## `NepaliConstants::define(array $overrides = []): self`
+
+Creates a `NepaliConstants` instance by merging `$overrides` onto the bundled defaults (`Constants::$NEPALI_DATE_MAP`, month/week names, `numberNp`, `epoch`, and `utcOffsetMs`). Unknown keys throw `\InvalidArgumentException`.
+
+```php
+$custom = NepaliConstants::define([
+    'dateMap' => array_merge(Constants::$NEPALI_DATE_MAP, [
+        ['year' => 2101, 'days' => [31, 32, 31, 32, 31, 30, 30, 30, 29, 29, 30, 31]],
+    ]),
+]);
+```
+
+---
+
+## `NepaliConstants::fromArray(array $data): self`
+
+Builds and validates a `NepaliConstants` instance from a complete associative array containing all required calendar fields (without falling back to bundled defaults).
+
+---
+
+## Related
+
+* [`Extending NepaliDate`](/docs/php/class/extending): Wiring `NepaliConstants` into a `NepaliDate` subclass.
+* [`Constants::$NEPALI_DATE_MAP`](/docs/php/constants/nepali-date-map): Default 1976–2100 BS calendar table.

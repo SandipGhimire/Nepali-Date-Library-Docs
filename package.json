@@ -16,28 +16,28 @@
   "dependencies": {
     "@base-ui/react": "^1.9.0",
     "@fuma-translate/react": "^1.0.2",
-    "@fumadocs/base-ui": "^16.17.3",
+    "@fumadocs/base-ui": "^16.19.8",
     "class-variance-authority": "^0.7.1",
     "cnfast": "^0.2.0",
-    "fumadocs-core": "^16.17.3",
-    "fumadocs-mdx": "^15.4.7",
-    "fumadocs-ui": "^16.17.3",
-    "lucide-react": "^1.57.0",
+    "fumadocs-core": "^16.19.8",
+    "fumadocs-mdx": "^15.6.4",
+    "fumadocs-ui": "^16.19.8",
+    "lucide-react": "^1.86.0",
     "nepali-date-library": "^1.1.16",
-    "next": "^16.4.1",
+    "next": "^16.4.6",
     "next-themes": "^0.4.6",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "scroll-into-view-if-needed": "^3.1.0"
+    "scroll-into-view-if-needed": "^3.2.1"
   },
   "devDependencies": {
-    "@tailwindcss/postcss": "^4.3.3",
+    "@tailwindcss/postcss": "^4.3.5",
     "@types/mdx": "^2.0.14",
-    "@types/node": "^26.6.5",
-    "@types/react": "^19.3.0",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "prettier": "^3.9.10",
-    "tailwindcss": "^4.3.3",
+    "prettier": "^3.10.1",
+    "tailwindcss": "^4.3.5",
     "typescript": "^7.0.2"
   }
 }

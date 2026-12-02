@@ -1,0 +1,67 @@
+---
+title: Custom Constants
+description: Helpers and bundled constants for building and validating pluggable calendar definitions in Python.
+icon: Sliders
+---
+
+Use `BUNDLED_CONSTANTS`, `define_constants()`, and `validate_constants()` to construct custom calendar tables for [`NepaliDate` subclasses](/docs/python/class/extending).
+
+---
+
+## Import
+
+```python
+from nepali_date_library import (
+    BUNDLED_CONSTANTS,
+    define_constants,
+    validate_constants,
+)
+```
+
+---
+
+## `BUNDLED_CONSTANTS`
+
+A `NepaliConstants` mapping containing all default calendar tables (`dateMap`, `epoch`, `utcOffsetMs`, month/week names, and `numberNp`). Copy or unpack its entries when extending rather than mutating it in place.
+
+---
+
+## `define_constants(overrides=None)`
+
+```python
+def define_constants(
+    overrides: Optional[NepaliConstants] = None,
+) -> NepaliConstants:
+```
+
+Merges `overrides` on top of `BUNDLED_CONSTANTS` and returns a complete `NepaliConstants` dictionary. Any key you omit falls back to the bundled default. Unknown keys raise `ValueError`.
+
+```python
+custom = define_constants({
+    "monthEn": [
+        "Baishakh", "Jestha", "Ashadh", "Shrawan",
+        "Bhadra", "Ashwin", "Kartik", "Mangsir",
+        "Poush", "Magh", "Falgun", "Chaitra",
+    ],
+})
+```
+
+---
+
+## `validate_constants(constants)`
+
+```python
+def validate_constants(constants: Mapping[str, Any]) -> None:
+```
+
+Validates a constants mapping and raises `ValueError` if any constraint is violated:
+- `dateMap` must be non-empty with strictly consecutive integer years and 12 months (`1`–`32` days each).
+- `epoch` and `utcOffsetMs` must be integers.
+- Weekday sequences must have 7 strings; month sequences must have 12 strings; `numberNp` must have 10 strings.
+
+---
+
+## Related
+
+* [`Extending NepaliDate`](/docs/python/class/extending): How to wire custom constants into a `NepaliDate` subclass.
+* [`nepali_date_map`](/docs/python/constants/nepali-date-map): Default 1976–2100 BS calendar table.

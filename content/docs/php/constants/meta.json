@@ -2,6 +2,7 @@
   "title": "Constants",
   "icon": "Database",
   "pages": [
+    "nepali-constants",
     "nepali-date-map",
     "number-np",
     "---Months---",

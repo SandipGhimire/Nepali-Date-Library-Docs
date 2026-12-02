@@ -41,3 +41,6 @@ The financial year in Nepal is divided into four three month trimesters:
 | [`NepaliDate::getFiscalYearQuarter()`](/docs/php/fiscal-year/get-fiscal-year-quarter) | Static | Returns start and end boundaries for any specified quarter and year. |
 | [`NepaliDate::getFiscalYearQuarters()`](/docs/php/fiscal-year/get-fiscal-year-quarters) | Static | Returns boundary dates for all four fiscal trimesters of a given year. |
 | [`Calendar Quarters Guide`](/docs/php/fiscal-year/calendar-quarters) | Guide | Explains standard Bikram Sambat calendar quarters vs fiscal trimesters. |
+
+> [!NOTE]
+> When using a [`NepaliDate` subclass](/docs/php/class/extending) with a custom calendar range, time-dependent helpers such as `getCurrentFiscalYear()` use today's date and will throw if today falls outside your custom calendar—pass an explicit year instead.
