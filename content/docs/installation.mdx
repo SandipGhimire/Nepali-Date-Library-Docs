@@ -71,10 +71,10 @@ poetry add nepali-date-library
 ### Verify Installation
 
 ```python
-from nepali_date import NepaliDate
+from nepali_date_library import NepaliDate
 
-today = NepaliDate.today()
-print(today.format("%Y-%m-%d"))
+today = NepaliDate()
+print(today.format("YYYY-MM-DD"))
 ```
 
 ---
@@ -98,10 +98,10 @@ composer require sghimire/nepali-date-library
 
 require 'vendor/autoload.php';
 
-use NepaliDate\NepaliDate;
+use NepaliDateLibrary\NepaliDate;
 
 $today = new NepaliDate();
-echo $today->format('Y-m-d');
+echo $today->format('YYYY-MM-DD');
 ```
 
 ---
@@ -114,3 +114,19 @@ echo $today->format('Y-m-d');
 | **Python** | `nepali-date-library` | [pypi.org/project/nepali-date-library](https://pypi.org/project/nepali-date-library/) |
 | **PHP** | `sghimire/nepali-date-library` | [packagist.org/packages/sghimire/nepali-date-library](https://packagist.org/packages/sghimire/nepali-date-library) |
 
+---
+
+## Beta versions
+
+[Custom calendar data](/docs/nodejs/class/extending) is only available in the beta versions for now:
+
+```bash
+# Node.js / TypeScript
+npm install nepali-date-library@beta
+
+# Python
+pip install nepali-date-library==1.1.0b1
+
+# PHP
+composer require sghimire/nepali-date-library:^1.1@beta
+```

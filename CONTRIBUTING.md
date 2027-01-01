@@ -80,22 +80,22 @@ Whenever demonstrating an API concept applicable across the ecosystem, provide e
 ```ts tab="TypeScript"
 import { NepaliDate } from "nepali-date-library";
 
-const bsDate = NepaliDate.fromAD(new Date(2026, 3, 14));
+const bsDate = new NepaliDate(new Date("2026-04-14"));
 console.log(bsDate.format("YYYY-MM-DD"));
 ```
 
 ```python tab="Python"
-from datetime import date
+from datetime import datetime
 from nepali_date_library import NepaliDate
 
-bs_date = NepaliDate.from_ad(date(2026, 4, 14))
+bs_date = NepaliDate(datetime(2026, 4, 14))
 print(bs_date.format("YYYY-MM-DD"))
 ```
 
 ```php tab="PHP"
-use NepaliDate\NepaliDate;
+use NepaliDateLibrary\NepaliDate;
 
-$bsDate = NepaliDate::fromAD(new \DateTime('2026-04-14'));
+$bsDate = new NepaliDate(new DateTime('2026-04-14'));
 echo $bsDate->format('YYYY-MM-DD');
 ```
 ````

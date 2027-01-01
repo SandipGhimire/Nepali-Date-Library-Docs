@@ -4,6 +4,9 @@ description: Subclass NepaliDate to plug in custom calendar tables, epochs, or l
 icon: Puzzle
 ---
 
+> [!NOTE]
+> Custom calendar data is in beta. Install the beta version to use it: see [Beta versions](/docs/installation#beta-versions).
+
 The calendar tables used by `NepaliDate` are pluggable. By subclassing `NepaliDate` and overriding the static `constants()` hook, you can add new Bikram Sambat years, adjust month lengths, or customize localized labels without waiting for a library release.
 
 ---
@@ -103,6 +106,7 @@ import type {
 * **`BUNDLED_CONSTANTS` is frozen**: Build custom calendars with `defineConstants()` instead of mutating `BUNDLED_CONSTANTS` directly.
 * **Validation happens once**: `NepaliDate` validates consecutive years, 12-month arrays with 1–32 days each, and matching label array lengths on first use.
 * **Static methods & converters**: `MyNepaliDate.isValid()`, `MyNepaliDate.minimum()`, `MyNepaliDate.maximum()`, `MyNepaliDate.getCalendarDays()`, `ADtoBS(ad, MyNepaliDate)`, and `BStoAD(bs, MyNepaliDate)` all use `MyNepaliDate`'s calendar.
+* **Your own constructor**: Methods that return a new date, such as `addDays()` and `endOfMonth()`, copy the instance without calling your constructor, so extra fields are kept. Override `clone()` if you use `#private` fields. Static helpers and converters do call the constructor, so they need it to accept the same arguments as `NepaliDate`.
 * **Time-dependent helpers**: Methods like `getCurrentFiscalYear()` use today's date, so they throw if today falls outside your custom calendar's range. Pass an explicit year when working with custom historical or future-only ranges.
 
 ---

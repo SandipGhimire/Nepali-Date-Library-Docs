@@ -4,6 +4,9 @@ description: Helpers and bundled constants for building and validating pluggable
 icon: Sliders
 ---
 
+> [!NOTE]
+> Custom calendar data is in beta. Install the beta version to use it: see [Beta versions](/docs/installation#beta-versions).
+
 Use `BUNDLED_CONSTANTS`, `define_constants()`, and `validate_constants()` to construct custom calendar tables for [`NepaliDate` subclasses](/docs/python/class/extending).
 
 ---
@@ -22,7 +25,7 @@ from nepali_date_library import (
 
 ## `BUNDLED_CONSTANTS`
 
-A `NepaliConstants` mapping containing all default calendar tables (`dateMap`, `epoch`, `utcOffsetMs`, month/week names, and `numberNp`). Copy or unpack its entries when extending rather than mutating it in place.
+A `NepaliConstants` mapping containing all default calendar tables (`dateMap`, `epoch`, `utcOffsetMs`, month/week names, and `numberNp`). It is read-only: its lists are tuples and writing to it raises `TypeError`. Use `define_constants()` to get an editable copy.
 
 ---
 
@@ -56,7 +59,8 @@ def validate_constants(constants: Mapping[str, Any]) -> None:
 
 Validates a constants mapping and raises `ValueError` if any constraint is violated:
 - `dateMap` must be non-empty with strictly consecutive integer years and 12 months (`1`–`32` days each).
-- `epoch` and `utcOffsetMs` must be integers.
+- `epoch` must be a whole number of milliseconds on a UTC midnight.
+- `utcOffsetMs` must be a finite number.
 - Weekday sequences must have 7 strings; month sequences must have 12 strings; `numberNp` must have 10 strings.
 
 ---

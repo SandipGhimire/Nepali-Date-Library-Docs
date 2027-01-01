@@ -4,6 +4,9 @@ description: Subclass NepaliDate in Python to plug in custom calendar tables, ep
 icon: Puzzle
 ---
 
+> [!NOTE]
+> Custom calendar data is in beta. Install the beta version to use it: see [Beta versions](/docs/installation#beta-versions).
+
 The calendar tables used by `NepaliDate` are pluggable. By subclassing `NepaliDate` and overriding the `constants()` classmethod, you can add new Bikram Sambat years, adjust month lengths, or customize localized labels without waiting for a library release.
 
 ---
@@ -103,6 +106,7 @@ from nepali_date_library import (
 
 * **Validation happens once**: `NepaliDate` validates consecutive years, 12-month sequences with 1–32 days each, and matching label sequence lengths on first use.
 * **Class methods & converters**: `MyNepaliDate.is_valid()`, `MyNepaliDate.minimum()`, `MyNepaliDate.maximum()`, `MyNepaliDate.get_calendar_days()`, `ADtoBS(ad, MyNepaliDate)`, and `BStoAD(bs, MyNepaliDate)` all use `MyNepaliDate`'s calendar.
+* **Your own constructor**: Methods that return a new date, such as `add_days()` and `end_of_month()`, copy the instance without calling `__init__`, so extra attributes are kept. Class helpers and converters do call it, so they need it to accept the same arguments as `NepaliDate`.
 * **Time-dependent helpers**: Methods like `current_fiscal_year()` use today's date, so they raise if today falls outside your custom calendar's range. Pass an explicit year when working with custom historical or future-only ranges.
 
 ---

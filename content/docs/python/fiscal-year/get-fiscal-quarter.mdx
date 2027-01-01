@@ -19,8 +19,9 @@ from nepali_date_library import NepaliDate
 ## Signature
 
 ```python
-@staticmethod
+@classmethod
 def get_fiscal_quarter(
+    cls,
     quarter: int,
     fiscal_year: Optional[int] = None
 ) -> Dict[str, NepaliDate]:

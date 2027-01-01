@@ -102,14 +102,11 @@ use NepaliDateLibrary\NepaliDate;
 
 $date = new NepaliDate('2081-06-29');
 
-// Get Fiscal Year string
-echo $date->getFiscalYear(); // "2081/82"
-
-// Get Quarter (1 to 4)
-echo $date->getQuarter(); // 1 (Shrawan - Ashoj)
+// Get fiscal quarter (1 to 4)
+echo $date->getCurrentFiscalYearQuarter(); // 1 (Shrawan - Ashoj)
 
 // Get Start and End dates of Q2 (Kartik to Poush)
-$q2 = NepaliDate::getQuarter(2, 2081);
+$q2 = NepaliDate::getFiscalYearQuarter(2, 2081);
 echo "Q2 Start: " . $q2['start']->format('YYYY-MM-DD'); // 2081-07-01
 echo "Q2 End: " . $q2['end']->format('YYYY-MM-DD');     // 2081-09-29
 ```
@@ -119,8 +116,7 @@ echo "Q2 End: " . $q2['end']->format('YYYY-MM-DD');     // 2081-09-29
 import { NepaliDate } from "nepali-date-library";
 
 const date = new NepaliDate("2081-06-29");
-console.log(`Fiscal Year: ${date.getFiscalYear()}`); // "2081/82"
-console.log(`Fiscal Quarter: Q${date.getQuarter()}`); // "Q1"
+console.log(`Fiscal Quarter: Q${date.getCurrentFiscalYearQuarter()}`); // "Q1"
 ```
 
 ---
@@ -180,6 +176,9 @@ console.log(date.format("yyyy mmmm dd, dddd"));
 
 ## 6. Extending `NepaliDate` with Custom Calendar Data
 
+> [!NOTE]
+> Custom calendar data is in beta. Install the beta version to use it: see [Beta versions](/docs/installation#beta-versions).
+
 Subclass `NepaliDate` to add future BS years (such as `2101`), adjust month lengths, or customize localized labels. Static helpers and `ADtoBS` / `BStoAD` converters automatically respect your subclass.
 
 ### Node.js / TypeScript
@@ -213,15 +212,19 @@ use function NepaliDateLibrary\ADtoBS;
 
 class MyNepaliDate extends NepaliDate
 {
-    private static ?NepaliConstants $calendar = null;
+    private static $calendar = null;
 
     protected static function constants(): NepaliConstants
     {
-        return self::$calendar ??= NepaliConstants::define([
-            'dateMap' => array_merge(Constants::$NEPALI_DATE_MAP, [
-                ['year' => 2101, 'days' => [31, 32, 31, 32, 31, 30, 30, 30, 29, 29, 30, 31]],
-            ]),
-        ]);
+        if (self::$calendar === null) {
+            self::$calendar = NepaliConstants::define([
+                'dateMap' => array_merge(Constants::$NEPALI_DATE_MAP, [
+                    ['year' => 2101, 'days' => [31, 32, 31, 32, 31, 30, 30, 30, 29, 29, 30, 31]],
+                ]),
+            ]);
+        }
+
+        return self::$calendar;
     }
 }
 
