@@ -169,7 +169,13 @@ export async function run(block) {
 
   try {
     return await new Promise((resolve, reject) => {
-      const env = { ...process.env, PYTHONPATH: libraries.python, PYTHONIOENCODING: "utf-8", NODE_OPTIONS: "" };
+      const env = {
+        ...process.env,
+        PYTHONPATH: libraries.python,
+        PYTHONIOENCODING: "utf-8",
+        NODE_OPTIONS: "",
+        XDEBUG_MODE: "off",
+      };
       const child = spawn(commands[language], args, { cwd: dir, env, timeout: 30_000 });
       let stdout = "";
       let stderr = "";
