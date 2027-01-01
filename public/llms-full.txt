@@ -791,6 +791,7 @@ First stable release with [custom calendar data](/docs/php/class/extending). It 
 - **Breaking:** `ADtoBS()` throws an `InvalidArgumentException` for a date that does not exist, such as `2024-02-31`. It rolled over into the next month and returned that date.
 - **Breaking:** `startOfMonth()` and `startOfYear()` return 00:00 in Nepal, like `startOfDay()` and `startOfWeek()`. They returned 05:45.
 - **Breaking:** the `start` of every quarter and fiscal year quarter is at 00:00 in Nepal, so it covers the whole first day. It was at 05:45. For the AD date, use `BStoAD($start->format('YYYY-MM-DD'))`, because 00:00 in Nepal is still the day before in UTC.
+- The download no longer includes `composer.phar`, which makes it about 3.6 MB smaller.
 
 #### Fixed
 
