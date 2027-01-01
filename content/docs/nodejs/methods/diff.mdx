@@ -4,7 +4,7 @@ description: Get the difference between two NepaliDate instances in days, months
 icon: Divide
 ---
 
-The `diff` method returns the difference between two dates in days, months or years. The result is positive when the date you call it on is later. Months and years compare only the calendar fields, so the last day of one year and the first day of the next are 1 year apart. To get an age, also compare the month and day. Days are counted as full 24 hour periods, rounded down, so compare dates that have the same time of day.
+The `diff` method returns the difference between two dates in days, months or years. The result is positive when the date you call it on is later. Months and years compare only the calendar fields, so the last day of one year and the first day of the next are 1 year apart. To get an age, also compare the month and day. The time of day is ignored, so a date and the next one are always 1 day apart.
 
 ---
 
@@ -45,7 +45,7 @@ diff(date: NepaliDate, unit: "year" | "month" | "day"): number;
 
 ## Calculation Rules
 
-* **`"day"`**: Computed using Unix timestamps: `Math.floor((this.getTime() - date.getTime()) / 86400000)`.
+* **`"day"`**: The number of calendar days between the two dates in Nepal time. The time of day is ignored.
 * **`"month"`**: Computed using calendar month indices: `(this.year - date.year) * 12 + (this.month - date.month)`.
 * **`"year"`**: Computed by year difference: `this.year - date.year`.
 

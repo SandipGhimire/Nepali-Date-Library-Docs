@@ -44,10 +44,8 @@ function ADtoBS(string $adDate, string $dateClass = NepaliDate::class): string;
 
 | Exception Class | Trigger Condition |
 | :--- | :--- |
-| `InvalidArgumentException` | Thrown if the input does not match the format `YYYY-MM-DD`. |
+| `InvalidArgumentException` | Thrown if the input does not match the format `YYYY-MM-DD`, or if the date does not exist, such as `2024-02-31`. |
 | `RuntimeException` | Thrown if the date is outside the supported range, 1919-04-13 to 2044-04-12 AD. |
-
-A day that does not exist, such as `2024-02-31`, is not rejected. It rolls over to the next month. Check user input with `checkdate()` first.
 
 ---
 

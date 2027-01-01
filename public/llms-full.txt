@@ -419,6 +419,8 @@ First stable release with [custom calendar data](/docs/nodejs/class/extending). 
 - Methods that return a new date, such as `clone()` and `addDays()`, copy the instance instead of calling the constructor. Subclasses can have their own constructor, and extra fields are kept.
 - Those methods are typed as `this`, so TypeScript keeps the type of your subclass.
 - Static helpers throw when a subclass constructor does not accept `(year, month, day)`, instead of returning a wrong date.
+- **Breaking:** `ADtoBS()` throws an error for a date that does not exist, such as `2024-02-31`. It rolled over into the next month and returned that date.
+- **Breaking:** `startOfMonth()` and `startOfYear()` return 00:00 in Nepal, like `startOfDay()` and `startOfWeek()`. They returned 05:45.
 
 #### Fixed
 
@@ -430,6 +432,8 @@ First stable release with [custom calendar data](/docs/nodejs/class/extending). 
 - `NaN` and invalid `Date` values throw again. In the beta they returned a date in 2100.
 - Static helpers such as `getQuarter()` can be called on their own again, for example after destructuring. In the beta this threw an error.
 - `null` constants and `null` entries in `dateMap` are reported with a clear error.
+- `addMonths()` and `addYears()` keep the time of day, like `addDays()`. They set it to 05:45.
+- `diff()` in days compares the calendar dates and ignores the time of day. It could be 1 day short when the two times were different.
 
 ### 1.2.0-beta.1 - 2026-11-20
 
@@ -694,6 +698,8 @@ First stable release with [custom calendar data](/docs/python/class/extending). 
 - `is_valid()` returns `False` for fractional days.
 - A failed `set()` leaves the date unchanged.
 - Custom calendars with a `utcOffsetMs` below 0, or of 24 hours or more, give the correct day.
+- `add_months()` and `add_years()` keep the time of day, like `add_days()`. They set it to 05:45.
+- `diff()` in days compares the calendar dates and ignores the time of day. It could be 1 day short when the two times were different.
 
 ### 1.1.0b1 - 2026-11-20
 
@@ -780,6 +786,8 @@ First stable release with [custom calendar data](/docs/php/class/extending). It 
 - Constants returned by `getConstants()` are read-only, and setting a field throws `LogicException`. Clone the object to make changes.
 - Methods that return a new date, such as `clone()` and `addDays()`, copy the instance instead of calling the constructor. Subclasses can have their own constructor, and extra fields are kept.
 - Static helpers throw `LogicException` when a subclass constructor does not accept `(year, month, day)`, instead of returning a wrong date.
+- **Breaking:** `ADtoBS()` throws an `InvalidArgumentException` for a date that does not exist, such as `2024-02-31`. It rolled over into the next month and returned that date.
+- **Breaking:** `startOfMonth()` and `startOfYear()` return 00:00 in Nepal, like `startOfDay()` and `startOfWeek()`. They returned 05:45.
 
 #### Fixed
 
@@ -787,6 +795,8 @@ First stable release with [custom calendar data](/docs/php/class/extending). It 
 - A failed `set()` leaves the date unchanged.
 - Changes to a cloned `NepaliConstants` object are used. In the beta they were ignored.
 - Custom calendars with a `utcOffsetMs` below 0, or of 24 hours or more, give the correct day.
+- `addMonths()` and `addYears()` keep the time of day, like `addDays()`. They set it to 05:45.
+- `diff()` in days compares the calendar dates and ignores the time of day. It could be 1 day short when the two times were different.
 
 ### 1.1.0-beta.1 - 2026-11-20
 
@@ -2744,9 +2754,8 @@ function ADtoBS(
 | Error Message | Trigger Condition |
 | :--- | :--- |
 | `Invalid date format. Expected format: YYYY-MM-DD` | Thrown if `adDate` fails the format regex `^\d{4}-\d{2}-\d{2}$`. |
+| `Invalid date input '<adDate>'` | Thrown if the date does not exist, such as `2024-02-31`. |
 | `Failed to convert AD to BS` | Thrown if the date is outside the supported range, 1919-04-13 to 2044-04-12 AD. The `name` of this error is `DateConversionError`, and its `cause` holds the original error. |
-
-A day that does not exist, such as `2024-02-31`, is not rejected. It rolls over to the next month, so check user input first.
 
 ---
 
@@ -3692,7 +3701,7 @@ console.log(date.format("YYYY-MM-DD")); // "2081-01-21"
 ## Page: date.addMonths() (NodeJS) (/docs/nodejs/methods/add-months)
 Description: [NodeJS] Get a new NepaliDate a number of months later or earlier, adjusted to the length of the target month. Official API reference and code examples for NodeJS / TypeScript.
 
-The `addMonths` method returns a new `NepaliDate` that is the given number of months later, or earlier when the number is negative. If the day does not exist in the target month, the result is the last day of that month. The date you call it on does not change, so keep the returned value. The time of the result is always 05:45 in Nepal, which is midnight UTC.
+The `addMonths` method returns a new `NepaliDate` that is the given number of months later, or earlier when the number is negative. If the day does not exist in the target month, the result is the last day of that month. The date you call it on does not change, so keep the returned value. The time of day stays the same.
 
 ---
 
@@ -3795,7 +3804,7 @@ console.log(past.format("YYYY-MM-DD")); // "2080-11-10" (Falgun 2080)
 ## Page: date.addYears() (NodeJS) (/docs/nodejs/methods/add-years)
 Description: [NodeJS] Get a new NepaliDate with the same month and day a number of years later or earlier. Official API reference and code examples for NodeJS / TypeScript.
 
-The `addYears` method returns a new `NepaliDate` with the same month and day in a later year, or an earlier one when the number is negative. If the day does not exist in that year, the result is the last day of the month. The date you call it on does not change, so keep the returned value. The time of the result is always 05:45 in Nepal, which is midnight UTC.
+The `addYears` method returns a new `NepaliDate` with the same month and day in a later year, or an earlier one when the number is negative. If the day does not exist in that year, the result is the last day of the month. The date you call it on does not change, so keep the returned value. The time of day stays the same.
 
 ---
 
@@ -4031,7 +4040,7 @@ console.log(chaitraDays); // 30
 ## Page: date.diff() (NodeJS) (/docs/nodejs/methods/diff)
 Description: [NodeJS] Get the difference between two NepaliDate instances in days, months or years. Official API reference and code examples for NodeJS / TypeScript.
 
-The `diff` method returns the difference between two dates in days, months or years. The result is positive when the date you call it on is later. Months and years compare only the calendar fields, so the last day of one year and the first day of the next are 1 year apart. To get an age, also compare the month and day. Days are counted as full 24 hour periods, rounded down, so compare dates that have the same time of day.
+The `diff` method returns the difference between two dates in days, months or years. The result is positive when the date you call it on is later. Months and years compare only the calendar fields, so the last day of one year and the first day of the next are 1 year apart. To get an age, also compare the month and day. The time of day is ignored, so a date and the next one are always 1 day apart.
 
 ---
 
@@ -4072,7 +4081,7 @@ diff(date: NepaliDate, unit: "year" | "month" | "day"): number;
 
 ## Calculation Rules
 
-* **`"day"`**: Computed using Unix timestamps: `Math.floor((this.getTime() - date.getTime()) / 86400000)`.
+* **`"day"`**: The number of calendar days between the two dates in Nepal time. The time of day is ignored.
 * **`"month"`**: Computed using calendar month indices: `(this.year - date.year) * 12 + (this.month - date.month)`.
 * **`"year"`**: Computed by year difference: `this.year - date.year`.
 
@@ -6280,7 +6289,7 @@ This method does not take any parameters.
 ## Return Value
 
 * **Type**: `NepaliDate`
-* Returns a new `NepaliDate` set to day `1` of the current year and month. The original instance is not modified.
+* Returns a new `NepaliDate` set to day `1` of the current year and month, at `00:00:00.000` in Nepal time (UTC+05:45). The original instance is not modified.
 
 ---
 
@@ -6439,7 +6448,7 @@ This method does not take any parameters.
 ## Return Value
 
 * **Type**: `NepaliDate`
-* Returns a new `NepaliDate` set to 1st Baisakh of the current year. The original instance is not modified.
+* Returns a new `NepaliDate` set to 1st Baisakh of the current year, at `00:00:00.000` in Nepal time (UTC+05:45). The original instance is not modified.
 
 ---
 
@@ -8801,10 +8810,8 @@ function ADtoBS(string $adDate, string $dateClass = NepaliDate::class): string;
 
 | Exception Class | Trigger Condition |
 | :--- | :--- |
-| `InvalidArgumentException` | Thrown if the input does not match the format `YYYY-MM-DD`. |
+| `InvalidArgumentException` | Thrown if the input does not match the format `YYYY-MM-DD`, or if the date does not exist, such as `2024-02-31`. |
 | `RuntimeException` | Thrown if the date is outside the supported range, 1919-04-13 to 2044-04-12 AD. |
-
-A day that does not exist, such as `2024-02-31`, is not rejected. It rolls over to the next month. Check user input with `checkdate()` first.
 
 ---
 
@@ -9465,7 +9472,7 @@ echo $later->format('YYYY-MM-DD'); // "2081-02-04"
 ## Page: date->addMonths() (PHP) (/docs/php/methods/add-months)
 Description: [PHP] Get a new NepaliDate a number of months later or earlier, adjusted to the length of the target month. Official API reference and code examples for PHP.
 
-The `addMonths` method returns a new `NepaliDate` that is the given number of months later, or earlier when the number is negative. If the day does not exist in the target month, the result is the last day of that month. The date you call it on does not change, so keep the returned value. The time of the result is always 05:45 in Nepal, which is midnight UTC.
+The `addMonths` method returns a new `NepaliDate` that is the given number of months later, or earlier when the number is negative. If the day does not exist in the target month, the result is the last day of that month. The date you call it on does not change, so keep the returned value. The time of day stays the same.
 
 ---
 
@@ -9522,7 +9529,7 @@ echo $later->format('YYYY-MM-DD'); // "2081-07-15"
 ## Page: date->addYears() (PHP) (/docs/php/methods/add-years)
 Description: [PHP] Get a new NepaliDate with the same month and day a number of years later or earlier. Official API reference and code examples for PHP.
 
-The `addYears` method returns a new `NepaliDate` with the same month and day in a later year, or an earlier one when the number is negative. If the day does not exist in that year, the result is the last day of the month. The date you call it on does not change, so keep the returned value. The time of the result is always 05:45 in Nepal, which is midnight UTC.
+The `addYears` method returns a new `NepaliDate` with the same month and day in a later year, or an earlier one when the number is negative. If the day does not exist in that year, the result is the last day of the month. The date you call it on does not change, so keep the returned value. The time of day stays the same.
 
 ---
 
@@ -9697,7 +9704,7 @@ echo "Days in Baisakh 2081: " . $date->daysInMonth(); // 31
 ## Page: date->diff() (PHP) (/docs/php/methods/diff)
 Description: [PHP] Get the difference between two NepaliDate instances in days, months or years. Official API reference and code examples for PHP.
 
-The `diff` method returns the difference between two dates in days, months or years. The result is positive when the date you call it on is later. Months and years compare only the calendar fields, so the last day of one year and the first day of the next are 1 year apart. To get an age, also compare the month and day. Days are counted as full 24 hour periods, rounded down, so compare dates that have the same time of day.
+The `diff` method returns the difference between two dates in days, months or years. The result is positive when the date you call it on is later. Months and years compare only the calendar fields, so the last day of one year and the first day of the next are 1 year apart. To get an age, also compare the month and day. The time of day is ignored, so a date and the next one are always 1 day apart.
 
 ---
 
@@ -11444,7 +11451,7 @@ public function startOfMonth(): self;
 ## Return Value
 
 * **Type**: `NepaliDate`
-* **Description**: New date instance on day 1 of the month.
+* **Description**: New date instance on day 1 of the month, at 00:00:00.000 in Nepal time (UTC+05:45).
 
 ---
 
@@ -11556,7 +11563,7 @@ public function startOfYear(): self;
 ## Return Value
 
 * **Type**: `NepaliDate`
-* **Description**: New date instance positioned on 1 Baisakh of the current year.
+* **Description**: New date instance positioned on 1 Baisakh of the current year, at 00:00:00.000 in Nepal time (UTC+05:45).
 
 ---
 
@@ -14096,7 +14103,7 @@ print(later.format("YYYY-MM-DD")) # "2081-02-04"
 ## Page: date.add_months() (PYTHON) (/docs/python/methods/add-months)
 Description: [PYTHON] Get a new NepaliDate a number of months later or earlier, adjusted to the length of the target month. Official API reference and code examples for Python.
 
-The `add_months` method returns a new `NepaliDate` that is the given number of months later, or earlier when the number is negative. If the day does not exist in the target month, the result is the last day of that month. The date you call it on does not change, so keep the returned value. The time of the result is always 05:45 in Nepal, which is midnight UTC.
+The `add_months` method returns a new `NepaliDate` that is the given number of months later, or earlier when the number is negative. If the day does not exist in the target month, the result is the last day of that month. The date you call it on does not change, so keep the returned value. The time of day stays the same.
 
 ---
 
@@ -14153,7 +14160,7 @@ print(later.format("YYYY-MM-DD")) # "2081-07-15"
 ## Page: date.add_years() (PYTHON) (/docs/python/methods/add-years)
 Description: [PYTHON] Get a new NepaliDate with the same month and day a number of years later or earlier. Official API reference and code examples for Python.
 
-The `add_years` method returns a new `NepaliDate` with the same month and day in a later year, or an earlier one when the number is negative. If the day does not exist in that year, the result is the last day of the month. The date you call it on does not change, so keep the returned value. The time of the result is always 05:45 in Nepal, which is midnight UTC.
+The `add_years` method returns a new `NepaliDate` with the same month and day in a later year, or an earlier one when the number is negative. If the day does not exist in that year, the result is the last day of the month. The date you call it on does not change, so keep the returned value. The time of day stays the same.
 
 ---
 
@@ -14383,7 +14390,7 @@ print(f"Days in Baisakh 2081: {date.days_in_month()}") # 31
 ## Page: date.diff() (PYTHON) (/docs/python/methods/diff)
 Description: [PYTHON] Get the difference between two NepaliDate instances in days, months or years. Official API reference and code examples for Python.
 
-The `diff` method returns the difference between two dates in days, months or years. The result is positive when the date you call it on is later. Months and years compare only the calendar fields, so the last day of one year and the first day of the next are 1 year apart. To get an age, also compare the month and day. Days are counted as full 24 hour periods, rounded down, so compare dates that have the same time of day.
+The `diff` method returns the difference between two dates in days, months or years. The result is positive when the date you call it on is later. Months and years compare only the calendar fields, so the last day of one year and the first day of the next are 1 year apart. To get an age, also compare the month and day. The time of day is ignored, so a date and the next one are always 1 day apart.
 
 ---
 
@@ -16128,7 +16135,7 @@ def start_of_month(self) -> NepaliDate:
 ## Return Value
 
 * **Type**: `NepaliDate`
-* **Description**: New date instance on day 1 of the month.
+* **Description**: New date instance on day 1 of the month, at 00:00:00.000 in Nepal time (UTC+05:45).
 
 ---
 
@@ -16240,7 +16247,7 @@ def start_of_year(self) -> NepaliDate:
 ## Return Value
 
 * **Type**: `NepaliDate`
-* **Description**: New date instance positioned on 1 Baisakh of the current year.
+* **Description**: New date instance positioned on 1 Baisakh of the current year, at 00:00:00.000 in Nepal time (UTC+05:45).
 
 ---
 

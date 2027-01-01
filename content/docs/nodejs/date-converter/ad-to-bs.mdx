@@ -52,9 +52,8 @@ function ADtoBS(
 | Error Message | Trigger Condition |
 | :--- | :--- |
 | `Invalid date format. Expected format: YYYY-MM-DD` | Thrown if `adDate` fails the format regex `^\d{4}-\d{2}-\d{2}$`. |
+| `Invalid date input '<adDate>'` | Thrown if the date does not exist, such as `2024-02-31`. |
 | `Failed to convert AD to BS` | Thrown if the date is outside the supported range, 1919-04-13 to 2044-04-12 AD. The `name` of this error is `DateConversionError`, and its `cause` holds the original error. |
-
-A day that does not exist, such as `2024-02-31`, is not rejected. It rolls over to the next month, so check user input first.
 
 ---
 

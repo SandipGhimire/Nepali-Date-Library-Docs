@@ -39,6 +39,8 @@ First stable release with [custom calendar data](/docs/nodejs/class/extending). 
 - Methods that return a new date, such as `clone()` and `addDays()`, copy the instance instead of calling the constructor. Subclasses can have their own constructor, and extra fields are kept.
 - Those methods are typed as `this`, so TypeScript keeps the type of your subclass.
 - Static helpers throw when a subclass constructor does not accept `(year, month, day)`, instead of returning a wrong date.
+- **Breaking:** `ADtoBS()` throws an error for a date that does not exist, such as `2024-02-31`. It rolled over into the next month and returned that date.
+- **Breaking:** `startOfMonth()` and `startOfYear()` return 00:00 in Nepal, like `startOfDay()` and `startOfWeek()`. They returned 05:45.
 
 #### Fixed [!toc] [#nodejs-1-2-0-fixed]
 
@@ -50,6 +52,8 @@ First stable release with [custom calendar data](/docs/nodejs/class/extending). 
 - `NaN` and invalid `Date` values throw again. In the beta they returned a date in 2100.
 - Static helpers such as `getQuarter()` can be called on their own again, for example after destructuring. In the beta this threw an error.
 - `null` constants and `null` entries in `dateMap` are reported with a clear error.
+- `addMonths()` and `addYears()` keep the time of day, like `addDays()`. They set it to 05:45.
+- `diff()` in days compares the calendar dates and ignores the time of day. It could be 1 day short when the two times were different.
 
 ### 1.2.0-beta.1 - 2026-11-20 [#nodejs-1-2-0-beta-1]
 
@@ -314,6 +318,8 @@ First stable release with [custom calendar data](/docs/python/class/extending). 
 - `is_valid()` returns `False` for fractional days.
 - A failed `set()` leaves the date unchanged.
 - Custom calendars with a `utcOffsetMs` below 0, or of 24 hours or more, give the correct day.
+- `add_months()` and `add_years()` keep the time of day, like `add_days()`. They set it to 05:45.
+- `diff()` in days compares the calendar dates and ignores the time of day. It could be 1 day short when the two times were different.
 
 ### 1.1.0b1 - 2026-11-20 [#python-1-1-0b1]
 
@@ -400,6 +406,8 @@ First stable release with [custom calendar data](/docs/php/class/extending). It 
 - Constants returned by `getConstants()` are read-only, and setting a field throws `LogicException`. Clone the object to make changes.
 - Methods that return a new date, such as `clone()` and `addDays()`, copy the instance instead of calling the constructor. Subclasses can have their own constructor, and extra fields are kept.
 - Static helpers throw `LogicException` when a subclass constructor does not accept `(year, month, day)`, instead of returning a wrong date.
+- **Breaking:** `ADtoBS()` throws an `InvalidArgumentException` for a date that does not exist, such as `2024-02-31`. It rolled over into the next month and returned that date.
+- **Breaking:** `startOfMonth()` and `startOfYear()` return 00:00 in Nepal, like `startOfDay()` and `startOfWeek()`. They returned 05:45.
 
 #### Fixed [!toc] [#php-1-1-0-fixed]
 
@@ -407,6 +415,8 @@ First stable release with [custom calendar data](/docs/php/class/extending). It 
 - A failed `set()` leaves the date unchanged.
 - Changes to a cloned `NepaliConstants` object are used. In the beta they were ignored.
 - Custom calendars with a `utcOffsetMs` below 0, or of 24 hours or more, give the correct day.
+- `addMonths()` and `addYears()` keep the time of day, like `addDays()`. They set it to 05:45.
+- `diff()` in days compares the calendar dates and ignores the time of day. It could be 1 day short when the two times were different.
 
 ### 1.1.0-beta.1 - 2026-11-20 [#php-1-1-0-beta-1]
 
