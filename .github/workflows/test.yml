@@ -1,0 +1,52 @@
+name: Test
+
+on:
+  push:
+    branches:
+      - master
+      - feature/extensible-constants
+  pull_request:
+    branches:
+      - master
+
+permissions:
+  contents: read
+
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Build, site tests and docs samples
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # the sitemap uses the commit dates of the pages
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          version: 10
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Fetch the libraries that the docs samples run against
+        run: scripts/fetch-libraries.sh "$BRANCH"
+        env:
+          BRANCH: ${{ github.head_ref || github.ref_name }}
+
+      - name: Build
+        run: pnpm build
+
+      - name: Test
+        run: pnpm test

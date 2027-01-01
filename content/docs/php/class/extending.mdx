@@ -45,7 +45,7 @@ $date = new MyNepaliDate(2101, 0, 1);
 echo $date->format('YYYY-MM-DD'); // "2101-01-01"
 
 // Static helpers automatically follow your subclass
-var_dump(MyNepaliDate::isValid(2101, 0, 1)); // bool(true)
+var_dump(MyNepaliDate::isValid(2101, 0, 1)); // true
 
 // Converters accept your class name as an optional second argument
 echo ADtoBS('2044-04-13', MyNepaliDate::class); // "2101-01-01"
@@ -67,7 +67,10 @@ Override this method in your subclass to return a `NepaliConstants` instance (ty
 Returns the validated `NepaliConstants` instance used by `NepaliDate` or your subclass. It is shared by every date, so it is read-only. Use `clone` to get an editable copy.
 
 ```php
-$constants = MyNepaliDate::getConstants();
+use NepaliDateLibrary\NepaliDate;
+
+$constants = NepaliDate::getConstants();
+echo $constants->monthEn[6]; // "Kartik"
 ```
 
 ---

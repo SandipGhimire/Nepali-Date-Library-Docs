@@ -47,7 +47,7 @@ import { NepaliDate } from "nepali-date-library";
 const date = new NepaliDate("2081-03-15");
 
 const yearEnd = date.endOfYear();
-console.log(yearEnd.format("YYYY-MM-DD")); // "2081-12-30"
+console.log(yearEnd.format("YYYY-MM-DD")); // "2081-12-31"
 console.log(yearEnd.getMonth()); // 11 (Chaitra)
 console.log(yearEnd.getHours()); // 23
 console.log(yearEnd.getMinutes()); // 59
@@ -63,7 +63,7 @@ const year = 2081;
 const start = new NepaliDate(year, 0, 1).startOfDay();
 const end = new NepaliDate(year, 0, 1).endOfYear();
 
-console.log(`Year ${year} spans from ${start.format("YYYY-MM-DD")} to ${end.format("YYYY-MM-DD")}`);
+console.log(`Year ${year} spans from ${start.format("YYYY-MM-DD")} to ${end.format("YYYY-MM-DD")}`); // "Year 2081 spans from 2081-01-01 to 2081-12-31"
 ```
 
 ---

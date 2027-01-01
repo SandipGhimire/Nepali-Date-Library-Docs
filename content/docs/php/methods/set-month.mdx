@@ -1,10 +1,10 @@
 ---
 title: date->setMonth()
-description: Set the Bikram Sambat month index on a NepaliDate instance with automatic day clamping.
+description: Change the Bikram Sambat month of a NepaliDate in place.
 icon: Edit3
 ---
 
-The `setMonth` method updates the Bikram Sambat month for the current `NepaliDate` instance using a zero based month index from 0 for Baisakh to 11 for Chaitra. If the current day exceeds the total days in the destination month, the day is automatically clamped to the final valid day of that month.
+The `setMonth` method changes the month of a date in place. Months start at 0, so 0 is Baisakh and 11 is Chaitra. Values that do not exist roll over: if the day is not in the new month the date moves into the month after it, and month 12 is Baisakh of the next year.
 
 ---
 
@@ -47,7 +47,7 @@ use NepaliDateLibrary\NepaliDate;
 $date = new NepaliDate('2081-01-31');
 // Change to month index 1 (Jestha)
 $date->setMonth(1);
-echo $date->format('YYYY-MM-DD');
+echo $date->format('YYYY-MM-DD'); // "2081-02-31"
 ```
 
 ---

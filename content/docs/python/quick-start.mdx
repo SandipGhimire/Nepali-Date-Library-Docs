@@ -18,21 +18,21 @@ from nepali_date_library import NepaliDate
 
 # Current date and time in Nepal
 now = NepaliDate()
-print(now.format("YYYY-MM-DD"))
+print(now.format("YYYY-MM-DD")) # e.g. "2083-09-17"
 
 # Specific Bikram Sambat date (Year, Month 0-11, Day 1-32)
-# Month index 6 corresponds to Kartik
+# Month 5 is Aswin (0 = Baisakh, 11 = Chaitra)
 constitution_day = NepaliDate(2072, 5, 3)
-print(constitution_day.format("YYYY-MM-DD"))
+print(constitution_day.format("YYYY-MM-DD")) # "2072-06-03"
 
 # Parse from standard string formats (YYYY-MM-DD, YYYY/MM/DD, YYYY.MM.DD)
 parsed_date = NepaliDate("2081-07-15")
-print(parsed_date.format("MMMM DD, YYYY"))
+print(parsed_date.format("MMMM DD, YYYY")) # "Kartik 15, 2081"
 
 # From native Python datetime
 gregorian_dt = datetime(2024, 10, 31, tzinfo=timezone.utc)
 from_gregorian = NepaliDate(gregorian_dt)
-print(from_gregorian.format("YYYY-MM-DD"))
+print(from_gregorian.format("YYYY-MM-DD")) # "2081-07-15"
 ```
 
 ---
@@ -57,7 +57,7 @@ print(ad_string) # "2024-11-15"
 
 ## 3. Date Arithmetic
 
-Add or subtract days, months, and years with automatic rollover:
+Add or subtract days, months and years. Each call returns a new date and leaves the original unchanged:
 
 ```python
 from nepali_date_library import NepaliDate
@@ -65,23 +65,23 @@ from nepali_date_library import NepaliDate
 date = NepaliDate("2081-01-25")
 
 # Add 15 days (automatically transitions to Jestha)
-date.add_days(15)
-print(date.format("YYYY-MM-DD"))
+later = date.add_days(15)
+print(later.format("YYYY-MM-DD")) # "2081-02-09"
 
 # Add 3 months
-date.add_months(3)
-print(date.format("YYYY-MM-DD"))
+much_later = later.add_months(3)
+print(much_later.format("YYYY-MM-DD")) # "2081-05-09"
 
 # Calculate difference in days between two dates
 d1 = NepaliDate("2081-01-01")
 d2 = NepaliDate("2081-01-15")
-diff_days = d2.diff(d1, "days")
-print(f"Days difference: {diff_days}")
+diff_days = d2.diff(d1, "day")
+print(f"Days difference: {diff_days}") # 14
 ```
 
 ---
 
-## 4. Fiscal Year and Trimesters
+## 4. Fiscal Year and Quarters
 
 Query official Nepalese fiscal calendar information:
 
@@ -90,18 +90,18 @@ from nepali_date_library import NepaliDate
 
 date = NepaliDate("2081-06-15")
 
-# Active fiscal quarter (trimester 1 to 4)
+# Active fiscal quarter (1 to 4)
 quarter = date.fiscal_quarter()
-print(f"Fiscal Quarter: {quarter}")
+print(f"Fiscal Quarter: {quarter}") # 1
 
-# Current fiscal year string
+# Starting year of today's fiscal year
 fy = NepaliDate.current_fiscal_year()
-print(f"Current Fiscal Year: {fy}")
+print(f"Current Fiscal Year: {fy}") # e.g. 2083
 
 # Start and end dates of the active fiscal quarter
 dates = date.fiscal_quarter_dates()
-print(f"Quarter starts: {dates['start'].format('YYYY-MM-DD')}")
-print(f"Quarter ends: {dates['end'].format('YYYY-MM-DD')}")
+print(f"Quarter starts: {dates['start'].format('YYYY-MM-DD')}") # 2081-04-01
+print(f"Quarter ends: {dates['end'].format('YYYY-MM-DD')}") # 2081-06-30
 ```
 
 ---
@@ -116,9 +116,10 @@ from nepali_date_library import NepaliDate
 date = NepaliDate("2081-07-15")
 
 # English format tokens
-print(date.format("dddd, MMMM DD, YYYY"))
-# "Friday, Kartik 15, 2081"
+print(date.format("DDDD, MMMM DD, YYYY"))
+# "Thursday, Kartik 15, 2081"
 
 # Devanagari Nepali format tokens
-print(date.format("dddd, MMMM DD, YYYY", nepali=True))
+print(date.format("dddd, mmmm dd, yyyy"))
+# "बिहिबार, कार्तिक १५, २०८१"
 ```

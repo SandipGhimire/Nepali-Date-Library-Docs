@@ -1,10 +1,10 @@
 ---
 title: NepaliDate.getCurrentFiscalYear()
-description: Method to retrieve the formatted fiscal year string for a given NepaliDate instance.
+description: Get the starting year of today's Nepali fiscal year.
 icon: Hash
 ---
 
-The `getCurrentFiscalYear` method determines which official Nepalese fiscal year contains the current date instance. It returns a standardized fiscal year string such as 2081/82 based on whether the date falls before or after the 1 Shrawan fiscal transition boundary.
+The static method `getCurrentFiscalYear` returns the year in which the current Nepali fiscal year started, using today's date in Nepal. For example, it returns 2081 throughout fiscal year 2081/82, which runs from 1 Shrawan 2081 to the end of Ashadh 2082.
 
 ---
 
@@ -58,7 +58,7 @@ import { NepaliDate } from "nepali-date-library";
 
 // If today is 2081 Kartik 15:
 const fy = NepaliDate.getCurrentFiscalYear();
-console.log(fy); // 2081
+console.log(fy); // e.g. 2081
 ```
 
 ### Generating Formatted Fiscal Strings
@@ -72,7 +72,7 @@ function getFormattedFiscalYear(): string {
   return `${fy}/${nextShort}`; // e.g. "2081/82"
 }
 
-console.log(getFormattedFiscalYear()); // "2081/82"
+console.log(getFormattedFiscalYear()); // e.g. "2081/82"
 ```
 
 ### Invoice Number Prefixing
@@ -87,7 +87,7 @@ function generateInvoiceNumber(sequence: number): string {
   return `INV-${fyTag}-${paddedSeq}`;
 }
 
-console.log(generateInvoiceNumber(42)); // "INV-8182-00042"
+console.log(generateInvoiceNumber(42)); // e.g. "INV-8182-00042"
 ```
 
 ---

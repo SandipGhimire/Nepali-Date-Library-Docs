@@ -31,7 +31,7 @@ A frozen `NepaliConstants` object containing all default calendar tables (`dateM
 
 ## `defineConstants(overrides?)`
 
-```typescript
+```typescript no-run
 function defineConstants(
   overrides?: Partial<NepaliConstants>
 ): NepaliConstants;
@@ -40,6 +40,8 @@ function defineConstants(
 Merges partial `overrides` on top of `BUNDLED_CONSTANTS` and returns a complete `NepaliConstants` object. Any field you omit falls back to the bundled default.
 
 ```typescript
+import { defineConstants } from "nepali-date-library";
+
 const CUSTOM = defineConstants({
   monthEn: [
     "Baishakh", "Jestha", "Ashadh", "Shrawan",
@@ -53,7 +55,7 @@ const CUSTOM = defineConstants({
 
 ## `validateConstants(constants)`
 
-```typescript
+```typescript no-run
 function validateConstants(constants: NepaliConstants): void;
 ```
 

@@ -1,10 +1,10 @@
 ---
 title: date.is_same()
-description: Check whether two dates match across a specified granularity such as year, month, or day.
+description: Check whether two dates fall in the same year, month or day.
 icon: Equal
 ---
 
-The `is_same` method compares the current `NepaliDate` instance with another date at a specified level of granularity, such as year, month, day, hour, or minute. It returns true if both dates match within that specific unit, simplifying range checks and calendar filters.
+The `is_same` method checks whether two dates fall in the same year, the same month of the same year, or on the same day.
 
 ---
 
@@ -29,7 +29,7 @@ def is_same(self, date: NepaliDate, unit: str) -> bool:
 | Parameter | Type | Required | Description |
 | :--- | :--- | :---: | :--- |
 | `date` | `NepaliDate` | Yes | Date instance to compare with. |
-| `unit` | `str` | Yes | Granularity: `"year"`, `"month"`, `"date"`, `"day"`. |
+| `unit` | `str` | Yes | `"year"`, `"month"` or `"day"`. Any other value raises `ValueError`. |
 
 ---
 
@@ -52,7 +52,7 @@ d2 = NepaliDate("2081-07-20")
 print(d1.is_same(d2, "month")) # True
 
 # Different day
-print(d1.is_same(d2, "date"))  # False
+print(d1.is_same(d2, "day"))  # False
 ```
 
 ---

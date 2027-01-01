@@ -49,12 +49,16 @@ new NepaliDate(date: NepaliDate): NepaliDate;
 ### 1. No Arguments
 Constructs an instance set to the current system date and time.
 ```typescript
+import { NepaliDate } from "nepali-date-library";
+
 const now = new NepaliDate();
 ```
 
 ### 2. From JavaScript Date (`Date`)
 Converts a native JavaScript `Date` to its corresponding Bikram Sambat date.
 ```typescript
+import { NepaliDate } from "nepali-date-library";
+
 const jsDate = new Date();
 const date = new NepaliDate(jsDate);
 ```
@@ -62,6 +66,8 @@ const date = new NepaliDate(jsDate);
 ### 3. From String (`string`)
 Parses a date string formatted as `YYYY-MM-DD`, `YYYY/MM/DD`, or `YYYY.MM.DD`.
 ```typescript
+import { NepaliDate } from "nepali-date-library";
+
 const date1 = new NepaliDate("2081-07-15");
 const date2 = new NepaliDate("2081/07/15");
 const date3 = new NepaliDate("2081.07.15");
@@ -72,6 +78,8 @@ const date3 = new NepaliDate("2081.07.15");
 * `month`: **0-indexed** month (`0` for Baisakh to `11` for Chaitra).
 * `day`: Day of month (`1` to `32`).
 ```typescript
+import { NepaliDate } from "nepali-date-library";
+
 // 2081 Kartik 15 (Month 6 is Kartik)
 const date = new NepaliDate(2081, 6, 15);
 ```
@@ -79,6 +87,8 @@ const date = new NepaliDate(2081, 6, 15);
 ### 5. From Timestamp (`number`)
 Initializes the date from an epoch millisecond integer.
 ```typescript
+import { NepaliDate } from "nepali-date-library";
+
 const date = new NepaliDate(1730332800000);
 ```
 
@@ -88,11 +98,13 @@ const date = new NepaliDate(1730332800000);
 
 | Error Message | Trigger Condition |
 | :--- | :--- |
-| `Invalid argument syntax` | Thrown if parameters fail type checks or incomplete arguments are passed. |
+| `Invalid argument syntax` | Thrown if the value is of an unsupported type. |
 | `Invalid date` | Thrown if string parsing encounters non-numeric components. |
 | `Nepal year out of range` | Thrown if year is earlier than `1976` BS or later than `2100` BS. |
 | `Invalid nepali month must be between 1 - 12` | Thrown if string month component is outside `1`–`12`. |
 | `Invalid nepali date must be between 1 - <max> in <year> <month>` | Thrown if the day exceeds the days count for that specific month and year. |
+
+Date strings are checked fully. For separate numbers only the year is checked: a month or day that does not exist rolls over into the next one. Use [`NepaliDate.isValid()`](/docs/nodejs/static/is-valid) to check numbers first. Pass the year, month and day together, because a number with a part missing is read as a timestamp.
 
 ---
 

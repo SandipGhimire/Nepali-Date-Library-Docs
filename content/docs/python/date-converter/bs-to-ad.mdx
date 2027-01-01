@@ -48,9 +48,9 @@ def BStoAD(
 | Error Message | Trigger Condition |
 | :--- | :--- |
 | `Invalid date format. Expected format: YYYY-MM-DD` | Raised if input string fails the regex validation `^\d{4}-\d{2}-\d{2}$`. |
-| `Nepal year out of range` | Raised if the year is earlier than 1976 BS or later than 2100 BS. |
-| `Invalid Nepali month` | Raised if the month number is not between 1 and 12. |
-| `Invalid Nepali date` | Raised if the day number exceeds the actual days in that specific Nepali month. |
+| `Fail to convert BS to AD, Error Detail: Nepal year out of range, Year: <year>` | Raised if the year is earlier than 1976 BS or later than 2100 BS. |
+| `Fail to convert BS to AD, Error Detail: Invalid Nepali month must be between 1 - 12` | Raised if the month number is not between 1 and 12. |
+| `Fail to convert BS to AD, Error Detail: Invalid Nepali date must be between 1 - <max> in <year>-<month>` | Raised if the day number exceeds the actual days in that specific Nepali month. |
 
 ---
 
@@ -68,6 +68,8 @@ print(gregorian_date) # "2023-04-14"
 ### Storing in SQL Databases
 
 ```python
+from nepali_date_library import BStoAD
+
 user_input_bs = "2081-07-15"
 database_ad_date = BStoAD(user_input_bs)
 print(database_ad_date) # "2024-10-31"

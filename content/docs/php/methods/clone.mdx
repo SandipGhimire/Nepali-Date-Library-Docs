@@ -4,7 +4,7 @@ description: Create an independent deep clone of an existing NepaliDate instance
 icon: Copy
 ---
 
-The `clone` method creates and returns an independent duplicate of the current `NepaliDate` instance. Because several library arithmetic and mutation methods alter instances in place, creating a clone allows you to perform calculations without modifying the original date object.
+The `clone` method returns an independent copy of a `NepaliDate`. Setters such as `setDate` change a date in place, so clone it first when you need to keep the original. Methods such as `addDays` already return a new date and do not need a clone.
 
 ---
 
@@ -45,8 +45,8 @@ use NepaliDateLibrary\NepaliDate;
 $original = new NepaliDate('2081-07-15');
 $duplicate = $original->clone();
 
-// Mutating duplicate does not affect original
-$duplicate->addDays(10);
+// Changing the copy does not change the original
+$duplicate->setDate(25);
 
 echo $original->format('YYYY-MM-DD') . PHP_EOL;  // "2081-07-15"
 echo $duplicate->format('YYYY-MM-DD') . PHP_EOL; // "2081-07-25"
@@ -57,4 +57,4 @@ echo $duplicate->format('YYYY-MM-DD') . PHP_EOL; // "2081-07-25"
 ## Related
 
 * [`NepaliDate Constructor`](/docs/php/class/constructor): Copy constructor support.
-* [`date->addDays()`](/docs/php/methods/add-days): In-place day arithmetic.
+* [`date->addDays()`](/docs/php/methods/add-days): Add or subtract days.

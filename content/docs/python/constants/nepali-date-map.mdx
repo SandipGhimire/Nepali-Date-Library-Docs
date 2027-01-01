@@ -55,12 +55,12 @@ from nepali_date_library import nepali_date_map
 
 # Retrieve data for year 2081 BS
 year_2081 = next(item for item in nepali_date_map if item["year"] == 2081)
-print(f"Year: {year_2081['year']}")
+print(f"Year: {year_2081['year']}") # "Year: 2081"
 print(f"Month day counts: {year_2081['days']}")
 
 # Day count for Baisakh (index 0) in 2081 BS
 baisakh_days = year_2081["days"][0]
-print(f"Days in Baisakh 2081: {baisakh_days}")
+print(f"Days in Baisakh 2081: {baisakh_days}") # "Days in Baisakh 2081: 31"
 ```
 
 ---

@@ -71,15 +71,15 @@ use function NepaliDateLibrary\BStoAD;
 
 // Current Nepali date
 $today = new NepaliDate();
-echo $today->format('YYYY-MM-DD');
+echo $today->format('YYYY-MM-DD'); // e.g. "2083-09-17"
 
 // Specific Bikram Sambat date (month 0 is Baisakh)
 $event = new NepaliDate(2081, 6, 15);
-echo $event->format('dddd, MMMM DD, YYYY');
+echo $event->format('DDDD, MMMM DD, YYYY'); // "Thursday, Kartik 15, 2081"
 
 // Standalone date conversion helpers
-$bsDate = ADtoBS('2024-11-15');
-$adDate = BStoAD('2081-07-30');
+$bsDate = ADtoBS('2024-11-15'); // "2081-07-30"
+$adDate = BStoAD('2081-07-30'); // "2024-11-15"
 ```
 
 ---

@@ -68,12 +68,9 @@ jobs:
           NEXT_PUBLIC_UMAMI_SRC: ${{ vars.NEXT_PUBLIC_UMAMI_SRC }}
           NEXT_PUBLIC_UMAMI_WEBSITE_ID: ${{ vars.NEXT_PUBLIC_UMAMI_WEBSITE_ID }}
 
-      - name: Fetch the Python and PHP libraries for the code sample tests
-        run: |
-          # Outside the workspace, so the release commit does not pick them up
-          git clone --quiet --depth 1 https://github.com/SandipGhimire/Nepali-Date-Library-Python.git ../Python
-          git clone --quiet --depth 1 https://github.com/SandipGhimire/Nepali-Date-Library-PHP.git ../PHP
-          composer install --no-dev --no-interaction --quiet --working-dir=../PHP
+      - name: Fetch the libraries that the docs samples run against
+        # Outside the workspace, so the release commit does not pick them up
+        run: scripts/fetch-libraries.sh
 
       - name: Test the production build
         run: pnpm test

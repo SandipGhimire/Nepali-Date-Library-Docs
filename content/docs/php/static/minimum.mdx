@@ -43,7 +43,7 @@ public static function minimum(): DateTimeImmutable;
 use NepaliDateLibrary\NepaliDate;
 
 $minDate = NepaliDate::minimum();
-echo "Earliest supported AD date: " . $minDate->format('Y-m-d') . PHP_EOL;
+echo "Earliest supported AD date: " . $minDate->format('Y-m-d') . PHP_EOL; // "Earliest supported AD date: 1919-04-13"
 
 // Construct NepaliDate from the minimum boundary
 $ndMin = new NepaliDate($minDate);

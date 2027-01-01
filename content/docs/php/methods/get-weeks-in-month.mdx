@@ -33,7 +33,7 @@ public function getWeeksInMonth(): int;
 ## Return Value
 
 * **Type**: `int`
-* **Range**: `4`, `5`, or `6`
+* **Range**: `5` or `6`
 * **Description**: Number of week rows needed for a calendar view.
 
 ---
@@ -44,7 +44,7 @@ public function getWeeksInMonth(): int;
 use NepaliDateLibrary\NepaliDate;
 
 $date = new NepaliDate('2081-01-01');
-echo "Weeks in month: " . $date->getWeeksInMonth();
+echo "Weeks in month: " . $date->getWeeksInMonth(); // "Weeks in month: 6"
 ```
 
 ---

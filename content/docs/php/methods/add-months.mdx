@@ -1,10 +1,10 @@
 ---
 title: date->addMonths()
-description: Add or subtract months to a NepaliDate instance while adjusting for variable month lengths.
+description: Get a new NepaliDate a number of months later or earlier, adjusted to the length of the target month.
 icon: Plus
 ---
 
-The `addMonths` method advances or rewinds the current `NepaliDate` instance by a specified number of months. If the current day of the month exceeds the total days available in the destination month, the method automatically clamps the day to the final valid day of that month to ensure calendar consistency.
+The `addMonths` method returns a new `NepaliDate` that is the given number of months later, or earlier when the number is negative. If the day does not exist in the target month, the result is the last day of that month. The date you call it on does not change, so keep the returned value. The time of the result is always 05:45 in Nepal, which is midnight UTC.
 
 ---
 
@@ -35,7 +35,7 @@ public function addMonths(int $months): self;
 ## Return Value
 
 * **Type**: `NepaliDate`
-* **Description**: Returns `$this` after mutation.
+* **Description**: A new date. The original is not changed.
 
 ---
 
@@ -45,8 +45,8 @@ public function addMonths(int $months): self;
 use NepaliDateLibrary\NepaliDate;
 
 $date = new NepaliDate('2081-01-15');
-$date->addMonths(6);
-echo $date->format('YYYY-MM-DD'); // "2081-07-15"
+$later = $date->addMonths(6);
+echo $later->format('YYYY-MM-DD'); // "2081-07-15"
 ```
 
 ---

@@ -40,6 +40,10 @@ echo $date->getEnglishDate()->format('Y-m-d'); // "2024-10-31"
 Because `$date->getMonth()` is zero based, add 1 when outputting conventional month numbers:
 
 ```php
+use NepaliDateLibrary\NepaliDate;
+
+$date = new NepaliDate('2081-07-15');
+
 $humanMonth = $date->getMonth() + 1; // 7
 echo NepaliDate::getMonthName($date->getMonth()); // "Kartik"
 ```

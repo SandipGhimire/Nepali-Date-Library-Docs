@@ -44,9 +44,11 @@ NepaliDate(timestamp_ms: int) -> NepaliDate
 
 | Parameter | Type | Required | Description |
 | :--- | :--- | :---: | :--- |
-| `year_or_date` | `int`, `str`, `datetime`, `NepaliDate`, `None` | No | Year integer, ISO date string, Gregorian datetime, or another NepaliDate instance. |
+| `year_or_date` | `int`, `str`, `datetime`, `NepaliDate`, `None` | No | Bikram Sambat year, Unix timestamp in milliseconds, `YYYY-MM-DD` Bikram Sambat date string, native date, or another `NepaliDate`. Leave it out for the current time. |
 | `month` | `int` | No | Zero based month index from `0` for Baisakh to `11` for Chaitra when specifying integers. |
 | `day` | `int` | No | Day of the month from `1` to `32` depending on the year and month. |
+
+Pass the year, month and day together. A single integer, or an integer with a part missing, is read as a timestamp. Integers are checked only for the year: a month or day that does not exist rolls over into the next one. Date strings are checked fully. Use `is_valid` to check integers first.
 
 ---
 
@@ -71,6 +73,8 @@ print(now.format("YYYY-MM-DD"))
 ### From Numeric Coordinates
 
 ```python
+from nepali_date_library import NepaliDate
+
 # Month 0 is Baisakh, Day 1
 new_year = NepaliDate(2081, 0, 1)
 print(new_year.format("YYYY-MM-DD")) # "2081-01-01"
@@ -79,6 +83,8 @@ print(new_year.format("YYYY-MM-DD")) # "2081-01-01"
 ### From Date String
 
 ```python
+from nepali_date_library import NepaliDate
+
 # Delimiters can be hyphens, slashes, or dots
 date1 = NepaliDate("2081-07-15")
 date2 = NepaliDate("2081/07/15")
@@ -89,6 +95,7 @@ date3 = NepaliDate("2081.07.15")
 
 ```python
 from datetime import datetime, timezone
+from nepali_date_library import NepaliDate
 
 ad_date = datetime(2024, 10, 31, tzinfo=timezone.utc)
 nd = NepaliDate(ad_date)

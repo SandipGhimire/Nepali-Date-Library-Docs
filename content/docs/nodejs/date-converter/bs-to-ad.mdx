@@ -52,10 +52,7 @@ function BStoAD(
 | Error Message | Trigger Condition |
 | :--- | :--- |
 | `Invalid date format. Expected format: YYYY-MM-DD` | Thrown if `bsDate` fails the format regex `^\d{4}-\d{2}-\d{2}$`. |
-| `Nepal year out of range` | Thrown if year is earlier than `1976` BS or later than `2100` BS. |
-| `Invalid nepali month must be between 1 - 12` | Thrown if month component is not within `1` to `12`. |
-| `Invalid nepali date must be between 1 - <max> in <year> <month>` | Thrown if the day exceeds the verified days for that specific month and year. |
-| `DateConversionError: Failed to convert BS to AD` | Wrapped error for conversion failures. |
+| `Failed to convert BS to AD` | Thrown if the year, month or day does not exist. The `name` of this error is `DateConversionError`, and its `cause` holds the exact reason, such as `Invalid nepali month must be between 1 - 12`. |
 
 ---
 
@@ -72,7 +69,7 @@ console.log(adDate); // "2024-10-31"
 
 ### Converting Month with 32 Days
 
-Bikram Sambat summer months can contain 32 days. `BStoAD` validates the exact ephemeris for that year:
+Bikram Sambat summer months can contain 32 days. `BStoAD` uses the exact month lengths of that year:
 
 ```typescript
 import { BStoAD } from "nepali-date-library";
@@ -98,7 +95,7 @@ function prepareUserForStorage(input: UserRegistrationInput) {
   return {
     fullName: input.fullName,
     birthDateBS: input.birthDateBS,
-    birthDateAD: BStoAD(input.birthDateBS), // "1998-07-27"
+    birthDateAD: BStoAD(input.birthDateBS), // "1998-07-28"
   };
 }
 ```

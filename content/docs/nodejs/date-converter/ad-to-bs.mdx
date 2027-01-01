@@ -4,7 +4,7 @@ description: Pure helper function to convert Gregorian calendar date strings int
 icon: ArrowRight
 ---
 
-The `ADtoBS` function performs direct mathematical conversion of a Gregorian date string into its corresponding Bikram Sambat date string. It accepts standard date formats and returns the converted Nepali date, handling month day variations and leap year calculations automatically without external dependencies.
+The `ADtoBS` function converts a Gregorian date string to a Bikram Sambat date string. Both use the format `YYYY-MM-DD`. The result does not depend on the timezone of the computer.
 
 ---
 
@@ -52,8 +52,9 @@ function ADtoBS(
 | Error Message | Trigger Condition |
 | :--- | :--- |
 | `Invalid date format. Expected format: YYYY-MM-DD` | Thrown if `adDate` fails the format regex `^\d{4}-\d{2}-\d{2}$`. |
-| `Invalid date input '<adDate>'` | Thrown if date values produce `NaN` (e.g. `2024-02-31`). |
-| `DateConversionError: Failed to convert AD to BS` | Thrown if the date falls outside the verified ephemeris boundary (1919-04-13 to 2044-04-12 AD). |
+| `Failed to convert AD to BS` | Thrown if the date is outside the supported range, 1919-04-13 to 2044-04-12 AD. The `name` of this error is `DateConversionError`, and its `cause` holds the original error. |
+
+A day that does not exist, such as `2024-02-31`, is not rejected. It rolls over to the next month, so check user input first.
 
 ---
 

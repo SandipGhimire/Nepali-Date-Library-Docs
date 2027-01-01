@@ -23,13 +23,11 @@ The date converter utilities provide pure standalone functions for converting da
 
 ## Timezone Drift Prevention
 
-One of the most frequent bugs when converting dates in distributed environments is **single-day shifting caused by local server timezones**.
+A common bug is a result that is one day off because of the timezone of the server.
 
-For example, parsing `"2024-11-01"` using `new Date("2024-11-01")` in a system running in UTC-5 (Eastern Time) produces `2024-10-31 19:00:00`, which erroneously converts to the previous Nepali date.
+For example, `new Date(2024, 10, 1)` is midnight **on that computer**. On a server in Tokyo (UTC+9) that moment is still 20:45 on 31 October in Nepal, so `new NepaliDate(new Date(2024, 10, 1))` gives the previous Nepali date.
 
-`ADtoBS` and `BStoAD` internally enforce **strict UTC parsing** via `Date.UTC`:
-- `"2024-11-01"` is always resolved at `2024-11-01T00:00:00.000Z`.
-- Conversions produce identical results regardless of whether your code runs in Tokyo (UTC+9), Kathmandu (UTC+5:45), London (UTC+0), or San Francisco (UTC-8).
+`ADtoBS` and `BStoAD` take and return plain `YYYY-MM-DD` strings, so they give the same result everywhere. To create a `NepaliDate` from a calendar day, use a UTC date such as `new Date("2024-11-01")`.
 
 ---
 
@@ -51,7 +49,7 @@ Passing strings with non-standard delimiters or single digits (e.g. `2081-7-5` o
 
 ## Error Handling & `DateConversionError`
 
-All conversion errors throw a descriptive exception or an instance of `DateConversionError` containing the underlying cause:
+A string in the wrong format throws an `Error`. A date that cannot be converted throws an error named `DateConversionError`, with the original error in its `cause`:
 
 ```typescript
 import { ADtoBS } from "nepali-date-library";
@@ -60,7 +58,7 @@ try {
   const bsDate = ADtoBS("invalid-date-string");
 } catch (error) {
   if (error instanceof Error) {
-    console.error(error.message); // "Invalid date format. Expected format: YYYY-MM-DD"
+    console.log(error.message); // "Invalid date format. Expected format: YYYY-MM-DD"
   }
 }
 ```

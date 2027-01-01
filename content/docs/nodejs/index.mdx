@@ -79,15 +79,15 @@ import { NepaliDate, ADtoBS, BStoAD } from "nepali-date-library";
 
 // 1. Current Nepali date
 const today = new NepaliDate();
-console.log(today.format("YYYY-MM-DD")); // e.g. "2081-06-29"
+console.log(today.format("YYYY-MM-DD")); // e.g. "2083-09-17"
 
 // 2. Parse a BS date
 const event = new NepaliDate("2081-07-15");
-console.log(event.format("DDDD, MMMM D, YYYY")); // "Friday, Kartik 15, 2081"
+console.log(event.format("DDDD, MMMM D, YYYY")); // "Thursday, Kartik 15, 2081"
 
 // 3. Convert to JavaScript Date (Gregorian AD)
-const adDate = event.toJsDate();
-console.log(adDate.toISOString()); // "2024-10-31T18:15:00.000Z"
+const adDate = event.getEnglishDate();
+console.log(adDate.toISOString()); // "2024-10-31T00:00:00.000Z"
 
 // 4. Standalone conversion helpers
 const bs = ADtoBS("2024-11-15"); // "2081-07-30"
@@ -104,7 +104,7 @@ const ad = BStoAD("2081-07-30"); // "2024-11-15"
 - **Extensible Calendar Data**: Subclass `NepaliDate` to supply custom `dateMap` entries, epochs, or localized labels via `defineConstants()`.
 - **Date Arithmetic**: Add and subtract days, months, and years with accurate month-day boundary clamping.
 - **Fiscal Year Engine**: Built-in calculation for Nepali fiscal years (Shrawan to Ashadh) and financial quarters.
-- **Devanagari Localization**: Native formatting with Nepali numerals (`२०८१`), month names (`कार्तिक`), and weekdays (`शुक्रबार`).
+- **Devanagari Localization**: Native formatting with Nepali numerals (`२०८१`), month names (`कार्तिक`), and weekdays (`बिहिबार`).
 
 ---
 
@@ -116,5 +116,5 @@ const ad = BStoAD("2081-07-30"); // "2024-11-15"
 | **npm Registry** | [npmjs.com/package/nepali-date-library](https://www.npmjs.com/package/nepali-date-library) |
 | **GitHub Repository** | [SandipGhimire/Nepali-Date-Library-NodeJS](https://github.com/SandipGhimire/Nepali-Date-Library-NodeJS) |
 | **Download Metrics** | [View Stats on npmjs.com](https://www.npmjs.com/package/nepali-date-library) |
-| **Runtime Support** | Node.js 18+, Bun 1.0+, Deno, Modern Browsers |
+| **Runtime Support** | Node.js 8+, Bun 1.0+, Deno, Modern Browsers |
 | **License** | MIT |

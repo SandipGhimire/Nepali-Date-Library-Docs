@@ -44,8 +44,8 @@ function BStoAD(string $bsDate, string $dateClass = NepaliDate::class): string;
 
 | Exception Class | Trigger Condition |
 | :--- | :--- |
-| `InvalidArgumentException` | Thrown if input does not match format `YYYY-MM-DD` or has out of range year, month, or day values. |
-| `RuntimeException` | Thrown if the conversion calculation fails unexpectedly. |
+| `InvalidArgumentException` | Thrown if the input does not match the format `YYYY-MM-DD`. |
+| `RuntimeException` | Thrown if the year, month or day does not exist. `getPrevious()` returns the exact cause. |
 
 ---
 
@@ -63,6 +63,8 @@ echo $gregorianDate; // "2023-04-14"
 ### Storing in SQL Databases
 
 ```php
+use function NepaliDateLibrary\BStoAD;
+
 $userInputBs = '2081-07-15';
 $databaseAdDate = BStoAD($userInputBs);
 echo $databaseAdDate; // "2024-10-31"

@@ -1,10 +1,10 @@
 ---
 title: NepaliDate.get_calendar_days()
-description: Static utility to generate a complete forty two cell calendar grid matrix for any month and year.
+description: Get the day numbers for a 42-cell month view, including the neighbouring months.
 icon: Grid
 ---
 
-The `get_calendar_days` static method generates a complete forty two cell grid structure representing six rows of seven days for displaying a monthly calendar view. It includes trailing days from the previous month and leading days from the next month to fill out the matrix, simplifying the creation of date pickers and visual calendar components.
+The class method `get_calendar_days` returns the day numbers for a month view of six rows of seven days, starting on Sunday. It gives you the last days of the previous month, every day of the month, and the first days of the next month to fill the 42 cells.
 
 ---
 
@@ -37,13 +37,12 @@ def get_calendar_days(cls, year: int, month: int) -> Dict[str, Any]:
 ## Return Value
 
 * **Type**: `Dict[str, Any]`
-* **Structure**:
-  * `"year"`: Bikram Sambat year.
-  * `"month"`: Month index.
-  * `"days"`: List of 42 cell dictionaries with keys:
-    * `"date"`: `NepaliDate` instance.
-    * `"isCurrentMonth"`: Boolean indicating if day belongs to requested month.
-    * `"day"`: Day integer.
+* **Structure**: A dictionary with these keys:
+  * `"prev_remaining_days"`: Number of days shown from the previous month.
+  * `"prev_month"`: Dictionary with the `"year"`, `"month"` and `"days"` of the previous month. `"days"` holds only the days that are shown.
+  * `"current_month"`: The same for the requested month, with all its days.
+  * `"next_month"`: The same for the next month, with the days that fill the last rows.
+  * `"remaining_days"`: Number of days shown from the next month.
 
 ---
 
@@ -52,15 +51,20 @@ def get_calendar_days(cls, year: int, month: int) -> Dict[str, Any]:
 ```python
 from nepali_date_library import NepaliDate
 
-# Generate grid matrix for Kartik 2081 BS (month index 6)
+# Kartik 2081 BS (month index 6) starts on a Thursday
 grid = NepaliDate.get_calendar_days(2081, 6)
 
-print(f"Total cells: {len(grid['days'])}") # 42 cells
+print(grid["prev_month"]["days"]) # [27, 28, 29, 30]
+print(len(grid["current_month"]["days"])) # 30
+print(grid["next_month"]["days"]) # [1, 2, 3, 4, 5, 6, 7, 8]
 
-# Print each day in the calendar view
-for cell in grid["days"]:
-    status = "Current" if cell["isCurrentMonth"] else "Neighbor"
-    print(f"Day {cell['day']} ({status})")
+# The 42 cells in order, ready to split into rows of seven
+cells = [
+    *grid["prev_month"]["days"],
+    *grid["current_month"]["days"],
+    *grid["next_month"]["days"],
+]
+print(len(cells)) # 42
 ```
 
 ---

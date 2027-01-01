@@ -51,10 +51,10 @@ Unlike the Gregorian calendar which inserts a leap day every 4 years on February
 import { NepaliDate } from "nepali-date-library";
 
 const date2081 = new NepaliDate("2081-01-01");
-console.log(date2081.isLeapYear());
+console.log(date2081.isLeapYear()); // true (366 days)
 
 const date2080 = new NepaliDate("2080-01-01");
-console.log(date2080.isLeapYear());
+console.log(date2080.isLeapYear()); // false (365 days)
 ```
 
 ---

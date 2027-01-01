@@ -4,7 +4,7 @@ description: Set year, month, and day coordinates simultaneously on a NepaliDate
 icon: Edit3
 ---
 
-The `set` method updates the Bikram Sambat year, zero based month index, and day values of the current `NepaliDate` instance in a single atomic call. It validates the combined coordinates against the calendar map and recalculates the internal timestamp.
+The `set` method changes the year, month and day of a date in place in one call. Months start at 0. Only the year is checked: a month or day that does not exist rolls over into the next one. Use `isValid` first if you want to reject such values.
 
 ---
 

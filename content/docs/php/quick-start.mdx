@@ -18,26 +18,24 @@ Initialize dates representing the current moment, specific Bikram Sambat coordin
 require 'vendor/autoload.php';
 
 use NepaliDateLibrary\NepaliDate;
-use DateTimeImmutable;
-use DateTimeZone;
 
 // Current date and time in Nepal
 $now = new NepaliDate();
-echo $now->format('YYYY-MM-DD') . PHP_EOL;
+echo $now->format('YYYY-MM-DD') . PHP_EOL; // e.g. "2083-09-17"
 
 // Specific Bikram Sambat date (Year, Month 0-11, Day 1-32)
-// Month index 6 corresponds to Kartik
+// Month 5 is Aswin (0 = Baisakh, 11 = Chaitra)
 $constitutionDay = new NepaliDate(2072, 5, 3);
-echo $constitutionDay->format('YYYY-MM-DD') . PHP_EOL;
+echo $constitutionDay->format('YYYY-MM-DD') . PHP_EOL; // "2072-06-03"
 
 // Parse from standard string formats (YYYY-MM-DD, YYYY/MM/DD, YYYY.MM.DD)
 $parsedDate = new NepaliDate('2081-07-15');
-echo $parsedDate->format('MMMM DD, YYYY') . PHP_EOL;
+echo $parsedDate->format('MMMM DD, YYYY') . PHP_EOL; // "Kartik 15, 2081"
 
 // From native PHP DateTimeInterface object
 $gregorian = DateTimeImmutable::createFromFormat('!Y-m-d', '2024-10-31', new DateTimeZone('UTC'));
 $fromGregorian = new NepaliDate($gregorian);
-echo $fromGregorian->format('YYYY-MM-DD') . PHP_EOL;
+echo $fromGregorian->format('YYYY-MM-DD') . PHP_EOL; // "2081-07-15"
 ```
 
 ---
@@ -65,7 +63,7 @@ echo $adString . PHP_EOL; // "2024-11-15"
 
 ## 3. Date Arithmetic
 
-Add or subtract days, months, and years with automatic rollover:
+Add or subtract days, months and years. Each call returns a new date and leaves the original unchanged:
 
 ```php
 <?php
@@ -75,23 +73,23 @@ use NepaliDateLibrary\NepaliDate;
 $date = new NepaliDate('2081-01-25');
 
 // Add 15 days (automatically transitions to Jestha)
-$date->addDays(15);
-echo $date->format('YYYY-MM-DD') . PHP_EOL;
+$later = $date->addDays(15);
+echo $later->format('YYYY-MM-DD') . PHP_EOL; // "2081-02-09"
 
 // Add 3 months
-$date->addMonths(3);
-echo $date->format('YYYY-MM-DD') . PHP_EOL;
+$muchLater = $later->addMonths(3);
+echo $muchLater->format('YYYY-MM-DD') . PHP_EOL; // "2081-05-09"
 
 // Calculate difference in days between two dates
 $d1 = new NepaliDate('2081-01-01');
 $d2 = new NepaliDate('2081-01-15');
-$diffDays = $d2->diff($d1, 'days');
-echo "Days difference: {$diffDays}" . PHP_EOL;
+$diffDays = $d2->diff($d1, 'day');
+echo "Days difference: {$diffDays}" . PHP_EOL; // 14
 ```
 
 ---
 
-## 4. Fiscal Year and Trimesters
+## 4. Fiscal Year and Quarters
 
 Query official Nepalese fiscal calendar information:
 
@@ -102,18 +100,18 @@ use NepaliDateLibrary\NepaliDate;
 
 $date = new NepaliDate('2081-06-15');
 
-// Active fiscal quarter (trimester 1 to 4)
+// Active fiscal quarter (1 to 4)
 $quarter = $date->getCurrentFiscalYearQuarter();
-echo "Fiscal Quarter: {$quarter}" . PHP_EOL;
+echo "Fiscal Quarter: {$quarter}" . PHP_EOL; // 1
 
-// Current fiscal year starting integer
+// Starting year of today's fiscal year
 $fy = NepaliDate::getCurrentFiscalYear();
-echo "Current Fiscal Year: {$fy}" . PHP_EOL;
+echo "Current Fiscal Year: {$fy}" . PHP_EOL; // e.g. 2083
 
 // Start and end dates of the active fiscal quarter
 $dates = $date->getCurrentFiscalYearQuarterDates();
-echo "Quarter starts: " . $dates['start']->format('YYYY-MM-DD') . PHP_EOL;
-echo "Quarter ends:   " . $dates['end']->format('YYYY-MM-DD') . PHP_EOL;
+echo "Quarter starts: " . $dates['start']->format('YYYY-MM-DD') . PHP_EOL; // 2081-04-01
+echo "Quarter ends:   " . $dates['end']->format('YYYY-MM-DD') . PHP_EOL; // 2081-06-30
 ```
 
 ---
@@ -130,9 +128,10 @@ use NepaliDateLibrary\NepaliDate;
 $date = new NepaliDate('2081-07-15');
 
 // English format tokens
-echo $date->format('dddd, MMMM DD, YYYY') . PHP_EOL;
-// "Friday, Kartik 15, 2081"
+echo $date->format('DDDD, MMMM DD, YYYY') . PHP_EOL;
+// "Thursday, Kartik 15, 2081"
 
 // Devanagari format tokens
-echo $date->format('NDDD, NMMM NDD, NYYY') . PHP_EOL;
+echo $date->format('dddd, mmmm dd, yyyy') . PHP_EOL;
+// "बिहिबार, कार्तिक १५, २०८१"
 ```

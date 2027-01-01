@@ -1,10 +1,10 @@
 ---
 title: NepaliDate::getFiscalYearQuarter()
-description: Static method to determine the fiscal trimester number for any specified month index.
+description: Get the first and last day of a quarter in any Nepali fiscal year.
 icon: SearchCheck
 ---
 
-The static `getFiscalYearQuarter` method determines the fiscal trimester number corresponding to a given Bikram Sambat month index from 0 to 11. It allows quick lookups without needing to instantiate a full NepaliDate object, making it useful in financial aggregation pipelines and reporting utilities.
+The static method `getFiscalYearQuarter` returns the first and last day of one quarter of a Nepali fiscal year. Quarter 1 starts on 1 Shrawan. Quarter 4 (Baisakh to Ashadh) falls in the next calendar year.
 
 ---
 
@@ -28,7 +28,7 @@ public static function getFiscalYearQuarter(int $quarter, ?int $fiscalYear = nul
 
 | Parameter | Type | Required | Description |
 | :--- | :--- | :---: | :--- |
-| `$quarter` | `int` | Yes | Trimester index from `1` to `4`. |
+| `$quarter` | `int` | Yes | Quarter from `1` to `4`. |
 | `$fiscalYear` | `int`, `null` | No | Starting Bikram Sambat year of the fiscal period. Defaults to current fiscal year. |
 
 ---
@@ -48,8 +48,8 @@ use NepaliDateLibrary\NepaliDate;
 // Get boundaries for Q2 of fiscal year 2081/82 BS
 $q2Dates = NepaliDate::getFiscalYearQuarter(2, 2081);
 
-echo "Start: " . $q2Dates['start']->format('YYYY-MM-DD') . PHP_EOL; // 1 Kartik
-echo "End:   " . $q2Dates['end']->format('YYYY-MM-DD') . PHP_EOL;   // Last day of Poush
+echo "Start: " . $q2Dates['start']->format('YYYY-MM-DD') . PHP_EOL; // "2081-07-01" (1 Kartik)
+echo "End:   " . $q2Dates['end']->format('YYYY-MM-DD') . PHP_EOL;   // "2081-09-29" (last day of Poush)
 ```
 
 ---

@@ -4,7 +4,7 @@ description: Set the Bikram Sambat year on a NepaliDate instance within the supp
 icon: Edit3
 ---
 
-The `setYear` method updates the four digit Bikram Sambat year on the current `NepaliDate` instance and adjusts the timestamp accordingly. The target year must fall within the supported range between 1976 and 2100 BS.
+The `setYear` method changes the Bikram Sambat year of a date in place. The year must be between 1976 and 2100 BS. If the day does not exist in that year, the date rolls over to the 1st of the next month.
 
 ---
 

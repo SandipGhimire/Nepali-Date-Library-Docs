@@ -33,7 +33,7 @@ def get_weeks_in_month(self) -> int:
 ## Return Value
 
 * **Type**: `int`
-* **Range**: `4`, `5`, or `6`
+* **Range**: `5` or `6`
 * **Description**: Number of week rows needed for a calendar view.
 
 ---
@@ -44,7 +44,7 @@ def get_weeks_in_month(self) -> int:
 from nepali_date_library import NepaliDate
 
 date = NepaliDate("2081-01-01")
-print(f"Weeks in month: {date.get_weeks_in_month()}")
+print(f"Weeks in month: {date.get_weeks_in_month()}") # "Weeks in month: 6"
 ```
 
 ---

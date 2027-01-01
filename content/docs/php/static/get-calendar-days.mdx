@@ -1,10 +1,10 @@
 ---
 title: NepaliDate::getCalendarDays()
-description: Static utility to generate a complete forty two cell calendar grid matrix for any month and year.
+description: Get the day numbers for a 42-cell month view, including the neighbouring months.
 icon: Grid
 ---
 
-The `getCalendarDays` static method generates a complete forty two cell grid structure representing six rows of seven days for displaying a monthly calendar view. It includes trailing days from the previous month and leading days from the next month to fill out the matrix, simplifying the creation of date pickers and visual calendar components.
+The static method `getCalendarDays` returns the day numbers for a month view of six rows of seven days, starting on Sunday. It gives you the last days of the previous month, every day of the month, and the first days of the next month to fill the 42 cells.
 
 ---
 
@@ -35,14 +35,13 @@ public static function getCalendarDays(int $year, int $month): array;
 
 ## Return Value
 
-* **Type**: `array{year: int, month: int, days: array<int, array{date: NepaliDate, isCurrentMonth: bool, day: int}>}`
-* **Structure**:
-  * `'year'`: Bikram Sambat year integer.
-  * `'month'`: Month index integer.
-  * `'days'`: List of 42 cell associative arrays with keys:
-    * `'date'`: `NepaliDate` instance.
-    * `'isCurrentMonth'`: Boolean indicating if day belongs to requested month.
-    * `'day'`: Day number integer.
+* **Type**: `array`
+* **Structure**: An array with these keys:
+  * `'prevRemainingDays'`: Number of days shown from the previous month.
+  * `'prevMonth'`: Array with the `'year'`, `'month'` and `'days'` of the previous month. `'days'` holds only the days that are shown.
+  * `'currentMonth'`: The same for the requested month, with all its days.
+  * `'nextMonth'`: The same for the next month, with the days that fill the last rows.
+  * `'remainingDays'`: Number of days shown from the next month.
 
 ---
 
@@ -51,16 +50,20 @@ public static function getCalendarDays(int $year, int $month): array;
 ```php
 use NepaliDateLibrary\NepaliDate;
 
-// Generate grid matrix for Kartik 2081 BS (month index 6)
+// Kartik 2081 BS (month index 6) starts on a Thursday
 $grid = NepaliDate::getCalendarDays(2081, 6);
 
-echo "Total cells: " . count($grid['days']) . PHP_EOL; // 42 cells
+echo implode(', ', $grid['prevMonth']['days']) . PHP_EOL; // "27, 28, 29, 30"
+echo count($grid['currentMonth']['days']) . PHP_EOL; // 30
+echo implode(', ', $grid['nextMonth']['days']) . PHP_EOL; // "1, 2, 3, 4, 5, 6, 7, 8"
 
-// Iterate cells in monthly view
-foreach ($grid['days'] as $cell) {
-    $status = $cell['isCurrentMonth'] ? 'Current' : 'Neighbor';
-    echo "Day {$cell['day']} ({$status})" . PHP_EOL;
-}
+// The 42 cells in order, ready to split into rows of seven
+$cells = array_merge(
+    $grid['prevMonth']['days'],
+    $grid['currentMonth']['days'],
+    $grid['nextMonth']['days']
+);
+echo count($cells); // 42
 ```
 
 ---

@@ -57,18 +57,18 @@ import { NepaliDate } from "nepali-date-library";
 
 // Current date
 const today = new NepaliDate();
-console.log(today.format("YYYY-MM-DD")); // e.g. 2081-06-29
+console.log(today.format("YYYY-MM-DD")); // e.g. 2083-09-17
 
 // Parse BS date
 const date = new NepaliDate("2080-01-01");
 
 // Convert to AD (JavaScript Date object)
-const adDate = date.toJsDate();
-console.log(adDate.toISOString());
+const adDate = date.getEnglishDate();
+console.log(adDate.toISOString()); // "2023-04-14T00:00:00.000Z"
 
-// Date arithmetic
-date.addDays(15);
-console.log(date.format("DD MMMM YYYY"));
+// Date arithmetic returns a new date
+const later = date.addDays(15);
+console.log(later.format("DD MMMM YYYY")); // "16 Baisakh 2080"
 ```
 
 ### Python
@@ -78,18 +78,18 @@ from nepali_date_library import NepaliDate
 
 # Current date
 today = NepaliDate()
-print(today.format("YYYY-MM-DD"))
+print(today.format("YYYY-MM-DD")) # e.g. 2083-09-17
 
 # Parse specific BS date
 date = NepaliDate("2080-01-01")
 
 # Convert to AD
-ad_date = date.to_datetime()
-print(ad_date)
+ad_date = date.get_english_date()
+print(ad_date.date()) # 2023-04-14
 
-# Add days
-date.add_days(15)
-print(date.format("DD MMMM YYYY"))
+# Date arithmetic returns a new date
+later = date.add_days(15)
+print(later.format("DD MMMM YYYY")) # "16 Baisakh 2080"
 ```
 
 ### PHP
@@ -98,22 +98,25 @@ print(date.format("DD MMMM YYYY"))
 use NepaliDateLibrary\NepaliDate;
 
 // Current date
-$date = new NepaliDate();
-echo $date->format("YYYY-MM-DD");
+$today = new NepaliDate();
+echo $today->format("YYYY-MM-DD"); // e.g. 2083-09-17
 
 // Parse specific date
-$customDate = new NepaliDate("2080-01-01");
+$date = new NepaliDate("2080-01-01");
 
-// Date manipulation
-$customDate->addDays(15);
-echo $customDate->format("DD MMMM YYYY");
+// Convert to AD
+echo $date->getEnglishDate()->format("Y-m-d"); // "2023-04-14"
+
+// Date arithmetic returns a new date
+$later = $date->addDays(15);
+echo $later->format("DD MMMM YYYY"); // "16 Baisakh 2080"
 ```
 
 ---
 
 ## Supported Range
 
-The library supports Bikram Sambat dates from **2000 BS to 2090+ BS** with verified month data spanning:
+The library supports 125 Bikram Sambat years, from 1976 to 2100 BS:
 
 - **Bikram Sambat (BS)**: `1976/01/01` to `2100/12/31`
-- Includes accurate leap years, differing month day counts, and official government calendar mappings.
+- **Gregorian (AD)**: `1919-04-13` to `2044-04-12`

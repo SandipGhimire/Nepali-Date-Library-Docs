@@ -4,7 +4,7 @@ description: Create an independent deep clone of an existing NepaliDate instance
 icon: Copy
 ---
 
-The `clone` method creates and returns an independent duplicate of the current `NepaliDate` instance. Because several library arithmetic and mutation methods alter instances in place, creating a clone allows you to perform calculations without modifying the original date object.
+The `clone` method returns an independent copy of a `NepaliDate`. Setters such as `setDate` change a date in place, so clone it first when you need to keep the original. Methods such as `addDays` already return a new date and do not need a clone.
 
 ---
 
@@ -47,7 +47,7 @@ import { NepaliDate } from "nepali-date-library";
 const original = new NepaliDate("2081-01-15");
 const duplicate = original.clone();
 
-// Mutating duplicate does not impact original
+// Changing the copy does not change the original
 duplicate.setDate(20);
 
 console.log(original.format("YYYY-MM-DD"));  // "2081-01-15"

@@ -39,7 +39,7 @@ getDay(): number;
 | :---: | :--- | :--- |
 | `0` | Sunday | आइतबार |
 | `1` | Monday | सोमबार |
-| `2` | Tuesday | मङ्गलबार |
+| `2` | Tuesday | मंगलबार |
 | `3` | Wednesday | बुधबार |
 | `4` | Thursday | बिहिबार |
 | `5` | Friday | शुक्रबार |
@@ -52,9 +52,9 @@ getDay(): number;
 ```typescript
 import { NepaliDate } from "nepali-date-library";
 
-// 2081 Kartik 15 fell on a Friday
+// 2081 Kartik 15 was a Thursday
 const date = new NepaliDate("2081-07-15");
-console.log(date.getDay()); // 5
+console.log(date.getDay()); // 4
 ```
 
 ---

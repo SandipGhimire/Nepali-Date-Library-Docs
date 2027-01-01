@@ -45,11 +45,11 @@ This method does not take any parameters.
 import { NepaliDate } from "nepali-date-library";
 
 const maxDate = NepaliDate.maximum();
-console.log(maxDate.toISOString());
+console.log(maxDate.toISOString()); // "2044-04-12T00:00:00.000Z"
 
 // Converting maximum back to NepaliDate
 const nepaliMax = new NepaliDate(maxDate);
-console.log(nepaliMax.format("YYYY-MM-DD")); // "2100-12-30" (or 31)
+console.log(nepaliMax.format("YYYY-MM-DD")); // "2100-12-31"
 ```
 
 ---

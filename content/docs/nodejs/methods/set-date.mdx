@@ -1,10 +1,10 @@
 ---
 title: date.setDate()
-description: Set the day of the month on a NepaliDate instance and recalculate its timestamp.
+description: Change the day of the month of a NepaliDate in place.
 icon: Edit3
 ---
 
-The `setDate` method updates the day of the month for the current `NepaliDate` instance and recalculates its underlying Gregorian timestamp. It validates the new day against the maximum number of days available in the active month.
+The `setDate` method changes the day of the month of a date in place. A day that does not exist in the month rolls over, so day 32 of a 31-day month becomes the 1st of the next month. Use `isValid` first if you want to reject such values.
 
 ---
 
@@ -28,7 +28,7 @@ setDate(day: number): void;
 
 | Parameter | Type | Required | Description |
 | :--- | :--- | :---: | :--- |
-| `day` | `number` | Yes | Day of the month (`1` to `32`, validated against current month's length). |
+| `day` | `number` | Yes | Day of the month (`1` to `32`). |
 
 ---
 
@@ -41,9 +41,7 @@ setDate(day: number): void;
 
 ## Exceptions
 
-| Error Message | Trigger Condition |
-| :--- | :--- |
-| `Invalid nepali date must be between 1 - <max> in <year> <month>` | Thrown if `day` is less than `1` or greater than the maximum days in the current month for this year. |
+Throws an `Error` with the message `Nepal year out of range!` or `Date is out of supported range` if the result is outside 1976 to 2100 BS. A month or day that does not exist does not throw. It rolls over into the next one.
 
 ---
 

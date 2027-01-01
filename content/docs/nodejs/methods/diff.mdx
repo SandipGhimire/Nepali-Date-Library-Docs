@@ -1,10 +1,10 @@
 ---
 title: date.diff()
-description: Calculate the chronological difference between two NepaliDate instances in specific time units.
+description: Get the difference between two NepaliDate instances in days, months or years.
 icon: Divide
 ---
 
-The `diff` method calculates the elapsed time duration between the current `NepaliDate` instance and another date object. It can return the difference in days, months, years, hours, minutes, seconds, or milliseconds, making it suitable for calculating age, tenure, or interval durations.
+The `diff` method returns the difference between two dates in days, months or years. The result is positive when the date you call it on is later. Months and years compare only the calendar fields, so the last day of one year and the first day of the next are 1 year apart. To get an age, also compare the month and day. Days are counted as full 24 hour periods, rounded down, so compare dates that have the same time of day.
 
 ---
 

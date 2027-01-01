@@ -72,11 +72,13 @@ Docs/
 │   └── source.ts               # Fumadocs MDX source collection
 ├── public/                     # Static assets, logos, and generated SEO files
 ├── scripts/
+│   ├── fetch-libraries.sh      # Clones and builds the libraries for the docs sample tests
 │   ├── generate-seo.mjs        # Pre-build scanner generating sitemap & llms.txt
 │   └── patch-tailwindcss.cjs   # Build patch for Tailwind v4 integration
 ├── deploy.sh                   # Safe, conflict-free server deployment script
 └── .github/
     └── workflows/
+        ├── test.yml            # Builds the site and runs every docs sample on push and pull request
         └── build-and-push.yml  # Manual GitHub Actions compiler & release publisher
 ```
 

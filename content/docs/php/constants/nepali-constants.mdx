@@ -25,6 +25,9 @@ use NepaliDateLibrary\Helper\NepaliConstants;
 Creates a `NepaliConstants` instance by merging `$overrides` onto the bundled defaults (`Constants::$NEPALI_DATE_MAP`, month/week names, `numberNp`, `epoch`, and `utcOffsetMs`). Unknown keys throw `\InvalidArgumentException`.
 
 ```php
+use NepaliDateLibrary\Helper\Constants;
+use NepaliDateLibrary\Helper\NepaliConstants;
+
 $custom = NepaliConstants::define([
     'dateMap' => array_merge(Constants::$NEPALI_DATE_MAP, [
         ['year' => 2101, 'days' => [31, 32, 31, 32, 31, 30, 30, 30, 29, 29, 30, 31]],

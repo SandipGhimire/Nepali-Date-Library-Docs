@@ -4,7 +4,7 @@ description: Pure helper function to convert Gregorian calendar date strings int
 icon: ArrowRight
 ---
 
-The `ADtoBS` function performs direct mathematical conversion of a Gregorian date string into its corresponding Bikram Sambat date string. It accepts standard date formats and returns the converted Nepali date, handling month day variations and leap year calculations automatically without external dependencies.
+The `ADtoBS` function converts a Gregorian date string to a Bikram Sambat date string. Both use the format `YYYY-MM-DD`. The result does not depend on the timezone of the computer.
 
 ---
 
@@ -44,8 +44,10 @@ function ADtoBS(string $adDate, string $dateClass = NepaliDate::class): string;
 
 | Exception Class | Trigger Condition |
 | :--- | :--- |
-| `InvalidArgumentException` | Thrown if input does not match format `YYYY-MM-DD` or contains invalid calendar dates. |
-| `RuntimeException` | Thrown if the date falls outside the supported historical range. |
+| `InvalidArgumentException` | Thrown if the input does not match the format `YYYY-MM-DD`. |
+| `RuntimeException` | Thrown if the date is outside the supported range, 1919-04-13 to 2044-04-12 AD. |
+
+A day that does not exist, such as `2024-02-31`, is not rejected. It rolls over to the next month. Check user input with `checkdate()` first.
 
 ---
 
@@ -63,6 +65,8 @@ echo $nepaliDate; // "2080-01-01"
 ### Processing Database Records
 
 ```php
+use function NepaliDateLibrary\ADtoBS;
+
 $records = [
     ['id' => 1, 'created_at' => '2024-01-01'],
     ['id' => 2, 'created_at' => '2024-07-15'],

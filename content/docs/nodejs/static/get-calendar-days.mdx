@@ -1,10 +1,10 @@
 ---
 title: NepaliDate.getCalendarDays()
-description: Static utility to generate a complete forty two cell calendar grid matrix for any month and year.
+description: Get the day numbers for a 42-cell month view, including the neighbouring months.
 icon: Grid
 ---
 
-The `getCalendarDays` static method generates a complete forty two cell grid structure representing six rows of seven days for displaying a monthly calendar view. It includes trailing days from the previous month and leading days from the next month to fill out the matrix, simplifying the creation of date pickers and visual calendar components.
+The static method `getCalendarDays` returns the day numbers for a month view of six rows of seven days, starting on Sunday. It gives you the last days of the previous month, every day of the month, and the first days of the next month to fill the 42 cells.
 
 ---
 
@@ -73,10 +73,10 @@ import { NepaliDate } from "nepali-date-library";
 // Generate grid for Baisakh 2081
 const grid = NepaliDate.getCalendarDays(2081, 0);
 
-console.log("Leading days count:", grid.prevRemainingDays);
-console.log("Leading days:", grid.prevMonth.days);
+console.log("Leading days count:", grid.prevRemainingDays); // "Leading days count: 6"
+console.log("Leading days:", grid.prevMonth.days); // "Leading days: [ 25, 26, 27, 28, 29, 30 ]"
 console.log("Active month days:", grid.currentMonth.days);
-console.log("Trailing days:", grid.nextMonth.days);
+console.log("Trailing days:", grid.nextMonth.days); // "Trailing days: [ 1, 2, 3, 4, 5 ]"
 ```
 
 ### Rendering a 42-Cell React Calendar

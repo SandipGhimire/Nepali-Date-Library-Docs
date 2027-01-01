@@ -4,7 +4,7 @@ description: Format a NepaliDate instance into a custom string using token patte
 icon: Type
 ---
 
-The `format` method transforms a `NepaliDate` instance into a formatted string according to a pattern of token specifiers. It supports tokens for year, month, day, weekday, hours, minutes, and seconds, with full support for localized English names as well as Devanagari script numerals and words.
+The `format` method returns the date as a string that follows your pattern. Uppercase tokens (`Y`, `M`, `D`) give English text and digits. Lowercase tokens (`y`, `m`, `d`) give Nepali text and Devanagari digits. There are no tokens for hours, minutes or seconds.
 
 ---
 
@@ -26,25 +26,28 @@ public function format(string $formatStr): string;
 
 ## Common Format Tokens
 
-| Token | Output Format | Example |
+| Token | Output | Example |
 | :--- | :--- | :--- |
 | `YYYY` | Four digit year | `2081` |
 | `YY` | Two digit year | `81` |
 | `MMMM` | Full month name | `Kartik` |
 | `MMM` | Short month name | `Kar` |
 | `MM` | Two digit month number | `07` |
-| `M` | One or two digit month number | `7` |
-| `DD` | Two digit day of month | `15` |
-| `D` | One or two digit day of month | `15` |
-| `dddd` | Full weekday name | `Friday` |
-| `ddd` | Short weekday name | `Fri` |
-| `HH` | Two digit 24-hour time | `14` |
-| `mm` | Two digit minute | `30` |
-| `ss` | Two digit second | `45` |
-| `NYYY` | Devanagari numerals year | `२०८१` |
-| `NMMM` | Full Devanagari month name | `कार्तिक` |
-| `NDD` | Devanagari numerals day | `१५` |
-| `NDDD` | Full Devanagari weekday name | `शुक्रबार` |
+| `M` | Month number | `7` |
+| `DDDD` | Full weekday name | `Thursday` |
+| `DDD` | Short weekday name | `Thu` |
+| `DD` | Two digit day of the month | `15` |
+| `D` | Day of the month | `15` |
+| `yyyy` | Year in Devanagari digits | `२०८१` |
+| `yy` | Two digit year in Devanagari digits | `८१` |
+| `mmmm` | Full Nepali month name | `कार्तिक` |
+| `mmm` | Short Nepali month name | `का` |
+| `mm` | Two digit month number in Devanagari digits | `०७` |
+| `dddd` | Full Nepali weekday name | `बिहिबार` |
+| `ddd` | Short Nepali weekday name | `बिहि` |
+| `dd` | Two digit day of the month in Devanagari digits | `१५` |
+
+Put text that contains token letters in double quotes, for example `"Date: "YYYY-MM-DD`.
 
 ---
 
@@ -59,10 +62,10 @@ $date = new NepaliDate('2081-07-15');
 echo $date->format('YYYY-MM-DD'); // "2081-07-15"
 
 // Long English date
-echo $date->format('dddd, MMMM DD, YYYY'); // "Friday, Kartik 15, 2081"
+echo $date->format('DDDD, MMMM DD, YYYY'); // "Thursday, Kartik 15, 2081"
 
 // Devanagari format
-echo $date->format('NDDD, NMMM NDD, NYYY'); // "शुक्रबार, कार्तिक १५, २०८१"
+echo $date->format('dddd, mmmm dd, yyyy'); // "बिहिबार, कार्तिक १५, २०८१"
 ```
 
 ---

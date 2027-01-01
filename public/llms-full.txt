@@ -130,18 +130,18 @@ echo $bsDate->getCurrentFiscalYearQuarter(), PHP_EOL; // 1
 - [BStoAD() (NodeJS)](https://nepali-pkg.date/docs/nodejs/date-converter/bs-to-ad): [NodeJS] Pure helper function to convert Bikram Sambat date strings into Gregorian calendar date strings. Official API reference and code examples for NodeJS / TypeScript.
 - [Fiscal Year & Quarters Guide (NodeJS)](https://nepali-pkg.date/docs/nodejs/fiscal-year): [NodeJS] Architecture and calculation rules for Nepal official fiscal year and quarterly trimester accounting cycles. Official API reference and code examples for NodeJS / TypeScript.
 - [Calendar Quarters (NodeJS)](https://nepali-pkg.date/docs/nodejs/fiscal-year/calendar-quarters): [NodeJS] Explanation of standard Bikram Sambat calendar quarters compared to government fiscal trimesters. Official API reference and code examples for NodeJS / TypeScript.
-- [NepaliDate.getCurrentFiscalYear() (NodeJS)](https://nepali-pkg.date/docs/nodejs/fiscal-year/get-current-fiscal-year): [NodeJS] Method to retrieve the formatted fiscal year string for a given NepaliDate instance. Official API reference and code examples for NodeJS / TypeScript.
+- [NepaliDate.getCurrentFiscalYear() (NodeJS)](https://nepali-pkg.date/docs/nodejs/fiscal-year/get-current-fiscal-year): [NodeJS] Get the starting year of today's Nepali fiscal year. Official API reference and code examples for NodeJS / TypeScript.
 - [date.getCurrentFiscalYearQuarter() (NodeJS)](https://nepali-pkg.date/docs/nodejs/fiscal-year/get-current-fiscal-year-quarter): [NodeJS] Method to calculate the active fiscal trimester quarter number for a NepaliDate instance. Official API reference and code examples for NodeJS / TypeScript.
 - [date.getCurrentFiscalYearQuarterDates() (NodeJS)](https://nepali-pkg.date/docs/nodejs/fiscal-year/get-current-fiscal-year-quarter-dates): [NodeJS] Method to retrieve exact start and end boundary dates for the active fiscal quarter. Official API reference and code examples for NodeJS / TypeScript.
-- [NepaliDate.getFiscalYearQuarter() (NodeJS)](https://nepali-pkg.date/docs/nodejs/fiscal-year/get-fiscal-year-quarter): [NodeJS] Static method to determine the fiscal trimester number for any specified month index. Official API reference and code examples for NodeJS / TypeScript.
-- [NepaliDate.getFiscalYearQuarters() (NodeJS)](https://nepali-pkg.date/docs/nodejs/fiscal-year/get-fiscal-year-quarters): [NodeJS] Static utility returning all four fiscal trimesters with their constituent months and date ranges for a given year. Official API reference and code examples for NodeJS / TypeScript.
+- [NepaliDate.getFiscalYearQuarter() (NodeJS)](https://nepali-pkg.date/docs/nodejs/fiscal-year/get-fiscal-year-quarter): [NodeJS] Get the first and last day of a quarter in any Nepali fiscal year. Official API reference and code examples for NodeJS / TypeScript.
+- [NepaliDate.getFiscalYearQuarters() (NodeJS)](https://nepali-pkg.date/docs/nodejs/fiscal-year/get-fiscal-year-quarters): [NodeJS] Get the first and last day of all four quarters in a Nepali fiscal year. Official API reference and code examples for NodeJS / TypeScript.
 - [Installation & Setup (NodeJS)](https://nepali-pkg.date/docs/nodejs/installation): [NodeJS] Installation and setup guide for the nepali date library in Node.js and TypeScript applications using standard package managers. Official API reference and code examples for NodeJS / TypeScript.
-- [date.addDays() (NodeJS)](https://nepali-pkg.date/docs/nodejs/methods/add-days): [NodeJS] Add or subtract a specified number of days to a NepaliDate instance with automatic month and year rollover. Official API reference and code examples for NodeJS / TypeScript.
-- [date.addMonths() (NodeJS)](https://nepali-pkg.date/docs/nodejs/methods/add-months): [NodeJS] Add or subtract months to a NepaliDate instance while adjusting for variable month lengths. Official API reference and code examples for NodeJS / TypeScript.
-- [date.addYears() (NodeJS)](https://nepali-pkg.date/docs/nodejs/methods/add-years): [NodeJS] Add or subtract years to a NepaliDate instance while preserving month and day values. Official API reference and code examples for NodeJS / TypeScript.
+- [date.addDays() (NodeJS)](https://nepali-pkg.date/docs/nodejs/methods/add-days): [NodeJS] Get a new NepaliDate a number of days later or earlier, across month and year boundaries. Official API reference and code examples for NodeJS / TypeScript.
+- [date.addMonths() (NodeJS)](https://nepali-pkg.date/docs/nodejs/methods/add-months): [NodeJS] Get a new NepaliDate a number of months later or earlier, adjusted to the length of the target month. Official API reference and code examples for NodeJS / TypeScript.
+- [date.addYears() (NodeJS)](https://nepali-pkg.date/docs/nodejs/methods/add-years): [NodeJS] Get a new NepaliDate with the same month and day a number of years later or earlier. Official API reference and code examples for NodeJS / TypeScript.
 - [date.clone() (NodeJS)](https://nepali-pkg.date/docs/nodejs/methods/clone): [NodeJS] Create an independent deep clone of an existing NepaliDate instance. Official API reference and code examples for NodeJS / TypeScript.
 - [date.daysInMonth() (NodeJS)](https://nepali-pkg.date/docs/nodejs/methods/days-in-month): [NodeJS] Retrieve the total number of days in the current or specified Bikram Sambat month. Official API reference and code examples for NodeJS / TypeScript.
-- [date.diff() (NodeJS)](https://nepali-pkg.date/docs/nodejs/methods/diff): [NodeJS] Calculate the chronological difference between two NepaliDate instances in specific time units. Official API reference and code examples for NodeJS / TypeScript.
+- [date.diff() (NodeJS)](https://nepali-pkg.date/docs/nodejs/methods/diff): [NodeJS] Get the difference between two NepaliDate instances in days, months or years. Official API reference and code examples for NodeJS / TypeScript.
 - [date.endOfDay() (NodeJS)](https://nepali-pkg.date/docs/nodejs/methods/end-of-day): [NodeJS] Return a new NepaliDate instance set to the final millisecond of the current day. Official API reference and code examples for NodeJS / TypeScript.
 - [date.endOfMonth() (NodeJS)](https://nepali-pkg.date/docs/nodejs/methods/end-of-month): [NodeJS] Return a new NepaliDate instance set to the final day of the current Bikram Sambat month. Official API reference and code examples for NodeJS / TypeScript.
 - [date.endOfWeek() (NodeJS)](https://nepali-pkg.date/docs/nodejs/methods/end-of-week): [NodeJS] Return a new NepaliDate instance set to the final day of the current week on Saturday. Official API reference and code examples for NodeJS / TypeScript.
@@ -163,12 +163,12 @@ echo $bsDate->getCurrentFiscalYearQuarter(), PHP_EOL; // 1
 - [date.isBefore() (NodeJS)](https://nepali-pkg.date/docs/nodejs/methods/is-before): [NodeJS] Check whether the current date occurs chronologically before another specified date. Official API reference and code examples for NodeJS / TypeScript.
 - [date.isEqual() (NodeJS)](https://nepali-pkg.date/docs/nodejs/methods/is-equal): [NodeJS] Check whether two date instances share the exact same calendar date coordinates regardless of time. Official API reference and code examples for NodeJS / TypeScript.
 - [date.isLeapYear() (NodeJS)](https://nepali-pkg.date/docs/nodejs/methods/is-leap-year): [NodeJS] Determine whether the current Bikram Sambat calendar year has three hundred sixty six or more days. Official API reference and code examples for NodeJS / TypeScript.
-- [date.isSame() (NodeJS)](https://nepali-pkg.date/docs/nodejs/methods/is-same): [NodeJS] Check whether two dates match across a specified granularity such as year, month, or day. Official API reference and code examples for NodeJS / TypeScript.
+- [date.isSame() (NodeJS)](https://nepali-pkg.date/docs/nodejs/methods/is-same): [NodeJS] Check whether two dates fall in the same year, month or day. Official API reference and code examples for NodeJS / TypeScript.
 - [date.isValid() (NodeJS)](https://nepali-pkg.date/docs/nodejs/methods/is-valid): [NodeJS] Validate whether the current NepaliDate instance represents a legitimate calendar date within supported bounds. Official API reference and code examples for NodeJS / TypeScript.
 - [date.parse() (NodeJS)](https://nepali-pkg.date/docs/nodejs/methods/parse): [NodeJS] Parse a formatted Bikram Sambat date string and update the current date instance in place. Official API reference and code examples for NodeJS / TypeScript.
 - [date.set() (NodeJS)](https://nepali-pkg.date/docs/nodejs/methods/set): [NodeJS] Set year, month, and day coordinates simultaneously on a NepaliDate instance. Official API reference and code examples for NodeJS / TypeScript.
-- [date.setDate() (NodeJS)](https://nepali-pkg.date/docs/nodejs/methods/set-date): [NodeJS] Set the day of the month on a NepaliDate instance and recalculate its timestamp. Official API reference and code examples for NodeJS / TypeScript.
-- [date.setMonth() (NodeJS)](https://nepali-pkg.date/docs/nodejs/methods/set-month): [NodeJS] Set the Bikram Sambat month index on a NepaliDate instance with automatic day clamping. Official API reference and code examples for NodeJS / TypeScript.
+- [date.setDate() (NodeJS)](https://nepali-pkg.date/docs/nodejs/methods/set-date): [NodeJS] Change the day of the month of a NepaliDate in place. Official API reference and code examples for NodeJS / TypeScript.
+- [date.setMonth() (NodeJS)](https://nepali-pkg.date/docs/nodejs/methods/set-month): [NodeJS] Change the Bikram Sambat month of a NepaliDate in place. Official API reference and code examples for NodeJS / TypeScript.
 - [date.setYear() (NodeJS)](https://nepali-pkg.date/docs/nodejs/methods/set-year): [NodeJS] Set the Bikram Sambat year on a NepaliDate instance within the supported calendar range. Official API reference and code examples for NodeJS / TypeScript.
 - [date.startOfDay() (NodeJS)](https://nepali-pkg.date/docs/nodejs/methods/start-of-day): [NodeJS] Return a new NepaliDate instance set to the first moment of the current day at midnight. Official API reference and code examples for NodeJS / TypeScript.
 - [date.startOfMonth() (NodeJS)](https://nepali-pkg.date/docs/nodejs/methods/start-of-month): [NodeJS] Return a new NepaliDate instance set to the first day of the current Bikram Sambat month. Official API reference and code examples for NodeJS / TypeScript.
@@ -176,7 +176,7 @@ echo $bsDate->getCurrentFiscalYearQuarter(), PHP_EOL; // 1
 - [date.startOfYear() (NodeJS)](https://nepali-pkg.date/docs/nodejs/methods/start-of-year): [NodeJS] Return a new NepaliDate instance set to the first day of the Bikram Sambat year on 1 Baisakh. Official API reference and code examples for NodeJS / TypeScript.
 - [date.toString() (NodeJS)](https://nepali-pkg.date/docs/nodejs/methods/to-string): [NodeJS] Return the default string representation of a NepaliDate instance in standard year, month, and day format. Official API reference and code examples for NodeJS / TypeScript.
 - [Quick Start (NodeJS)](https://nepali-pkg.date/docs/nodejs/quick-start): [NodeJS] Practical guide and essential code examples to start working with Bikram Sambat dates in Node.js and TypeScript. Official API reference and code examples for NodeJS / TypeScript.
-- [NepaliDate.getCalendarDays() (NodeJS)](https://nepali-pkg.date/docs/nodejs/static/get-calendar-days): [NodeJS] Static utility to generate a complete forty two cell calendar grid matrix for any month and year. Official API reference and code examples for NodeJS / TypeScript.
+- [NepaliDate.getCalendarDays() (NodeJS)](https://nepali-pkg.date/docs/nodejs/static/get-calendar-days): [NodeJS] Get the day numbers for a 42-cell month view, including the neighbouring months. Official API reference and code examples for NodeJS / TypeScript.
 - [NepaliDate.getDayName() (NodeJS)](https://nepali-pkg.date/docs/nodejs/static/get-day-name): [NodeJS] Static utility to retrieve the localized English or Nepali name for any day of the week index. Official API reference and code examples for NodeJS / TypeScript.
 - [NepaliDate.getMonthName() (NodeJS)](https://nepali-pkg.date/docs/nodejs/static/get-month-name): [NodeJS] Static utility to retrieve the localized English or Nepali month name for any month index. Official API reference and code examples for NodeJS / TypeScript.
 - [NepaliDate.isValid() (NodeJS)](https://nepali-pkg.date/docs/nodejs/static/is-valid): [NodeJS] Static validation function to verify whether a given year, month, and day combination forms a valid Bikram Sambat date. Official API reference and code examples for NodeJS / TypeScript.
@@ -204,18 +204,18 @@ echo $bsDate->getCurrentFiscalYearQuarter(), PHP_EOL; // 1
 - [BStoAD() (PHP)](https://nepali-pkg.date/docs/php/date-converter/bs-to-ad): [PHP] Pure helper function to convert Bikram Sambat date strings into Gregorian calendar date strings. Official API reference and code examples for PHP.
 - [Fiscal Year & Quarters Guide (PHP)](https://nepali-pkg.date/docs/php/fiscal-year): [PHP] Architecture and calculation rules for Nepal official fiscal year and quarterly trimester accounting cycles. Official API reference and code examples for PHP.
 - [Calendar Quarters (PHP)](https://nepali-pkg.date/docs/php/fiscal-year/calendar-quarters): [PHP] Explanation of standard Bikram Sambat calendar quarters compared to government fiscal trimesters. Official API reference and code examples for PHP.
-- [NepaliDate::getCurrentFiscalYear() (PHP)](https://nepali-pkg.date/docs/php/fiscal-year/get-current-fiscal-year): [PHP] Method to retrieve the formatted fiscal year string for a given NepaliDate instance. Official API reference and code examples for PHP.
+- [NepaliDate::getCurrentFiscalYear() (PHP)](https://nepali-pkg.date/docs/php/fiscal-year/get-current-fiscal-year): [PHP] Get the starting year of today's Nepali fiscal year. Official API reference and code examples for PHP.
 - [date->getCurrentFiscalYearQuarter() (PHP)](https://nepali-pkg.date/docs/php/fiscal-year/get-current-fiscal-year-quarter): [PHP] Method to calculate the active fiscal trimester quarter number for a NepaliDate instance. Official API reference and code examples for PHP.
 - [date->getCurrentFiscalYearQuarterDates() (PHP)](https://nepali-pkg.date/docs/php/fiscal-year/get-current-fiscal-year-quarter-dates): [PHP] Method to retrieve exact start and end boundary dates for the active fiscal quarter. Official API reference and code examples for PHP.
-- [NepaliDate::getFiscalYearQuarter() (PHP)](https://nepali-pkg.date/docs/php/fiscal-year/get-fiscal-year-quarter): [PHP] Static method to determine the fiscal trimester number for any specified month index. Official API reference and code examples for PHP.
-- [NepaliDate::getFiscalYearQuarters() (PHP)](https://nepali-pkg.date/docs/php/fiscal-year/get-fiscal-year-quarters): [PHP] Static utility returning all four fiscal trimesters with their constituent months and date ranges for a given year. Official API reference and code examples for PHP.
+- [NepaliDate::getFiscalYearQuarter() (PHP)](https://nepali-pkg.date/docs/php/fiscal-year/get-fiscal-year-quarter): [PHP] Get the first and last day of a quarter in any Nepali fiscal year. Official API reference and code examples for PHP.
+- [NepaliDate::getFiscalYearQuarters() (PHP)](https://nepali-pkg.date/docs/php/fiscal-year/get-fiscal-year-quarters): [PHP] Get the first and last day of all four quarters in a Nepali fiscal year. Official API reference and code examples for PHP.
 - [Installation & Setup (PHP)](https://nepali-pkg.date/docs/php/installation): [PHP] Installation and setup instructions for nepali date library in PHP applications using Composer. Official API reference and code examples for PHP.
-- [date->addDays() (PHP)](https://nepali-pkg.date/docs/php/methods/add-days): [PHP] Add or subtract a specified number of days to a NepaliDate instance with automatic month and year rollover. Official API reference and code examples for PHP.
-- [date->addMonths() (PHP)](https://nepali-pkg.date/docs/php/methods/add-months): [PHP] Add or subtract months to a NepaliDate instance while adjusting for variable month lengths. Official API reference and code examples for PHP.
-- [date->addYears() (PHP)](https://nepali-pkg.date/docs/php/methods/add-years): [PHP] Add or subtract years to a NepaliDate instance while preserving month and day values. Official API reference and code examples for PHP.
+- [date->addDays() (PHP)](https://nepali-pkg.date/docs/php/methods/add-days): [PHP] Get a new NepaliDate a number of days later or earlier, across month and year boundaries. Official API reference and code examples for PHP.
+- [date->addMonths() (PHP)](https://nepali-pkg.date/docs/php/methods/add-months): [PHP] Get a new NepaliDate a number of months later or earlier, adjusted to the length of the target month. Official API reference and code examples for PHP.
+- [date->addYears() (PHP)](https://nepali-pkg.date/docs/php/methods/add-years): [PHP] Get a new NepaliDate with the same month and day a number of years later or earlier. Official API reference and code examples for PHP.
 - [date->clone() (PHP)](https://nepali-pkg.date/docs/php/methods/clone): [PHP] Create an independent deep clone of an existing NepaliDate instance. Official API reference and code examples for PHP.
 - [date->daysInMonth() (PHP)](https://nepali-pkg.date/docs/php/methods/days-in-month): [PHP] Retrieve the total number of days in the current or specified Bikram Sambat month. Official API reference and code examples for PHP.
-- [date->diff() (PHP)](https://nepali-pkg.date/docs/php/methods/diff): [PHP] Calculate the chronological difference between two NepaliDate instances in specific time units. Official API reference and code examples for PHP.
+- [date->diff() (PHP)](https://nepali-pkg.date/docs/php/methods/diff): [PHP] Get the difference between two NepaliDate instances in days, months or years. Official API reference and code examples for PHP.
 - [date->endOfDay() (PHP)](https://nepali-pkg.date/docs/php/methods/end-of-day): [PHP] Return a new NepaliDate instance set to the final millisecond of the current day. Official API reference and code examples for PHP.
 - [date->endOfMonth() (PHP)](https://nepali-pkg.date/docs/php/methods/end-of-month): [PHP] Return a new NepaliDate instance set to the final day of the current Bikram Sambat month. Official API reference and code examples for PHP.
 - [date->endOfWeek() (PHP)](https://nepali-pkg.date/docs/php/methods/end-of-week): [PHP] Return a new NepaliDate instance set to the final day of the current week on Saturday. Official API reference and code examples for PHP.
@@ -224,7 +224,7 @@ echo $bsDate->getCurrentFiscalYearQuarter(), PHP_EOL; // 1
 - [date->getCurrentQuarter() (PHP)](https://nepali-pkg.date/docs/php/methods/get-current-quarter): [PHP] Return the standard Bikram Sambat calendar quarter number from one to four for the current date. Official API reference and code examples for PHP.
 - [date->getDate() (PHP)](https://nepali-pkg.date/docs/php/methods/get-date): [PHP] Retrieve the numeric day of the month from a NepaliDate instance. Official API reference and code examples for PHP.
 - [date->getDay() (PHP)](https://nepali-pkg.date/docs/php/methods/get-day): [PHP] Retrieve the numeric day of the week index from zero for Sunday through six for Saturday. Official API reference and code examples for PHP.
-- [date->getEnglishDate() (PHP)](https://nepali-pkg.date/docs/php/methods/get-english-date): [PHP] Retrieve the equivalent Gregorian date as a native JavaScript Date object. Official API reference and code examples for PHP.
+- [date->getEnglishDate() (PHP)](https://nepali-pkg.date/docs/php/methods/get-english-date): [PHP] Retrieve the equivalent Gregorian date as a native PHP DateTimeImmutable object. Official API reference and code examples for PHP.
 - [date->getHours() (PHP)](https://nepali-pkg.date/docs/php/methods/get-hours): [PHP] Retrieve the hour component from zero to twenty three for the current date instance. Official API reference and code examples for PHP.
 - [date->getMilliseconds() (PHP)](https://nepali-pkg.date/docs/php/methods/get-milliseconds): [PHP] Retrieve the millisecond component from zero to nine hundred ninety nine. Official API reference and code examples for PHP.
 - [date->getMinutes() (PHP)](https://nepali-pkg.date/docs/php/methods/get-minutes): [PHP] Retrieve the minute component from zero to fifty nine for the current date instance. Official API reference and code examples for PHP.
@@ -237,12 +237,12 @@ echo $bsDate->getCurrentFiscalYearQuarter(), PHP_EOL; // 1
 - [date->isBefore() (PHP)](https://nepali-pkg.date/docs/php/methods/is-before): [PHP] Check whether the current date occurs chronologically before another specified date. Official API reference and code examples for PHP.
 - [date->isEqual() (PHP)](https://nepali-pkg.date/docs/php/methods/is-equal): [PHP] Check whether two date instances share the exact same calendar date coordinates regardless of time. Official API reference and code examples for PHP.
 - [date->isLeapYear() (PHP)](https://nepali-pkg.date/docs/php/methods/is-leap-year): [PHP] Determine whether the current Bikram Sambat calendar year has three hundred sixty six or more days. Official API reference and code examples for PHP.
-- [date->isSame() (PHP)](https://nepali-pkg.date/docs/php/methods/is-same): [PHP] Check whether two dates match across a specified granularity such as year, month, or day. Official API reference and code examples for PHP.
+- [date->isSame() (PHP)](https://nepali-pkg.date/docs/php/methods/is-same): [PHP] Check whether two dates fall in the same year, month or day. Official API reference and code examples for PHP.
 - [date->isValidInstance() (PHP)](https://nepali-pkg.date/docs/php/methods/is-valid): [PHP] Validate whether the current NepaliDate instance represents a legitimate calendar date within supported bounds. Official API reference and code examples for PHP.
 - [date->parse() (PHP)](https://nepali-pkg.date/docs/php/methods/parse): [PHP] Parse a formatted Bikram Sambat date string and update the current date instance in place. Official API reference and code examples for PHP.
 - [date->set() (PHP)](https://nepali-pkg.date/docs/php/methods/set): [PHP] Set year, month, and day coordinates simultaneously on a NepaliDate instance. Official API reference and code examples for PHP.
-- [date->setDate() (PHP)](https://nepali-pkg.date/docs/php/methods/set-date): [PHP] Set the day of the month on a NepaliDate instance and recalculate its timestamp. Official API reference and code examples for PHP.
-- [date->setMonth() (PHP)](https://nepali-pkg.date/docs/php/methods/set-month): [PHP] Set the Bikram Sambat month index on a NepaliDate instance with automatic day clamping. Official API reference and code examples for PHP.
+- [date->setDate() (PHP)](https://nepali-pkg.date/docs/php/methods/set-date): [PHP] Change the day of the month of a NepaliDate in place. Official API reference and code examples for PHP.
+- [date->setMonth() (PHP)](https://nepali-pkg.date/docs/php/methods/set-month): [PHP] Change the Bikram Sambat month of a NepaliDate in place. Official API reference and code examples for PHP.
 - [date->setYear() (PHP)](https://nepali-pkg.date/docs/php/methods/set-year): [PHP] Set the Bikram Sambat year on a NepaliDate instance within the supported calendar range. Official API reference and code examples for PHP.
 - [date->startOfDay() (PHP)](https://nepali-pkg.date/docs/php/methods/start-of-day): [PHP] Return a new NepaliDate instance set to the first moment of the current day at midnight. Official API reference and code examples for PHP.
 - [date->startOfMonth() (PHP)](https://nepali-pkg.date/docs/php/methods/start-of-month): [PHP] Return a new NepaliDate instance set to the first day of the current Bikram Sambat month. Official API reference and code examples for PHP.
@@ -250,7 +250,7 @@ echo $bsDate->getCurrentFiscalYearQuarter(), PHP_EOL; // 1
 - [date->startOfYear() (PHP)](https://nepali-pkg.date/docs/php/methods/start-of-year): [PHP] Return a new NepaliDate instance set to the first day of the Bikram Sambat year on 1 Baisakh. Official API reference and code examples for PHP.
 - [date->toString() (PHP)](https://nepali-pkg.date/docs/php/methods/to-string): [PHP] Return the default string representation of a NepaliDate instance in standard year, month, and day format. Official API reference and code examples for PHP.
 - [Quick Start (PHP)](https://nepali-pkg.date/docs/php/quick-start): [PHP] Practical guide and essential code examples to start working with Bikram Sambat dates in PHP. Official API reference and code examples for PHP.
-- [NepaliDate::getCalendarDays() (PHP)](https://nepali-pkg.date/docs/php/static/get-calendar-days): [PHP] Static utility to generate a complete forty two cell calendar grid matrix for any month and year. Official API reference and code examples for PHP.
+- [NepaliDate::getCalendarDays() (PHP)](https://nepali-pkg.date/docs/php/static/get-calendar-days): [PHP] Get the day numbers for a 42-cell month view, including the neighbouring months. Official API reference and code examples for PHP.
 - [NepaliDate::getDayName() (PHP)](https://nepali-pkg.date/docs/php/static/get-day-name): [PHP] Static utility to retrieve the localized English or Nepali name for any day of the week index. Official API reference and code examples for PHP.
 - [NepaliDate::getMonthName() (PHP)](https://nepali-pkg.date/docs/php/static/get-month-name): [PHP] Static utility to retrieve the localized English or Nepali month name for any month index. Official API reference and code examples for PHP.
 - [NepaliDate::isValid() (PHP)](https://nepali-pkg.date/docs/php/static/is-valid): [PHP] Static validation function to verify whether a given year, month, and day combination forms a valid Bikram Sambat date. Official API reference and code examples for PHP.
@@ -276,19 +276,19 @@ echo $bsDate->getCurrentFiscalYearQuarter(), PHP_EOL; // 1
 - [BStoAD() (PYTHON)](https://nepali-pkg.date/docs/python/date-converter/bs-to-ad): [PYTHON] Pure helper function to convert Bikram Sambat date strings into Gregorian calendar date strings. Official API reference and code examples for Python.
 - [Fiscal Year & Quarters Guide (PYTHON)](https://nepali-pkg.date/docs/python/fiscal-year): [PYTHON] Architecture and calculation rules for Nepal official fiscal year and quarterly trimester accounting cycles. Official API reference and code examples for Python.
 - [Calendar Quarters (PYTHON)](https://nepali-pkg.date/docs/python/fiscal-year/calendar-quarters): [PYTHON] Explanation of standard Bikram Sambat calendar quarters compared to government fiscal trimesters. Official API reference and code examples for Python.
-- [NepaliDate.current_fiscal_year() (PYTHON)](https://nepali-pkg.date/docs/python/fiscal-year/current-fiscal-year): [PYTHON] Method to retrieve the formatted fiscal year string for a given NepaliDate instance. Official API reference and code examples for Python.
+- [NepaliDate.current_fiscal_year() (PYTHON)](https://nepali-pkg.date/docs/python/fiscal-year/current-fiscal-year): [PYTHON] Get the starting year of today's Nepali fiscal year. Official API reference and code examples for Python.
 - [date.fiscal_quarter() (PYTHON)](https://nepali-pkg.date/docs/python/fiscal-year/fiscal-quarter): [PYTHON] Method to calculate the active fiscal trimester quarter number for a NepaliDate instance. Official API reference and code examples for Python.
 - [date.fiscal_quarter_dates() (PYTHON)](https://nepali-pkg.date/docs/python/fiscal-year/fiscal-quarter-dates): [PYTHON] Method to retrieve exact start and end boundary dates for the active fiscal quarter. Official API reference and code examples for Python.
-- [NepaliDate.get_fiscal_quarter() (PYTHON)](https://nepali-pkg.date/docs/python/fiscal-year/get-fiscal-quarter): [PYTHON] Static method to determine the fiscal trimester number for any specified month index. Official API reference and code examples for Python.
-- [NepaliDate.get_fiscal_quarters() (PYTHON)](https://nepali-pkg.date/docs/python/fiscal-year/get-fiscal-quarters): [PYTHON] Static utility returning all four fiscal trimesters with their constituent months and date ranges for a given year. Official API reference and code examples for Python.
+- [NepaliDate.get_fiscal_quarter() (PYTHON)](https://nepali-pkg.date/docs/python/fiscal-year/get-fiscal-quarter): [PYTHON] Get the first and last day of a quarter in any Nepali fiscal year. Official API reference and code examples for Python.
+- [NepaliDate.get_fiscal_quarters() (PYTHON)](https://nepali-pkg.date/docs/python/fiscal-year/get-fiscal-quarters): [PYTHON] Get the first and last day of all four quarters in a Nepali fiscal year. Official API reference and code examples for Python.
 - [Installation & Setup (PYTHON)](https://nepali-pkg.date/docs/python/installation): [PYTHON] Installation and setup instructions for nepali date library in Python projects using pip, uv, and poetry. Official API reference and code examples for Python.
-- [date.add_days() (PYTHON)](https://nepali-pkg.date/docs/python/methods/add-days): [PYTHON] Add or subtract a specified number of days to a NepaliDate instance with automatic month and year rollover. Official API reference and code examples for Python.
-- [date.add_months() (PYTHON)](https://nepali-pkg.date/docs/python/methods/add-months): [PYTHON] Add or subtract months to a NepaliDate instance while adjusting for variable month lengths. Official API reference and code examples for Python.
-- [date.add_years() (PYTHON)](https://nepali-pkg.date/docs/python/methods/add-years): [PYTHON] Add or subtract years to a NepaliDate instance while preserving month and day values. Official API reference and code examples for Python.
+- [date.add_days() (PYTHON)](https://nepali-pkg.date/docs/python/methods/add-days): [PYTHON] Get a new NepaliDate a number of days later or earlier, across month and year boundaries. Official API reference and code examples for Python.
+- [date.add_months() (PYTHON)](https://nepali-pkg.date/docs/python/methods/add-months): [PYTHON] Get a new NepaliDate a number of months later or earlier, adjusted to the length of the target month. Official API reference and code examples for Python.
+- [date.add_years() (PYTHON)](https://nepali-pkg.date/docs/python/methods/add-years): [PYTHON] Get a new NepaliDate with the same month and day a number of years later or earlier. Official API reference and code examples for Python.
 - [date.clone() (PYTHON)](https://nepali-pkg.date/docs/python/methods/clone): [PYTHON] Create an independent deep clone of an existing NepaliDate instance. Official API reference and code examples for Python.
 - [date.current_quarter() (PYTHON)](https://nepali-pkg.date/docs/python/methods/current-quarter): [PYTHON] Return the standard Bikram Sambat calendar quarter number from one to four for the current date. Official API reference and code examples for Python.
 - [date.days_in_month() (PYTHON)](https://nepali-pkg.date/docs/python/methods/days-in-month): [PYTHON] Retrieve the total number of days in the current or specified Bikram Sambat month. Official API reference and code examples for Python.
-- [date.diff() (PYTHON)](https://nepali-pkg.date/docs/python/methods/diff): [PYTHON] Calculate the chronological difference between two NepaliDate instances in specific time units. Official API reference and code examples for Python.
+- [date.diff() (PYTHON)](https://nepali-pkg.date/docs/python/methods/diff): [PYTHON] Get the difference between two NepaliDate instances in days, months or years. Official API reference and code examples for Python.
 - [date.end_of_day() (PYTHON)](https://nepali-pkg.date/docs/python/methods/end-of-day): [PYTHON] Return a new NepaliDate instance set to the final millisecond of the current day. Official API reference and code examples for Python.
 - [date.end_of_month() (PYTHON)](https://nepali-pkg.date/docs/python/methods/end-of-month): [PYTHON] Return a new NepaliDate instance set to the final day of the current Bikram Sambat month. Official API reference and code examples for Python.
 - [date.end_of_week() (PYTHON)](https://nepali-pkg.date/docs/python/methods/end-of-week): [PYTHON] Return a new NepaliDate instance set to the final day of the current week on Saturday. Official API reference and code examples for Python.
@@ -309,20 +309,20 @@ echo $bsDate->getCurrentFiscalYearQuarter(), PHP_EOL; // 1
 - [date.is_before() (PYTHON)](https://nepali-pkg.date/docs/python/methods/is-before): [PYTHON] Check whether the current date occurs chronologically before another specified date. Official API reference and code examples for Python.
 - [date.is_equal() (PYTHON)](https://nepali-pkg.date/docs/python/methods/is-equal): [PYTHON] Check whether two date instances share the exact same calendar date coordinates regardless of time. Official API reference and code examples for Python.
 - [date.is_leap_year() (PYTHON)](https://nepali-pkg.date/docs/python/methods/is-leap-year): [PYTHON] Determine whether the current Bikram Sambat calendar year has three hundred sixty six or more days. Official API reference and code examples for Python.
-- [date.is_same() (PYTHON)](https://nepali-pkg.date/docs/python/methods/is-same): [PYTHON] Check whether two dates match across a specified granularity such as year, month, or day. Official API reference and code examples for Python.
+- [date.is_same() (PYTHON)](https://nepali-pkg.date/docs/python/methods/is-same): [PYTHON] Check whether two dates fall in the same year, month or day. Official API reference and code examples for Python.
 - [date.is_valid_instance() (PYTHON)](https://nepali-pkg.date/docs/python/methods/is-valid): [PYTHON] Validate whether the current NepaliDate instance represents a legitimate calendar date within supported bounds. Official API reference and code examples for Python.
 - [date.parse() (PYTHON)](https://nepali-pkg.date/docs/python/methods/parse): [PYTHON] Parse a formatted Bikram Sambat date string and update the current date instance in place. Official API reference and code examples for Python.
 - [date.set() (PYTHON)](https://nepali-pkg.date/docs/python/methods/set): [PYTHON] Set year, month, and day coordinates simultaneously on a NepaliDate instance. Official API reference and code examples for Python.
-- [date.set_date() (PYTHON)](https://nepali-pkg.date/docs/python/methods/set-date): [PYTHON] Set the day of the month on a NepaliDate instance and recalculate its timestamp. Official API reference and code examples for Python.
+- [date.set_date() (PYTHON)](https://nepali-pkg.date/docs/python/methods/set-date): [PYTHON] Change the day of the month of a NepaliDate in place. Official API reference and code examples for Python.
 - [date.set_english_date() (PYTHON)](https://nepali-pkg.date/docs/python/methods/set-english-date): [PYTHON] Update internal Bikram Sambat coordinates from a native Python datetime object. Official API reference and code examples for Python.
-- [date.set_month() (PYTHON)](https://nepali-pkg.date/docs/python/methods/set-month): [PYTHON] Set the Bikram Sambat month index on a NepaliDate instance with automatic day clamping. Official API reference and code examples for Python.
+- [date.set_month() (PYTHON)](https://nepali-pkg.date/docs/python/methods/set-month): [PYTHON] Change the Bikram Sambat month of a NepaliDate in place. Official API reference and code examples for Python.
 - [date.set_year() (PYTHON)](https://nepali-pkg.date/docs/python/methods/set-year): [PYTHON] Set the Bikram Sambat year on a NepaliDate instance within the supported calendar range. Official API reference and code examples for Python.
 - [date.start_of_day() (PYTHON)](https://nepali-pkg.date/docs/python/methods/start-of-day): [PYTHON] Return a new NepaliDate instance set to the first moment of the current day at midnight. Official API reference and code examples for Python.
 - [date.start_of_month() (PYTHON)](https://nepali-pkg.date/docs/python/methods/start-of-month): [PYTHON] Return a new NepaliDate instance set to the first day of the current Bikram Sambat month. Official API reference and code examples for Python.
 - [date.start_of_week() (PYTHON)](https://nepali-pkg.date/docs/python/methods/start-of-week): [PYTHON] Return a new NepaliDate instance set to the first day of the week on Sunday. Official API reference and code examples for Python.
 - [date.start_of_year() (PYTHON)](https://nepali-pkg.date/docs/python/methods/start-of-year): [PYTHON] Return a new NepaliDate instance set to the first day of the Bikram Sambat year on 1 Baisakh. Official API reference and code examples for Python.
 - [Quick Start (PYTHON)](https://nepali-pkg.date/docs/python/quick-start): [PYTHON] Practical guide and essential code examples to start working with Bikram Sambat dates in Python. Official API reference and code examples for Python.
-- [NepaliDate.get_calendar_days() (PYTHON)](https://nepali-pkg.date/docs/python/static/get-calendar-days): [PYTHON] Static utility to generate a complete forty two cell calendar grid matrix for any month and year. Official API reference and code examples for Python.
+- [NepaliDate.get_calendar_days() (PYTHON)](https://nepali-pkg.date/docs/python/static/get-calendar-days): [PYTHON] Get the day numbers for a 42-cell month view, including the neighbouring months. Official API reference and code examples for Python.
 - [NepaliDate.get_day_name() (PYTHON)](https://nepali-pkg.date/docs/python/static/get-day-name): [PYTHON] Static utility to retrieve the localized English or Nepali name for any day of the week index. Official API reference and code examples for Python.
 - [NepaliDate.get_month_name() (PYTHON)](https://nepali-pkg.date/docs/python/static/get-month-name): [PYTHON] Static utility to retrieve the localized English or Nepali month name for any month index. Official API reference and code examples for Python.
 - [NepaliDate.is_valid() (PYTHON)](https://nepali-pkg.date/docs/python/static/is-valid): [PYTHON] Static validation function to verify whether a given year, month, and day combination forms a valid Bikram Sambat date. Official API reference and code examples for Python.
@@ -1054,34 +1054,31 @@ display_bs = ADtoBS(ad_str) # "2081-06-29"
 
 ## 2. Calculating Age from a Bikram Sambat Date of Birth
 
-Calculate precise age breakdown (Years, Months, Days) from a BS date of birth:
+Calculate an exact age in years, months and days from a BS date of birth:
 
 ### Node.js / TypeScript
 ```typescript
 import { NepaliDate } from "nepali-date-library";
 
-function calculateAge(dobBS: string) {
+const todayBS = () => new NepaliDate().format("YYYY-MM-DD");
+
+function calculateAge(dobBS: string, onBS = todayBS()) {
   const birth = new NepaliDate(dobBS);
-  const today = new NepaliDate(); // Today in BS
+  const day = new NepaliDate(onBS);
 
-  let years = today.getYear() - birth.getYear();
-  let months = today.getMonth() - birth.getMonth();
-  let days = today.getDate() - birth.getDate();
+  // Whole months, less one if this month's birthday has not come yet
+  let months = day.diff(birth, "month");
+  if (birth.addMonths(months).isAfter(day)) months -= 1;
 
-  if (days < 0) {
-    months -= 1;
-    days += 30; // approximate month adjustment
-  }
-  if (months < 0) {
-    years -= 1;
-    months += 12;
-  }
-
-  return { years, months, days };
+  return {
+    years: Math.floor(months / 12),
+    months: months % 12,
+    days: day.diff(birth.addMonths(months), "day"),
+  };
 }
 
-console.log(calculateAge("2064-03-23"));
-// { years: 17, months: 3, days: 6 }
+console.log(calculateAge("2064-03-23", "2081-06-29")); // { years: 17, months: 3, days: 6 }
+console.log(calculateAge("2064-03-23")); // e.g. { years: 19, months: 5, days: 24 }
 ```
 
 ---
@@ -1117,7 +1114,7 @@ console.log(`Fiscal Quarter: Q${date.getCurrentFiscalYearQuarter()}`); // "Q1"
 
 ## 4. Date Arithmetic & Expiry Tracking
 
-Add or subtract days, months, and years with built-in month-length clamping:
+Add or subtract days, months and years. Each call returns a new date and keeps the day within the target month:
 
 ### Python
 ```python
@@ -1125,13 +1122,13 @@ from nepali_date_library import NepaliDate
 
 subscription = NepaliDate("2081-01-31")
 
-# Add 1 month (safely clamps to Jestha end without month overflow)
-subscription.add_months(1)
-print("Next renewal:", subscription.format("YYYY-MM-DD"))
+# Add 1 month. The day is lowered if the next month is shorter.
+renewal = subscription.add_months(1)
+print("Next renewal:", renewal.format("YYYY-MM-DD")) # 2081-02-31
 
 # Add 15 days
-subscription.add_days(15)
-print("Grace period:", subscription.format("YYYY-MM-DD"))
+grace = renewal.add_days(15)
+print("Grace period:", grace.format("YYYY-MM-DD")) # 2081-03-14
 ```
 
 ### Node.js / TypeScript
@@ -1141,8 +1138,8 @@ import { NepaliDate } from "nepali-date-library";
 const contract = new NepaliDate("2081-01-15");
 
 // 90-day review period
-contract.addDays(90);
-console.log(contract.format("DDDD, MMMM D, YYYY"));
+const reviewEnds = contract.addDays(90);
+console.log(reviewEnds.format("DDDD, MMMM D, YYYY")); // "Friday, Shrawan 11, 2081"
 ```
 
 ---
@@ -1159,11 +1156,11 @@ const date = new NepaliDate("2081-07-15");
 
 // English formatting
 console.log(date.format("YYYY MMMM DD, DDDD"));
-// "2081 Kartik 15, Friday"
+// "2081 Kartik 15, Thursday"
 
 // Devanagari Nepali script formatting
 console.log(date.format("yyyy mmmm dd, dddd"));
-// "२०८१ कार्तिक १५, शुक्रबार"
+// "२०८१ कार्तिक १५, बिहिबार"
 ```
 
 ---
@@ -1464,15 +1461,15 @@ import { NepaliDate, ADtoBS, BStoAD } from "nepali-date-library";
 
 // 1. Current Nepali date
 const today = new NepaliDate();
-console.log(today.format("YYYY-MM-DD")); // e.g. "2081-06-29"
+console.log(today.format("YYYY-MM-DD")); // e.g. "2083-09-17"
 
 // 2. Parse a BS date
 const event = new NepaliDate("2081-07-15");
-console.log(event.format("DDDD, MMMM D, YYYY")); // "Friday, Kartik 15, 2081"
+console.log(event.format("DDDD, MMMM D, YYYY")); // "Thursday, Kartik 15, 2081"
 
 // 3. Convert to JavaScript Date (Gregorian AD)
-const adDate = event.toJsDate();
-console.log(adDate.toISOString()); // "2024-10-31T18:15:00.000Z"
+const adDate = event.getEnglishDate();
+console.log(adDate.toISOString()); // "2024-10-31T00:00:00.000Z"
 
 // 4. Standalone conversion helpers
 const bs = ADtoBS("2024-11-15"); // "2081-07-30"
@@ -1489,7 +1486,7 @@ const ad = BStoAD("2081-07-30"); // "2024-11-15"
 - **Extensible Calendar Data**: Subclass `NepaliDate` to supply custom `dateMap` entries, epochs, or localized labels via `defineConstants()`.
 - **Date Arithmetic**: Add and subtract days, months, and years with accurate month-day boundary clamping.
 - **Fiscal Year Engine**: Built-in calculation for Nepali fiscal years (Shrawan to Ashadh) and financial quarters.
-- **Devanagari Localization**: Native formatting with Nepali numerals (`२०८१`), month names (`कार्तिक`), and weekdays (`शुक्रबार`).
+- **Devanagari Localization**: Native formatting with Nepali numerals (`२०८१`), month names (`कार्तिक`), and weekdays (`बिहिबार`).
 
 ---
 
@@ -1501,7 +1498,7 @@ const ad = BStoAD("2081-07-30"); // "2024-11-15"
 | **npm Registry** | [npmjs.com/package/nepali-date-library](https://www.npmjs.com/package/nepali-date-library) |
 | **GitHub Repository** | [SandipGhimire/Nepali-Date-Library-NodeJS](https://github.com/SandipGhimire/Nepali-Date-Library-NodeJS) |
 | **Download Metrics** | [View Stats on npmjs.com](https://www.npmjs.com/package/nepali-date-library) |
-| **Runtime Support** | Node.js 18+, Bun 1.0+, Deno, Modern Browsers |
+| **Runtime Support** | Node.js 8+, Bun 1.0+, Deno, Modern Browsers |
 | **License** | MIT |
 
 ---
@@ -1554,12 +1551,16 @@ new NepaliDate(date: NepaliDate): NepaliDate;
 ### 1. No Arguments
 Constructs an instance set to the current system date and time.
 ```typescript
+import { NepaliDate } from "nepali-date-library";
+
 const now = new NepaliDate();
 ```
 
 ### 2. From JavaScript Date (`Date`)
 Converts a native JavaScript `Date` to its corresponding Bikram Sambat date.
 ```typescript
+import { NepaliDate } from "nepali-date-library";
+
 const jsDate = new Date();
 const date = new NepaliDate(jsDate);
 ```
@@ -1567,6 +1568,8 @@ const date = new NepaliDate(jsDate);
 ### 3. From String (`string`)
 Parses a date string formatted as `YYYY-MM-DD`, `YYYY/MM/DD`, or `YYYY.MM.DD`.
 ```typescript
+import { NepaliDate } from "nepali-date-library";
+
 const date1 = new NepaliDate("2081-07-15");
 const date2 = new NepaliDate("2081/07/15");
 const date3 = new NepaliDate("2081.07.15");
@@ -1577,6 +1580,8 @@ const date3 = new NepaliDate("2081.07.15");
 * `month`: **0-indexed** month (`0` for Baisakh to `11` for Chaitra).
 * `day`: Day of month (`1` to `32`).
 ```typescript
+import { NepaliDate } from "nepali-date-library";
+
 // 2081 Kartik 15 (Month 6 is Kartik)
 const date = new NepaliDate(2081, 6, 15);
 ```
@@ -1584,6 +1589,8 @@ const date = new NepaliDate(2081, 6, 15);
 ### 5. From Timestamp (`number`)
 Initializes the date from an epoch millisecond integer.
 ```typescript
+import { NepaliDate } from "nepali-date-library";
+
 const date = new NepaliDate(1730332800000);
 ```
 
@@ -1593,11 +1600,13 @@ const date = new NepaliDate(1730332800000);
 
 | Error Message | Trigger Condition |
 | :--- | :--- |
-| `Invalid argument syntax` | Thrown if parameters fail type checks or incomplete arguments are passed. |
+| `Invalid argument syntax` | Thrown if the value is of an unsupported type. |
 | `Invalid date` | Thrown if string parsing encounters non-numeric components. |
 | `Nepal year out of range` | Thrown if year is earlier than `1976` BS or later than `2100` BS. |
 | `Invalid nepali month must be between 1 - 12` | Thrown if string month component is outside `1`–`12`. |
 | `Invalid nepali date must be between 1 - <max> in <year> <month>` | Thrown if the day exceeds the days count for that specific month and year. |
+
+Date strings are checked fully. For separate numbers only the year is checked: a month or day that does not exist rolls over into the next one. Use [`NepaliDate.isValid()`](/docs/nodejs/static/is-valid) to check numbers first. Pass the year, month and day together, because a number with a part missing is read as a timestamp.
 
 ---
 
@@ -1694,8 +1703,10 @@ Override this method in your subclass to return a `NepaliConstants` object (typi
 Returns the validated, processed, and frozen constants used by `NepaliDate` or your subclass (with `totalDays` and `daysTillNow` computed for every `dateMap` entry).
 
 ```typescript
-const constants = MyNepaliDate.getConstants();
-console.log(constants.dateMap[constants.dateMap.length - 1].year); // 2101
+import { NepaliDate } from "nepali-date-library";
+
+const { dateMap } = NepaliDate.getConstants();
+console.log(dateMap[dateMap.length - 1].year); // 2100
 ```
 
 ---
@@ -1754,7 +1765,7 @@ import type {
 ## Page: Instance Properties (NodeJS) (/docs/nodejs/class/properties)
 Description: [NodeJS] Reference for public instance properties available on every NepaliDate object including year, month, day, and underlying timestamp. Official API reference and code examples for NodeJS / TypeScript.
 
-Every `NepaliDate` instance provides direct read access to its core calendar coordinates through public properties. These include the four digit Bikram Sambat year, the month number indexed from 0 to 11, the day of the month from 1 to 32, and the underlying UTC timestamp stored as a native JavaScript Date object. These properties reflect the current state of the date instance after any modifications or arithmetic operations.
+Every `NepaliDate` instance provides direct read access to its core calendar coordinates through public properties. These include the four digit Bikram Sambat year, the month number indexed from 0 to 11, the day of the month from 1 to 32, and the underlying UTC timestamp stored as a native JavaScript Date object. Change a date with its setters, because assigning to one property does not update the others.
 
 ---
 
@@ -1795,10 +1806,10 @@ const date = new NepaliDate("2081-07-15");
 
 // Using methods for formatted values
 console.log(date.getDate()); // 15
-console.log(date.getMonth() + 1); // 7 (1-indexed display)
+console.log(date.getMonth() + 1); // 7 (for display)
 
 // Using methods to mutate coordinates safely
-date.setDate(16); // Safely validates days in month and recalculates timestamp
+date.setDate(16); // Also updates the timestamp
 ```
 
 ---
@@ -1840,7 +1851,7 @@ A frozen `NepaliConstants` object containing all default calendar tables (`dateM
 
 ## `defineConstants(overrides?)`
 
-```typescript
+```typescript no-run
 function defineConstants(
   overrides?: Partial<NepaliConstants>
 ): NepaliConstants;
@@ -1849,6 +1860,8 @@ function defineConstants(
 Merges partial `overrides` on top of `BUNDLED_CONSTANTS` and returns a complete `NepaliConstants` object. Any field you omit falls back to the bundled default.
 
 ```typescript
+import { defineConstants } from "nepali-date-library";
+
 const CUSTOM = defineConstants({
   monthEn: [
     "Baishakh", "Jestha", "Ashadh", "Shrawan",
@@ -1862,7 +1875,7 @@ const CUSTOM = defineConstants({
 
 ## `validateConstants(constants)`
 
-```typescript
+```typescript no-run
 function validateConstants(constants: NepaliConstants): void;
 ```
 
@@ -2205,7 +2218,7 @@ import { NEPALI_DATE_MAP } from "nepali-date-library";
 
 ## Type Definition
 
-```typescript
+```typescript no-run
 export const NEPALI_DATE_MAP: {
   year: number;
   days: number[];
@@ -2248,8 +2261,8 @@ import { NEPALI_DATE_MAP } from "nepali-date-library";
 const year2081 = NEPALI_DATE_MAP.find((item) => item.year === 2081);
 
 console.log(year2081?.year);       // 2081
-console.log(year2081?.days);       // [31, 32, 31, 32, 31, 30, 30, 30, 29, 29, 30, 30]
-console.log(year2081?.totalDays);  // 365
+console.log(year2081?.days);       // [31, 32, 31, 32, 31, 30, 30, 30, 29, 30, 29, 31]
+console.log(year2081?.totalDays);  // 366
 ```
 
 ### Inspecting Specific Month Length
@@ -2259,7 +2272,7 @@ import { NEPALI_DATE_MAP } from "nepali-date-library";
 
 // 2081 Baisakh (index 0) has 31 days
 const baisakhDays = NEPALI_DATE_MAP[2081 - 1976].days[0];
-console.log(`2081 Baisakh has ${baisakhDays} days.`);
+console.log(`2081 Baisakh has ${baisakhDays} days.`); // "2081 Baisakh has 31 days."
 ```
 
 ---
@@ -2395,7 +2408,7 @@ export const WEEK_EN = [
 import { WEEK_EN, NepaliDate } from "nepali-date-library";
 
 const date = new NepaliDate("2081-01-25");
-console.log(WEEK_EN[date.getDay()]); // "Thursday"
+console.log(WEEK_EN[date.getDay()]); // "Tuesday"
 ```
 
 ---
@@ -2461,7 +2474,7 @@ export const WEEK_NP = [
 import { WEEK_NP, NepaliDate } from "nepali-date-library";
 
 const date = new NepaliDate("2081-01-25");
-console.log(WEEK_NP[date.getDay()]); // "बिहिबार"
+console.log(WEEK_NP[date.getDay()]); // "मंगलबार"
 ```
 
 ---
@@ -2630,13 +2643,11 @@ The date converter utilities provide pure standalone functions for converting da
 
 ## Timezone Drift Prevention
 
-One of the most frequent bugs when converting dates in distributed environments is **single-day shifting caused by local server timezones**.
+A common bug is a result that is one day off because of the timezone of the server.
 
-For example, parsing `"2024-11-01"` using `new Date("2024-11-01")` in a system running in UTC-5 (Eastern Time) produces `2024-10-31 19:00:00`, which erroneously converts to the previous Nepali date.
+For example, `new Date(2024, 10, 1)` is midnight **on that computer**. On a server in Tokyo (UTC+9) that moment is still 20:45 on 31 October in Nepal, so `new NepaliDate(new Date(2024, 10, 1))` gives the previous Nepali date.
 
-`ADtoBS` and `BStoAD` internally enforce **strict UTC parsing** via `Date.UTC`:
-- `"2024-11-01"` is always resolved at `2024-11-01T00:00:00.000Z`.
-- Conversions produce identical results regardless of whether your code runs in Tokyo (UTC+9), Kathmandu (UTC+5:45), London (UTC+0), or San Francisco (UTC-8).
+`ADtoBS` and `BStoAD` take and return plain `YYYY-MM-DD` strings, so they give the same result everywhere. To create a `NepaliDate` from a calendar day, use a UTC date such as `new Date("2024-11-01")`.
 
 ---
 
@@ -2658,7 +2669,7 @@ Passing strings with non-standard delimiters or single digits (e.g. `2081-7-5` o
 
 ## Error Handling & `DateConversionError`
 
-All conversion errors throw a descriptive exception or an instance of `DateConversionError` containing the underlying cause:
+A string in the wrong format throws an `Error`. A date that cannot be converted throws an error named `DateConversionError`, with the original error in its `cause`:
 
 ```typescript
 import { ADtoBS } from "nepali-date-library";
@@ -2667,7 +2678,7 @@ try {
   const bsDate = ADtoBS("invalid-date-string");
 } catch (error) {
   if (error instanceof Error) {
-    console.error(error.message); // "Invalid date format. Expected format: YYYY-MM-DD"
+    console.log(error.message); // "Invalid date format. Expected format: YYYY-MM-DD"
   }
 }
 ```
@@ -2685,7 +2696,7 @@ Explore the individual function references:
 ## Page: ADtoBS() (NodeJS) (/docs/nodejs/date-converter/ad-to-bs)
 Description: [NodeJS] Pure helper function to convert Gregorian calendar date strings into Bikram Sambat date strings. Official API reference and code examples for NodeJS / TypeScript.
 
-The `ADtoBS` function performs direct mathematical conversion of a Gregorian date string into its corresponding Bikram Sambat date string. It accepts standard date formats and returns the converted Nepali date, handling month day variations and leap year calculations automatically without external dependencies.
+The `ADtoBS` function converts a Gregorian date string to a Bikram Sambat date string. Both use the format `YYYY-MM-DD`. The result does not depend on the timezone of the computer.
 
 ---
 
@@ -2733,8 +2744,9 @@ function ADtoBS(
 | Error Message | Trigger Condition |
 | :--- | :--- |
 | `Invalid date format. Expected format: YYYY-MM-DD` | Thrown if `adDate` fails the format regex `^\d{4}-\d{2}-\d{2}$`. |
-| `Invalid date input '<adDate>'` | Thrown if date values produce `NaN` (e.g. `2024-02-31`). |
-| `DateConversionError: Failed to convert AD to BS` | Thrown if the date falls outside the verified ephemeris boundary (1919-04-13 to 2044-04-12 AD). |
+| `Failed to convert AD to BS` | Thrown if the date is outside the supported range, 1919-04-13 to 2044-04-12 AD. The `name` of this error is `DateConversionError`, and its `cause` holds the original error. |
+
+A day that does not exist, such as `2024-02-31`, is not rejected. It rolls over to the next month, so check user input first.
 
 ---
 
@@ -2846,10 +2858,7 @@ function BStoAD(
 | Error Message | Trigger Condition |
 | :--- | :--- |
 | `Invalid date format. Expected format: YYYY-MM-DD` | Thrown if `bsDate` fails the format regex `^\d{4}-\d{2}-\d{2}$`. |
-| `Nepal year out of range` | Thrown if year is earlier than `1976` BS or later than `2100` BS. |
-| `Invalid nepali month must be between 1 - 12` | Thrown if month component is not within `1` to `12`. |
-| `Invalid nepali date must be between 1 - <max> in <year> <month>` | Thrown if the day exceeds the verified days for that specific month and year. |
-| `DateConversionError: Failed to convert BS to AD` | Wrapped error for conversion failures. |
+| `Failed to convert BS to AD` | Thrown if the year, month or day does not exist. The `name` of this error is `DateConversionError`, and its `cause` holds the exact reason, such as `Invalid nepali month must be between 1 - 12`. |
 
 ---
 
@@ -2866,7 +2875,7 @@ console.log(adDate); // "2024-10-31"
 
 ### Converting Month with 32 Days
 
-Bikram Sambat summer months can contain 32 days. `BStoAD` validates the exact ephemeris for that year:
+Bikram Sambat summer months can contain 32 days. `BStoAD` uses the exact month lengths of that year:
 
 ```typescript
 import { BStoAD } from "nepali-date-library";
@@ -2892,7 +2901,7 @@ function prepareUserForStorage(input: UserRegistrationInput) {
   return {
     fullName: input.fullName,
     birthDateBS: input.birthDateBS,
-    birthDateAD: BStoAD(input.birthDateBS), // "1998-07-27"
+    birthDateAD: BStoAD(input.birthDateBS), // "1998-07-28"
   };
 }
 ```
@@ -3034,10 +3043,10 @@ import { NepaliDate } from "nepali-date-library";
 // Default year is current year
 const quarters = NepaliDate.getQuarters(2081);
 
-console.log("Q1:", quarters.Q1.start.format("YYYY-MM-DD"), "to", quarters.Q1.end.format("YYYY-MM-DD"));
-console.log("Q2:", quarters.Q2.start.format("YYYY-MM-DD"), "to", quarters.Q2.end.format("YYYY-MM-DD"));
-console.log("Q3:", quarters.Q3.start.format("YYYY-MM-DD"), "to", quarters.Q3.end.format("YYYY-MM-DD"));
-console.log("Q4:", quarters.Q4.start.format("YYYY-MM-DD"), "to", quarters.Q4.end.format("YYYY-MM-DD"));
+console.log("Q1:", quarters.Q1.start.format("YYYY-MM-DD"), "to", quarters.Q1.end.format("YYYY-MM-DD")); // "Q1: 2081-01-01 to 2081-03-31"
+console.log("Q2:", quarters.Q2.start.format("YYYY-MM-DD"), "to", quarters.Q2.end.format("YYYY-MM-DD")); // "Q2: 2081-04-01 to 2081-06-30"
+console.log("Q3:", quarters.Q3.start.format("YYYY-MM-DD"), "to", quarters.Q3.end.format("YYYY-MM-DD")); // "Q3: 2081-07-01 to 2081-09-29"
+console.log("Q4:", quarters.Q4.start.format("YYYY-MM-DD"), "to", quarters.Q4.end.format("YYYY-MM-DD")); // "Q4: 2081-10-01 to 2081-12-31"
 ```
 
 ---
@@ -3050,9 +3059,9 @@ console.log("Q4:", quarters.Q4.start.format("YYYY-MM-DD"), "to", quarters.Q4.end
 ---
 
 ## Page: NepaliDate.getCurrentFiscalYear() (NodeJS) (/docs/nodejs/fiscal-year/get-current-fiscal-year)
-Description: [NodeJS] Method to retrieve the formatted fiscal year string for a given NepaliDate instance. Official API reference and code examples for NodeJS / TypeScript.
+Description: [NodeJS] Get the starting year of today's Nepali fiscal year. Official API reference and code examples for NodeJS / TypeScript.
 
-The `getCurrentFiscalYear` method determines which official Nepalese fiscal year contains the current date instance. It returns a standardized fiscal year string such as 2081/82 based on whether the date falls before or after the 1 Shrawan fiscal transition boundary.
+The static method `getCurrentFiscalYear` returns the year in which the current Nepali fiscal year started, using today's date in Nepal. For example, it returns 2081 throughout fiscal year 2081/82, which runs from 1 Shrawan 2081 to the end of Ashadh 2082.
 
 ---
 
@@ -3106,7 +3115,7 @@ import { NepaliDate } from "nepali-date-library";
 
 // If today is 2081 Kartik 15:
 const fy = NepaliDate.getCurrentFiscalYear();
-console.log(fy); // 2081
+console.log(fy); // e.g. 2081
 ```
 
 ### Generating Formatted Fiscal Strings
@@ -3120,7 +3129,7 @@ function getFormattedFiscalYear(): string {
   return `${fy}/${nextShort}`; // e.g. "2081/82"
 }
 
-console.log(getFormattedFiscalYear()); // "2081/82"
+console.log(getFormattedFiscalYear()); // e.g. "2081/82"
 ```
 
 ### Invoice Number Prefixing
@@ -3135,7 +3144,7 @@ function generateInvoiceNumber(sequence: number): string {
   return `INV-${fyTag}-${paddedSeq}`;
 }
 
-console.log(generateInvoiceNumber(42)); // "INV-8182-00042"
+console.log(generateInvoiceNumber(42)); // e.g. "INV-8182-00042"
 ```
 
 ---
@@ -3272,8 +3281,8 @@ getCurrentFiscalYearQuarterDates(): { start: NepaliDate; end: NepaliDate };
 
 * **Type**: `{ start: NepaliDate; end: NepaliDate }`
 * **Structure**:
-  * `start`: `NepaliDate` instance pointing to the first day of the quarter at `00:00:00.000`.
-  * `end`: `NepaliDate` instance pointing to the final day of the quarter at `23:59:59.999`.
+  * `start`: `NepaliDate` instance pointing to the first day of the quarter.
+  * `end`: `NepaliDate` instance pointing to the final day of the quarter at `23:59:59.999` in Nepal.
 
 ---
 
@@ -3284,8 +3293,8 @@ getCurrentFiscalYearQuarterDates(): { start: NepaliDate; end: NepaliDate };
 ```typescript
 import { NepaliDate } from "nepali-date-library";
 
-// Assuming today is 2081 Kartik 15 (Q2):
-const today = new NepaliDate();
+// 2081 Kartik 15 is in Q2
+const today = new NepaliDate("2081-07-15");
 const { start, end } = today.getCurrentFiscalYearQuarterDates();
 
 console.log(start.format("YYYY-MM-DD")); // "2081-07-01" (1 Kartik)
@@ -3319,9 +3328,9 @@ function getActiveQuarterFilter() {
 ---
 
 ## Page: NepaliDate.getFiscalYearQuarter() (NodeJS) (/docs/nodejs/fiscal-year/get-fiscal-year-quarter)
-Description: [NodeJS] Static method to determine the fiscal trimester number for any specified month index. Official API reference and code examples for NodeJS / TypeScript.
+Description: [NodeJS] Get the first and last day of a quarter in any Nepali fiscal year. Official API reference and code examples for NodeJS / TypeScript.
 
-The static `getFiscalYearQuarter` method determines the fiscal trimester number corresponding to a given Bikram Sambat month index from 0 to 11. It allows quick lookups without needing to instantiate a full NepaliDate object, making it useful in financial aggregation pipelines and reporting utilities.
+The static method `getFiscalYearQuarter` returns the first and last day of one quarter of a Nepali fiscal year. Quarter 1 starts on 1 Shrawan. Quarter 4 (Baisakh to Ashadh) falls in the next calendar year.
 
 ---
 
@@ -3376,13 +3385,13 @@ static getFiscalYearQuarter(
 
 ## Examples
 
-### Querying Specific Quarter for Current Fiscal Year
+### Querying a Quarter
 
 ```typescript
 import { NepaliDate } from "nepali-date-library";
 
-// Get Q1 of the current fiscal year
-const q1 = NepaliDate.getFiscalYearQuarter(1);
+// Q1 of fiscal year 2081/82. Leave out the year for the current fiscal year.
+const q1 = NepaliDate.getFiscalYearQuarter(1, 2081);
 console.log(q1.start.format("YYYY-MM-DD")); // "2081-04-01" (1 Shrawan)
 console.log(q1.end.format("YYYY-MM-DD"));   // "2081-06-30" (End of Ashwin)
 ```
@@ -3408,9 +3417,9 @@ console.log(q4.end.format("YYYY-MM-DD"));   // "2081-03-31" (End of Ashadh 2081)
 ---
 
 ## Page: NepaliDate.getFiscalYearQuarters() (NodeJS) (/docs/nodejs/fiscal-year/get-fiscal-year-quarters)
-Description: [NodeJS] Static utility returning all four fiscal trimesters with their constituent months and date ranges for a given year. Official API reference and code examples for NodeJS / TypeScript.
+Description: [NodeJS] Get the first and last day of all four quarters in a Nepali fiscal year. Official API reference and code examples for NodeJS / TypeScript.
 
-The static `getFiscalYearQuarters` method returns a complete structural breakdown of all four fiscal trimesters for a specified Bikram Sambat year. Each quarter entry includes its trimester index, English and Nepali month names, and corresponding calendar boundary information.
+The static method `getFiscalYearQuarters` returns the first and last day of all four quarters of a Nepali fiscal year.
 
 ---
 
@@ -3460,21 +3469,22 @@ static getFiscalYearQuarters(fiscalYear?: number): {
 
 ## Examples
 
-### Getting Current Fiscal Year Quarters
+### Getting the Quarters of a Fiscal Year
 
 ```typescript
 import { NepaliDate } from "nepali-date-library";
 
-const quarters = NepaliDate.getFiscalYearQuarters();
+// Leave out the year for the current fiscal year
+const quarters = NepaliDate.getFiscalYearQuarters(2081);
 
 console.log("Q1 Start:", quarters.Q1.start.format("YYYY-MM-DD")); // 2081-04-01
 console.log("Q1 End:  ", quarters.Q1.end.format("YYYY-MM-DD"));   // 2081-06-30
 console.log("Q2 Start:", quarters.Q2.start.format("YYYY-MM-DD")); // 2081-07-01
-console.log("Q2 End:  ", quarters.Q2.end.format("YYYY-MM-DD"));   // 2081-09-30
+console.log("Q2 End:  ", quarters.Q2.end.format("YYYY-MM-DD"));   // 2081-09-29
 console.log("Q3 Start:", quarters.Q3.start.format("YYYY-MM-DD")); // 2081-10-01
-console.log("Q3 End:  ", quarters.Q3.end.format("YYYY-MM-DD"));   // 2081-12-30
+console.log("Q3 End:  ", quarters.Q3.end.format("YYYY-MM-DD"));   // 2081-12-31
 console.log("Q4 Start:", quarters.Q4.start.format("YYYY-MM-DD")); // 2082-01-01
-console.log("Q4 End:  ", quarters.Q4.end.format("YYYY-MM-DD"));   // 2082-03-31
+console.log("Q4 End:  ", quarters.Q4.end.format("YYYY-MM-DD"));   // 2082-03-32
 ```
 
 ### Iterating for Financial Charts
@@ -3546,8 +3556,11 @@ The package supports both ECMAScript Modules (ESM) and CommonJS (CJS) natively.
 
 ```typescript
 import { NepaliDate, ADtoBS, BStoAD } from "nepali-date-library";
+```
 
-// or default import
+Or use the default import:
+
+```typescript
 import NepaliDate from "nepali-date-library";
 ```
 
@@ -3555,8 +3568,11 @@ import NepaliDate from "nepali-date-library";
 
 ```javascript
 const { NepaliDate, ADtoBS, BStoAD } = require("nepali-date-library");
+```
 
-// or default require
+Or use the default export:
+
+```javascript
 const NepaliDate = require("nepali-date-library").default;
 ```
 
@@ -3589,9 +3605,9 @@ The package has **0 runtime external dependencies**. It contains all astronomica
 ---
 
 ## Page: date.addDays() (NodeJS) (/docs/nodejs/methods/add-days)
-Description: [NodeJS] Add or subtract a specified number of days to a NepaliDate instance with automatic month and year rollover. Official API reference and code examples for NodeJS / TypeScript.
+Description: [NodeJS] Get a new NepaliDate a number of days later or earlier, across month and year boundaries. Official API reference and code examples for NodeJS / TypeScript.
 
-The `addDays` method modifies the current `NepaliDate` instance by adding or subtracting a given integer number of days. It automatically handles variable Bikram Sambat month day counts, transitions across month boundaries, and advances or decrements the year when needed.
+The `addDays` method returns a new `NepaliDate` that is the given number of days later, or earlier when the number is negative. It crosses month and year boundaries using the real length of each Bikram Sambat month. The date you call it on does not change, so keep the returned value.
 
 ---
 
@@ -3649,7 +3665,7 @@ import { NepaliDate } from "nepali-date-library";
 const date = new NepaliDate("2081-01-02");
 
 const prev = date.addDays(-5);
-console.log(prev.format("YYYY-MM-DD")); // "2080-12-28" (28 Chaitra 2080)
+console.log(prev.format("YYYY-MM-DD")); // "2080-12-27" (27 Chaitra 2080)
 ```
 
 ### Method Chaining
@@ -3674,9 +3690,9 @@ console.log(date.format("YYYY-MM-DD")); // "2081-01-21"
 ---
 
 ## Page: date.addMonths() (NodeJS) (/docs/nodejs/methods/add-months)
-Description: [NodeJS] Add or subtract months to a NepaliDate instance while adjusting for variable month lengths. Official API reference and code examples for NodeJS / TypeScript.
+Description: [NodeJS] Get a new NepaliDate a number of months later or earlier, adjusted to the length of the target month. Official API reference and code examples for NodeJS / TypeScript.
 
-The `addMonths` method advances or rewinds the current `NepaliDate` instance by a specified number of months. If the current day of the month exceeds the total days available in the destination month, the method automatically clamps the day to the final valid day of that month to ensure calendar consistency.
+The `addMonths` method returns a new `NepaliDate` that is the given number of months later, or earlier when the number is negative. If the day does not exist in the target month, the result is the last day of that month. The date you call it on does not change, so keep the returned value. The time of the result is always 05:45 in Nepal, which is midnight UTC.
 
 ---
 
@@ -3777,9 +3793,9 @@ console.log(past.format("YYYY-MM-DD")); // "2080-11-10" (Falgun 2080)
 ---
 
 ## Page: date.addYears() (NodeJS) (/docs/nodejs/methods/add-years)
-Description: [NodeJS] Add or subtract years to a NepaliDate instance while preserving month and day values. Official API reference and code examples for NodeJS / TypeScript.
+Description: [NodeJS] Get a new NepaliDate with the same month and day a number of years later or earlier. Official API reference and code examples for NodeJS / TypeScript.
 
-The `addYears` method adds or subtracts a specified number of years to the current `NepaliDate` instance. It recalculates the underlying timestamp while retaining the month and day coordinates, adjusting the day number if the target year has fewer days in that specific month.
+The `addYears` method returns a new `NepaliDate` with the same month and day in a later year, or an earlier one when the number is negative. If the day does not exist in that year, the result is the last day of the month. The date you call it on does not change, so keep the returned value. The time of the result is always 05:45 in Nepal, which is midnight UTC.
 
 ---
 
@@ -3847,12 +3863,11 @@ Because month lengths in the Bikram Sambat astronomical calendar vary across yea
 ```typescript
 import { NepaliDate } from "nepali-date-library";
 
-// 2081 Baisakh 31 (Baisakh 2081 has 31 days)
-const date = new NepaliDate(2081, 0, 31);
+// 2081 Jestha 32 (Jestha has 32 days in 2081 and 31 days in 2082)
+const date = new NepaliDate(2081, 1, 32);
 
-// If Baisakh in a target year has only 30 days, day clamps to 30
 const nextYear = date.addYears(1);
-console.log(nextYear.getDate()); // Clamped to valid range
+console.log(nextYear.format("YYYY-MM-DD")); // "2082-02-31"
 ```
 
 ---
@@ -3868,7 +3883,7 @@ console.log(nextYear.getDate()); // Clamped to valid range
 ## Page: date.clone() (NodeJS) (/docs/nodejs/methods/clone)
 Description: [NodeJS] Create an independent deep clone of an existing NepaliDate instance. Official API reference and code examples for NodeJS / TypeScript.
 
-The `clone` method creates and returns an independent duplicate of the current `NepaliDate` instance. Because several library arithmetic and mutation methods alter instances in place, creating a clone allows you to perform calculations without modifying the original date object.
+The `clone` method returns an independent copy of a `NepaliDate`. Setters such as `setDate` change a date in place, so clone it first when you need to keep the original. Methods such as `addDays` already return a new date and do not need a clone.
 
 ---
 
@@ -3911,7 +3926,7 @@ import { NepaliDate } from "nepali-date-library";
 const original = new NepaliDate("2081-01-15");
 const duplicate = original.clone();
 
-// Mutating duplicate does not impact original
+// Changing the copy does not change the original
 duplicate.setDate(20);
 
 console.log(original.format("YYYY-MM-DD"));  // "2081-01-15"
@@ -4014,9 +4029,9 @@ console.log(chaitraDays); // 30
 ---
 
 ## Page: date.diff() (NodeJS) (/docs/nodejs/methods/diff)
-Description: [NodeJS] Calculate the chronological difference between two NepaliDate instances in specific time units. Official API reference and code examples for NodeJS / TypeScript.
+Description: [NodeJS] Get the difference between two NepaliDate instances in days, months or years. Official API reference and code examples for NodeJS / TypeScript.
 
-The `diff` method calculates the elapsed time duration between the current `NepaliDate` instance and another date object. It can return the difference in days, months, years, hours, minutes, seconds, or milliseconds, making it suitable for calculating age, tenure, or interval durations.
+The `diff` method returns the difference between two dates in days, months or years. The result is positive when the date you call it on is later. Months and years compare only the calendar fields, so the last day of one year and the first day of the next are 1 year apart. To get an age, also compare the month and day. Days are counted as full 24 hour periods, rounded down, so compare dates that have the same time of day.
 
 ---
 
@@ -4179,7 +4194,7 @@ import { NepaliDate } from "nepali-date-library";
 // Set upper bound for date filters
 const reportDate = new NepaliDate("2081-01-31").endOfDay();
 
-console.log(reportDate.getTime()); // Unix timestamp in milliseconds
+console.log(reportDate.getTime()); // 1715624099999
 ```
 
 ---
@@ -4254,9 +4269,9 @@ import { NepaliDate } from "nepali-date-library";
 const chaitra2080 = new NepaliDate(2080, 11, 1).endOfMonth();
 console.log(chaitra2080.getDate()); // 30
 
-// 2081 Chaitra has 30 days
+// 2081 Chaitra has 31 days
 const chaitra2081 = new NepaliDate(2081, 11, 1).endOfMonth();
-console.log(chaitra2081.getDate()); // 30
+console.log(chaitra2081.getDate()); // 31
 ```
 
 ---
@@ -4400,7 +4415,7 @@ import { NepaliDate } from "nepali-date-library";
 const date = new NepaliDate("2081-03-15");
 
 const yearEnd = date.endOfYear();
-console.log(yearEnd.format("YYYY-MM-DD")); // "2081-12-30"
+console.log(yearEnd.format("YYYY-MM-DD")); // "2081-12-31"
 console.log(yearEnd.getMonth()); // 11 (Chaitra)
 console.log(yearEnd.getHours()); // 23
 console.log(yearEnd.getMinutes()); // 59
@@ -4416,7 +4431,7 @@ const year = 2081;
 const start = new NepaliDate(year, 0, 1).startOfDay();
 const end = new NepaliDate(year, 0, 1).endOfYear();
 
-console.log(`Year ${year} spans from ${start.format("YYYY-MM-DD")} to ${end.format("YYYY-MM-DD")}`);
+console.log(`Year ${year} spans from ${start.format("YYYY-MM-DD")} to ${end.format("YYYY-MM-DD")}`); // "Year 2081 spans from 2081-01-01 to 2081-12-31"
 ```
 
 ---
@@ -4432,7 +4447,7 @@ console.log(`Year ${year} spans from ${start.format("YYYY-MM-DD")} to ${end.form
 ## Page: date.format() (NodeJS) (/docs/nodejs/methods/format)
 Description: [NodeJS] Format a NepaliDate instance into a custom string using token patterns for English and Nepali output. Official API reference and code examples for NodeJS / TypeScript.
 
-The `format` method transforms a `NepaliDate` instance into a formatted string according to a pattern of token specifiers. It supports tokens for year, month, day, weekday, hours, minutes, and seconds, with full support for localized English names as well as Devanagari script numerals and words.
+The `format` method returns the date as a string that follows your pattern. Uppercase tokens (`Y`, `M`, `D`) give English text and digits. Lowercase tokens (`y`, `m`, `d`) give Nepali text and Devanagari digits. There are no tokens for hours, minutes or seconds.
 
 ---
 
@@ -4546,7 +4561,7 @@ import { NepaliDate } from "nepali-date-library";
 const date = new NepaliDate("2081-01-25");
 
 console.log(date.format("DDDD, MMMM DD, YYYY"));
-// "Thursday, Baisakh 25, 2081"
+// "Tuesday, Baisakh 25, 2081"
 ```
 
 ### Native Nepali Devanagari Formatting
@@ -4557,7 +4572,7 @@ import { NepaliDate } from "nepali-date-library";
 const date = new NepaliDate("2081-01-25");
 
 console.log(date.format("dddd, mmmm dd, yyyy"));
-// "बिहिबार, बैशाख २५, २०८१"
+// "मंगलबार, बैशाख २५, २०८१"
 
 console.log(date.format("yyyy-mm-dd"));
 // "२०८१-०१-२५"
@@ -4745,7 +4760,7 @@ getDay(): number;
 | :---: | :--- | :--- |
 | `0` | Sunday | आइतबार |
 | `1` | Monday | सोमबार |
-| `2` | Tuesday | मङ्गलबार |
+| `2` | Tuesday | मंगलबार |
 | `3` | Wednesday | बुधबार |
 | `4` | Thursday | बिहिबार |
 | `5` | Friday | शुक्रबार |
@@ -4758,9 +4773,9 @@ getDay(): number;
 ```typescript
 import { NepaliDate } from "nepali-date-library";
 
-// 2081 Kartik 15 fell on a Friday
+// 2081 Kartik 15 was a Thursday
 const date = new NepaliDate("2081-07-15");
-console.log(date.getDay()); // 5
+console.log(date.getDay()); // 4
 ```
 
 ---
@@ -4854,7 +4869,7 @@ console.log(formatted); // "Saturday, April 13, 2024"
 ## Page: date.getHours() (NodeJS) (/docs/nodejs/methods/get-hours)
 Description: [NodeJS] Retrieve the hour component from zero to twenty three for the current date instance. Official API reference and code examples for NodeJS / TypeScript.
 
-The `getHours` method returns the hour of the day as an integer between 0 and 23 for the current `NepaliDate` instance. It reflects local time coordinates stored within the instance timestamp.
+The `getHours` method returns the hour of the day, from 0 to 23, in Nepal time (UTC+05:45). It does not depend on the timezone of the computer.
 
 ---
 
@@ -4962,7 +4977,7 @@ console.log(date.getMilliseconds()); // e.g. 512
 ## Page: date.getMinutes() (NodeJS) (/docs/nodejs/methods/get-minutes)
 Description: [NodeJS] Retrieve the minute component from zero to fifty nine for the current date instance. Official API reference and code examples for NodeJS / TypeScript.
 
-The `getMinutes` method returns the minute value as an integer from 0 to 59 for the current `NepaliDate` instance. It is derived from the underlying timestamp representing the recorded time of the date object.
+The `getMinutes` method returns the minute of the hour, from 0 to 59, in Nepal time (UTC+05:45).
 
 ---
 
@@ -5248,7 +5263,7 @@ This method does not take any parameters.
 
 The calculation evaluates the weekday offset of the 1st of the month added to the month's total days, divided by 7:
 
-```typescript
+```typescript no-run
 Math.ceil((firstDayOfWeek + totalDays) / 7)
 ```
 
@@ -5264,7 +5279,7 @@ import { NepaliDate } from "nepali-date-library";
 const date = new NepaliDate("2081-01-15");
 const rowCount = date.getWeeksInMonth();
 
-console.log(`Calendar requires ${rowCount} week rows.`);
+console.log(`Calendar requires ${rowCount} week rows.`); // "Calendar requires 6 week rows."
 ```
 
 ---
@@ -5334,7 +5349,7 @@ console.log(date.getYear()); // 2081
 ## Page: date.isAfter() (NodeJS) (/docs/nodejs/methods/is-after)
 Description: [NodeJS] Check whether the current date occurs chronologically after another specified date. Official API reference and code examples for NodeJS / TypeScript.
 
-The `isAfter` method evaluates whether the current `NepaliDate` instance occurs chronologically later than another date or timestamp. It compares exact millisecond values to determine chronological order accurately.
+The `isAfter` method checks whether a date is later than another `NepaliDate`. It compares the exact moment, including the time of day.
 
 ---
 
@@ -5373,7 +5388,7 @@ isAfter(date: NepaliDate): boolean;
 
 Comparison is evaluated down to the exact millisecond using the underlying Unix timestamp:
 
-```typescript
+```typescript no-run
 this.timestamp.getTime() > date.timestamp.getTime()
 ```
 
@@ -5458,7 +5473,7 @@ isBefore(date: NepaliDate): boolean;
 
 Comparison is evaluated down to the exact millisecond using the underlying Unix timestamp:
 
-```typescript
+```typescript no-run
 this.timestamp.getTime() < date.timestamp.getTime()
 ```
 
@@ -5541,7 +5556,7 @@ isEqual(date: NepaliDate): boolean;
 
 Unlike `isBefore()` and `isAfter()`, which compare millisecond-level timestamps, `isEqual()` evaluates calendar dates only:
 
-```typescript
+```typescript no-run
 this.year === date.year && this.month === date.month && this.day === date.day
 ```
 
@@ -5633,10 +5648,10 @@ Unlike the Gregorian calendar which inserts a leap day every 4 years on February
 import { NepaliDate } from "nepali-date-library";
 
 const date2081 = new NepaliDate("2081-01-01");
-console.log(date2081.isLeapYear());
+console.log(date2081.isLeapYear()); // true (366 days)
 
 const date2080 = new NepaliDate("2080-01-01");
-console.log(date2080.isLeapYear());
+console.log(date2080.isLeapYear()); // false (365 days)
 ```
 
 ---
@@ -5649,9 +5664,9 @@ console.log(date2080.isLeapYear());
 ---
 
 ## Page: date.isSame() (NodeJS) (/docs/nodejs/methods/is-same)
-Description: [NodeJS] Check whether two dates match across a specified granularity such as year, month, or day. Official API reference and code examples for NodeJS / TypeScript.
+Description: [NodeJS] Check whether two dates fall in the same year, month or day. Official API reference and code examples for NodeJS / TypeScript.
 
-The `isSame` method compares the current `NepaliDate` instance with another date at a specified level of granularity, such as year, month, day, hour, or minute. It returns true if both dates match within that specific unit, simplifying range checks and calendar filters.
+The `isSame` method checks whether two dates fall in the same year, the same month of the same year, or on the same day.
 
 ---
 
@@ -5893,7 +5908,7 @@ console.log(date.format("YYYY-MM-DD")); // "2082-01-01"
 ## Page: date.set() (NodeJS) (/docs/nodejs/methods/set)
 Description: [NodeJS] Set year, month, and day coordinates simultaneously on a NepaliDate instance. Official API reference and code examples for NodeJS / TypeScript.
 
-The `set` method updates the Bikram Sambat year, zero based month index, and day values of the current `NepaliDate` instance in a single atomic call. It validates the combined coordinates against the calendar map and recalculates the internal timestamp.
+The `set` method changes the year, month and day of a date in place in one call. Months start at 0. Only the year is checked: a month or day that does not exist rolls over into the next one. Use `isValid` first if you want to reject such values.
 
 ---
 
@@ -5934,9 +5949,7 @@ set(year: number, month: number, date: number): void;
 
 | Error Message | Trigger Condition |
 | :--- | :--- |
-| `Nepal year out of range` | Thrown if `year` is earlier than 1976 BS or later than 2100 BS. |
-| `Invalid nepali month must be between 1 - 12` | Thrown if `month` is outside `0` to `11`. |
-| `Invalid nepali date must be between 1 - <max> in <year> <month>` | Thrown if `date` exceeds the days count for the target month and year. |
+| `Nepal year out of range!` | Thrown if `year` is earlier than 1976 BS or later than 2100 BS. |
 
 ---
 
@@ -5965,9 +5978,9 @@ console.log(date.getEnglishDate().toISOString()); // "2024-10-31T00:00:00.000Z"
 ---
 
 ## Page: date.setDate() (NodeJS) (/docs/nodejs/methods/set-date)
-Description: [NodeJS] Set the day of the month on a NepaliDate instance and recalculate its timestamp. Official API reference and code examples for NodeJS / TypeScript.
+Description: [NodeJS] Change the day of the month of a NepaliDate in place. Official API reference and code examples for NodeJS / TypeScript.
 
-The `setDate` method updates the day of the month for the current `NepaliDate` instance and recalculates its underlying Gregorian timestamp. It validates the new day against the maximum number of days available in the active month.
+The `setDate` method changes the day of the month of a date in place. A day that does not exist in the month rolls over, so day 32 of a 31-day month becomes the 1st of the next month. Use `isValid` first if you want to reject such values.
 
 ---
 
@@ -5991,7 +6004,7 @@ setDate(day: number): void;
 
 | Parameter | Type | Required | Description |
 | :--- | :--- | :---: | :--- |
-| `day` | `number` | Yes | Day of the month (`1` to `32`, validated against current month's length). |
+| `day` | `number` | Yes | Day of the month (`1` to `32`). |
 
 ---
 
@@ -6004,9 +6017,7 @@ setDate(day: number): void;
 
 ## Exceptions
 
-| Error Message | Trigger Condition |
-| :--- | :--- |
-| `Invalid nepali date must be between 1 - <max> in <year> <month>` | Thrown if `day` is less than `1` or greater than the maximum days in the current month for this year. |
+Throws an `Error` with the message `Nepal year out of range!` or `Date is out of supported range` if the result is outside 1976 to 2100 BS. A month or day that does not exist does not throw. It rolls over into the next one.
 
 ---
 
@@ -6031,9 +6042,9 @@ console.log(date.format("YYYY-MM-DD")); // "2081-01-25"
 ---
 
 ## Page: date.setMonth() (NodeJS) (/docs/nodejs/methods/set-month)
-Description: [NodeJS] Set the Bikram Sambat month index on a NepaliDate instance with automatic day clamping. Official API reference and code examples for NodeJS / TypeScript.
+Description: [NodeJS] Change the Bikram Sambat month of a NepaliDate in place. Official API reference and code examples for NodeJS / TypeScript.
 
-The `setMonth` method updates the Bikram Sambat month for the current `NepaliDate` instance using a zero based month index from 0 for Baisakh to 11 for Chaitra. If the current day exceeds the total days in the destination month, the day is automatically clamped to the final valid day of that month.
+The `setMonth` method changes the month of a date in place. Months start at 0, so 0 is Baisakh and 11 is Chaitra. Values that do not exist roll over: if the day is not in the new month the date moves into the month after it, and month 12 is Baisakh of the next year.
 
 ---
 
@@ -6070,9 +6081,7 @@ setMonth(month: number): void;
 
 ## Exceptions
 
-| Error Message | Trigger Condition |
-| :--- | :--- |
-| `Invalid nepali month must be between 1 - 12` | Thrown if `month` is outside `0` to `11`. |
+Throws an `Error` with the message `Nepal year out of range!` or `Date is out of supported range` if the result is outside 1976 to 2100 BS. A month or day that does not exist does not throw. It rolls over into the next one.
 
 ---
 
@@ -6101,7 +6110,7 @@ console.log(date.format("YYYY-MM-DD")); // "2081-04-15"
 ## Page: date.setYear() (NodeJS) (/docs/nodejs/methods/set-year)
 Description: [NodeJS] Set the Bikram Sambat year on a NepaliDate instance within the supported calendar range. Official API reference and code examples for NodeJS / TypeScript.
 
-The `setYear` method updates the four digit Bikram Sambat year on the current `NepaliDate` instance and adjusts the timestamp accordingly. The target year must fall within the supported range between 1976 and 2100 BS.
+The `setYear` method changes the Bikram Sambat year of a date in place. The year must be between 1976 and 2100 BS. If the day does not exist in that year, the date rolls over to the 1st of the next month.
 
 ---
 
@@ -6140,7 +6149,7 @@ setYear(year: number): void;
 
 | Error Message | Trigger Condition |
 | :--- | :--- |
-| `Nepal year out of range` | Thrown if `year` is earlier than 1976 BS or later than 2100 BS. |
+| `Nepal year out of range!` | Thrown if `year` is earlier than 1976 BS or later than 2100 BS. |
 
 ---
 
@@ -6225,8 +6234,8 @@ import { NepaliDate } from "nepali-date-library";
 const fromDate = new NepaliDate("2081-02-10").startOfDay();
 const toDate = new NepaliDate("2081-02-10").endOfDay();
 
-console.log(fromDate.getEnglishDate().toISOString());
-console.log(toDate.getEnglishDate().toISOString());
+console.log(fromDate.getEnglishDate().toISOString()); // "2024-05-22T18:15:00.000Z"
+console.log(toDate.getEnglishDate().toISOString()); // "2024-05-23T18:14:59.999Z"
 ```
 
 ---
@@ -6242,7 +6251,7 @@ console.log(toDate.getEnglishDate().toISOString());
 ## Page: date.startOfMonth() (NodeJS) (/docs/nodejs/methods/start-of-month)
 Description: [NodeJS] Return a new NepaliDate instance set to the first day of the current Bikram Sambat month. Official API reference and code examples for NodeJS / TypeScript.
 
-The `startOfMonth` method returns a new `NepaliDate` instance positioned on day 1 of the active Bikram Sambat month with time set to midnight. It is commonly used for monthly calendar views, statements, and aggregation buckets.
+The `startOfMonth` method returns a new `NepaliDate` instance positioned on day 1 of the active Bikram Sambat month. It is commonly used for monthly calendar views, statements, and aggregation buckets.
 
 ---
 
@@ -6299,7 +6308,7 @@ const today = new NepaliDate();
 const firstDay = today.startOfMonth();
 
 // Find weekday that the month begins on
-console.log(firstDay.getDay()); // 0 = Sunday, 1 = Monday, etc.
+console.log(firstDay.getDay()); // e.g. 0 (Sunday)
 ```
 
 ---
@@ -6373,7 +6382,7 @@ const date = new NepaliDate("2081-02-16");
 const weekStart = date.startOfWeek();
 console.log(weekStart.getDay()); // 0 (Sunday)
 console.log(weekStart.getHours()); // 0
-console.log(weekStart.format("YYYY-MM-DD"));
+console.log(weekStart.format("YYYY-MM-DD")); // "2081-02-13"
 ```
 
 ### Custom Week Start (Monday)
@@ -6459,7 +6468,7 @@ const today = new NepaliDate("2081-06-15");
 const yearStart = today.startOfYear();
 
 const daysElapsed = today.diff(yearStart, "day");
-console.log(daysElapsed); // Number of days since start of the year
+console.log(daysElapsed); // 171
 ```
 
 ---
@@ -6556,10 +6565,12 @@ import { NepaliDate } from "nepali-date-library";
 
 // Current date and time in Nepal
 const now = new NepaliDate();
+console.log(now.format("YYYY-MM-DD")); // e.g. "2083-09-17"
 
 // Specific Bikram Sambat date (Year, 0-indexed Month, Day)
-// Month 6 represents Kartik (0 = Baisakh, 6 = Kartik)
+// Month 5 is Aswin (0 = Baisakh, 11 = Chaitra)
 const constitutionDay = new NepaliDate(2072, 5, 3);
+console.log(constitutionDay.format("YYYY-MM-DD")); // "2072-06-03"
 
 // Parse from standard string formats (YYYY-MM-DD, YYYY/MM/DD, YYYY.MM.DD)
 const festivalDate = new NepaliDate("2081-07-15");
@@ -6567,7 +6578,7 @@ const festivalDate = new NepaliDate("2081-07-15");
 console.log(festivalDate.getYear()); // 2081
 console.log(festivalDate.getMonth()); // 6 (0-indexed)
 console.log(festivalDate.getDate()); // 15
-console.log(festivalDate.getDay()); // 5 (0 = Sunday, 5 = Friday)
+console.log(festivalDate.getDay()); // 4 (0 = Sunday, 4 = Thursday)
 ```
 
 ---
@@ -6619,7 +6630,7 @@ const date = new NepaliDate(2081, 6, 15);
 // Standard English formatting
 console.log(date.format("YYYY-MM-DD")); // "2081-07-15"
 console.log(date.format("DD MMMM YYYY")); // "15 Kartik 2081"
-console.log(date.format("dddd, MMMM DD, YYYY")); // "Friday, Kartik 15, 2081"
+console.log(date.format("DDDD, MMMM DD, YYYY")); // "Thursday, Kartik 15, 2081"
 
 // Devanagari script and numeral formatting
 console.log(date.format("yyyy-mm-dd")); // "२०८१-०७-१५"
@@ -6630,7 +6641,7 @@ console.log(date.format("dd mmmm yyyy")); // "१५ कार्तिक २�
 
 ## 4. Date Arithmetic
 
-Manipulate dates while safely respecting variable month lengths:
+Arithmetic follows the real length of each month. Every method here returns a new date and leaves the original unchanged:
 
 ```typescript
 import { NepaliDate } from "nepali-date-library";
@@ -6638,15 +6649,15 @@ import { NepaliDate } from "nepali-date-library";
 const date = new NepaliDate("2081-01-20");
 
 // Adding and subtracting days
-date.addDays(15);
-console.log(date.format("YYYY-MM-DD")); // "2081-02-04"
+const later = date.addDays(15);
+console.log(later.format("YYYY-MM-DD")); // "2081-02-04"
 
 // Adding months
-date.addMonths(2);
-console.log(date.format("YYYY-MM-DD")); // "2081-04-04"
+const muchLater = later.addMonths(2);
+console.log(muchLater.format("YYYY-MM-DD")); // "2081-04-04"
 
 // Month boundaries
-const endOfMonth = date.clone().endOfMonth();
+const endOfMonth = muchLater.endOfMonth();
 console.log(endOfMonth.format("YYYY-MM-DD")); // "2081-04-32"
 ```
 
@@ -6661,10 +6672,10 @@ import { NepaliDate } from "nepali-date-library";
 
 // Current active fiscal year integer
 const currentFY = NepaliDate.getCurrentFiscalYear();
-console.log(currentFY); // 2081
+console.log(currentFY); // e.g. 2083
 
-// Get all 4 fiscal quarters for the current cycle
-const quarters = NepaliDate.getFiscalYearQuarters(currentFY);
+// All 4 quarters of fiscal year 2081/82
+const quarters = NepaliDate.getFiscalYearQuarters(2081);
 console.log(quarters.Q1.start.format("YYYY-MM-DD")); // "2081-04-01"
 console.log(quarters.Q1.end.format("YYYY-MM-DD")); // "2081-06-30"
 ```
@@ -6672,9 +6683,9 @@ console.log(quarters.Q1.end.format("YYYY-MM-DD")); // "2081-06-30"
 ---
 
 ## Page: NepaliDate.getCalendarDays() (NodeJS) (/docs/nodejs/static/get-calendar-days)
-Description: [NodeJS] Static utility to generate a complete forty two cell calendar grid matrix for any month and year. Official API reference and code examples for NodeJS / TypeScript.
+Description: [NodeJS] Get the day numbers for a 42-cell month view, including the neighbouring months. Official API reference and code examples for NodeJS / TypeScript.
 
-The `getCalendarDays` static method generates a complete forty two cell grid structure representing six rows of seven days for displaying a monthly calendar view. It includes trailing days from the previous month and leading days from the next month to fill out the matrix, simplifying the creation of date pickers and visual calendar components.
+The static method `getCalendarDays` returns the day numbers for a month view of six rows of seven days, starting on Sunday. It gives you the last days of the previous month, every day of the month, and the first days of the next month to fill the 42 cells.
 
 ---
 
@@ -6743,10 +6754,10 @@ import { NepaliDate } from "nepali-date-library";
 // Generate grid for Baisakh 2081
 const grid = NepaliDate.getCalendarDays(2081, 0);
 
-console.log("Leading days count:", grid.prevRemainingDays);
-console.log("Leading days:", grid.prevMonth.days);
+console.log("Leading days count:", grid.prevRemainingDays); // "Leading days count: 6"
+console.log("Leading days:", grid.prevMonth.days); // "Leading days: [ 25, 26, 27, 28, 29, 30 ]"
 console.log("Active month days:", grid.currentMonth.days);
-console.log("Trailing days:", grid.nextMonth.days);
+console.log("Trailing days:", grid.nextMonth.days); // "Trailing days: [ 1, 2, 3, 4, 5 ]"
 ```
 
 ### Rendering a 42-Cell React Calendar
@@ -7111,11 +7122,11 @@ This method does not take any parameters.
 import { NepaliDate } from "nepali-date-library";
 
 const maxDate = NepaliDate.maximum();
-console.log(maxDate.toISOString());
+console.log(maxDate.toISOString()); // "2044-04-12T00:00:00.000Z"
 
 // Converting maximum back to NepaliDate
 const nepaliMax = new NepaliDate(maxDate);
-console.log(nepaliMax.format("YYYY-MM-DD")); // "2100-12-30" (or 31)
+console.log(nepaliMax.format("YYYY-MM-DD")); // "2100-12-31"
 ```
 
 ---
@@ -7519,11 +7530,11 @@ Every package in the suite is built from the ground up without runtime external 
 ### 2. Standardized Cross-Language API
 Developers working across full-stack applications (e.g., a Python backend with a Node.js frontend or a PHP Laravel service with a TypeScript worker) enjoy identical method names, formatting tokens, and date manipulation semantics.
 
-### 3. Annual Calendar Verification & 124-Year Range (1976 – 2100 BS)
+### 3. Annual Calendar Verification & 125-Year Range (1976 – 2100 BS)
 Because Bikram Sambat months are based on solar ingress (*Sankranti*) and vary from 29 to 32 days based on astronomical solar transit, official month lengths are determined each year by the **Nepal Panchanga Nirnayak Samiti** (नेपाल पञ्चाङ्ग निर्णायक समिति). Every year around the month of **Ashwin (Ashoj)**, when the Government of Nepal officially gazettes the upcoming year's calendar, the library audits and updates its mapping data. Dates up to the current active calendar year are verified against official gazettes, while future projections up to 2100 BS are systematically updated each year upon official publication.
 
 ### 4. High-Throughput Performance
-All date conversions and arithmetic execute in under a few microseconds, making the library suitable for high-frequency database batch migrations, real-time analytics pipelines, and edge compute functions.
+Conversions and arithmetic use a precomputed calendar table and make no network requests, so the library suits high-frequency database batch migrations, real-time analytics pipelines, and edge compute functions.
 
 ### 5. Built-In Nepalese Fiscal Year Logic
 Native support for Nepal's official fiscal calendar (*Aarthik Barsha*), running from 1 Shrawan to the final day of Ashadh, including quarter categorization (Q1 to Q4) and fiscal year string formatting (`2081/82`).
@@ -7541,7 +7552,7 @@ Native support for Nepal's official fiscal calendar (*Aarthik Barsha*), running 
 | **Custom Format Tokens (`YYYY-MM-DD`, etc.)** | Yes | Yes | Yes |
 | **Nepali Fiscal Year & Quarter Calculation** | Yes | Yes | Yes |
 | **Devanagari Numerals & Month Names** | Yes | Yes | Yes |
-| **Strict Type Safety & IntelliSense** | TypeScript types (`.d.ts`) | Type hints (`py.typed`) | PHP 8.0+ strict typing |
+| **Strict Type Safety & IntelliSense** | TypeScript types (`.d.ts`) | Type hints | Type declarations (PHP 7.1+) |
 | **Zero Runtime Dependencies** | Yes | Yes | Yes |
 | **Package Distribution** | npm / yarn / pnpm | PyPI (pip / uv / poetry) | Packagist (Composer) |
 
@@ -7636,15 +7647,15 @@ use function NepaliDateLibrary\BStoAD;
 
 // Current Nepali date
 $today = new NepaliDate();
-echo $today->format('YYYY-MM-DD');
+echo $today->format('YYYY-MM-DD'); // e.g. "2083-09-17"
 
 // Specific Bikram Sambat date (month 0 is Baisakh)
 $event = new NepaliDate(2081, 6, 15);
-echo $event->format('dddd, MMMM DD, YYYY');
+echo $event->format('DDDD, MMMM DD, YYYY'); // "Thursday, Kartik 15, 2081"
 
 // Standalone date conversion helpers
-$bsDate = ADtoBS('2024-11-15');
-$adDate = BStoAD('2081-07-30');
+$bsDate = ADtoBS('2024-11-15'); // "2081-07-30"
+$adDate = BStoAD('2081-07-30'); // "2024-11-15"
 ```
 
 ---
@@ -7717,9 +7728,11 @@ new NepaliDate(int $timestampMs): NepaliDate;
 
 | Parameter | Type | Required | Description |
 | :--- | :--- | :---: | :--- |
-| `$yearOrDate` | `int`, `string`, `DateTimeInterface`, `NepaliDate`, `null` | No | Year integer, ISO date string, DateTimeInterface, or another NepaliDate instance. |
+| `$yearOrDate` | `int`, `string`, `DateTimeInterface`, `NepaliDate`, `null` | No | Bikram Sambat year, Unix timestamp in milliseconds, `YYYY-MM-DD` Bikram Sambat date string, native date, or another `NepaliDate`. Leave it out for the current time. |
 | `$month` | `int`, `null` | No | Zero based month index from `0` for Baisakh to `11` for Chaitra when specifying integers. |
 | `$day` | `int`, `null` | No | Day of the month from `1` to `32` depending on the year and month. |
+
+Pass the year, month and day together. A single integer, or an integer with a part missing, is read as a timestamp. Integers are checked only for the year: a month or day that does not exist rolls over into the next one. Date strings are checked fully. Use `isValid` to check integers first.
 
 ---
 
@@ -7744,6 +7757,8 @@ echo $now->format('YYYY-MM-DD');
 ### From Numeric Coordinates
 
 ```php
+use NepaliDateLibrary\NepaliDate;
+
 // Month 0 is Baisakh, Day 1
 $newYear = new NepaliDate(2081, 0, 1);
 echo $newYear->format('YYYY-MM-DD'); // "2081-01-01"
@@ -7752,6 +7767,8 @@ echo $newYear->format('YYYY-MM-DD'); // "2081-01-01"
 ### From Date String
 
 ```php
+use NepaliDateLibrary\NepaliDate;
+
 // Delimiters can be hyphens, slashes, or dots
 $date1 = new NepaliDate('2081-07-15');
 $date2 = new NepaliDate('2081/07/15');
@@ -7761,8 +7778,6 @@ $date3 = new NepaliDate('2081.07.15');
 ### From PHP DateTimeImmutable
 
 ```php
-use DateTimeImmutable;
-use DateTimeZone;
 use NepaliDateLibrary\NepaliDate;
 
 $adDate = DateTimeImmutable::createFromFormat('!Y-m-d', '2024-10-31', new DateTimeZone('UTC'));
@@ -7823,7 +7838,7 @@ $date = new MyNepaliDate(2101, 0, 1);
 echo $date->format('YYYY-MM-DD'); // "2101-01-01"
 
 // Static helpers automatically follow your subclass
-var_dump(MyNepaliDate::isValid(2101, 0, 1)); // bool(true)
+var_dump(MyNepaliDate::isValid(2101, 0, 1)); // true
 
 // Converters accept your class name as an optional second argument
 echo ADtoBS('2044-04-13', MyNepaliDate::class); // "2101-01-01"
@@ -7845,7 +7860,10 @@ Override this method in your subclass to return a `NepaliConstants` instance (ty
 Returns the validated `NepaliConstants` instance used by `NepaliDate` or your subclass. It is shared by every date, so it is read-only. Use `clone` to get an editable copy.
 
 ```php
-$constants = MyNepaliDate::getConstants();
+use NepaliDateLibrary\NepaliDate;
+
+$constants = NepaliDate::getConstants();
+echo $constants->monthEn[6]; // "Kartik"
 ```
 
 ---
@@ -7926,6 +7944,10 @@ echo $date->getEnglishDate()->format('Y-m-d'); // "2024-10-31"
 Because `$date->getMonth()` is zero based, add 1 when outputting conventional month numbers:
 
 ```php
+use NepaliDateLibrary\NepaliDate;
+
+$date = new NepaliDate('2081-07-15');
+
 $humanMonth = $date->getMonth() + 1; // 7
 echo NepaliDate::getMonthName($date->getMonth()); // "Kartik"
 ```
@@ -8261,6 +8283,9 @@ use NepaliDateLibrary\Helper\NepaliConstants;
 Creates a `NepaliConstants` instance by merging `$overrides` onto the bundled defaults (`Constants::$NEPALI_DATE_MAP`, month/week names, `numberNp`, `epoch`, and `utcOffsetMs`). Unknown keys throw `\InvalidArgumentException`.
 
 ```php
+use NepaliDateLibrary\Helper\Constants;
+use NepaliDateLibrary\Helper\NepaliConstants;
+
 $custom = NepaliConstants::define([
     'dateMap' => array_merge(Constants::$NEPALI_DATE_MAP, [
         ['year' => 2101, 'days' => [31, 32, 31, 32, 31, 30, 30, 30, 29, 29, 30, 31]],
@@ -8469,7 +8494,7 @@ use NepaliDateLibrary\NepaliDate;
 use NepaliDateLibrary\Helper\Constants;
 
 $date = new NepaliDate('2081-07-15');
-echo Constants::$WEEK_EN[$date->getDay()]; // "Friday"
+echo Constants::$WEEK_EN[$date->getDay()]; // "Thursday"
 ```
 
 ---
@@ -8533,7 +8558,7 @@ use NepaliDateLibrary\NepaliDate;
 use NepaliDateLibrary\Helper\Constants;
 
 $date = new NepaliDate('2081-07-15');
-echo Constants::$WEEK_NP[$date->getDay()]; // "शुक्रबार"
+echo Constants::$WEEK_NP[$date->getDay()]; // "बिहिबार"
 ```
 
 ---
@@ -8597,7 +8622,7 @@ use NepaliDateLibrary\NepaliDate;
 use NepaliDateLibrary\Helper\Constants;
 
 $date = new NepaliDate('2081-07-15');
-echo Constants::$WEEK_SHORT_EN[$date->getDay()]; // "Fri"
+echo Constants::$WEEK_SHORT_EN[$date->getDay()]; // "Thu"
 ```
 
 ---
@@ -8628,13 +8653,13 @@ use NepaliDateLibrary\Helper\Constants;
 
 ```php
 Constants::$WEEK_SHORT_NP = [
-    "आ",
-    "सो",
-    "मं",
-    "बु",
-    "बि",
-    "शु",
-    "श",
+    "आइत",
+    "सोम",
+    "मंगल",
+    "बुध",
+    "बिहि",
+    "शुक्र",
+    "शनि",
 ];
 ```
 
@@ -8644,13 +8669,13 @@ Constants::$WEEK_SHORT_NP = [
 
 | Index | Short Devanagari | Full Devanagari | English |
 | :---: | :--- | :--- | :--- |
-| `0` | `आ` | आइतबार | Sunday |
-| `1` | `सो` | सोमबार | Monday |
-| `2` | `मं` | मंगलबार | Tuesday |
-| `3` | `बु` | बुधबार | Wednesday |
-| `4` | `बि` | बिहिबार | Thursday |
-| `5` | `शु` | शुक्रबार | Friday |
-| `6` | `श` | शनिबार | Saturday |
+| `0` | `आइत` | आइतबार | Sunday |
+| `1` | `सोम` | सोमबार | Monday |
+| `2` | `मंगल` | मंगलबार | Tuesday |
+| `3` | `बुध` | बुधबार | Wednesday |
+| `4` | `बिहि` | बिहिबार | Thursday |
+| `5` | `शुक्र` | शुक्रबार | Friday |
+| `6` | `शनि` | शनिबार | Saturday |
 
 ---
 
@@ -8661,7 +8686,7 @@ use NepaliDateLibrary\NepaliDate;
 use NepaliDateLibrary\Helper\Constants;
 
 $date = new NepaliDate('2081-07-15');
-echo Constants::$WEEK_SHORT_NP[$date->getDay()]; // "शु"
+echo Constants::$WEEK_SHORT_NP[$date->getDay()]; // "बिहि"
 ```
 
 ---
@@ -8736,7 +8761,7 @@ echo $ad; // "2024-11-15"
 ## Page: ADtoBS() (PHP) (/docs/php/date-converter/ad-to-bs)
 Description: [PHP] Pure helper function to convert Gregorian calendar date strings into Bikram Sambat date strings. Official API reference and code examples for PHP.
 
-The `ADtoBS` function performs direct mathematical conversion of a Gregorian date string into its corresponding Bikram Sambat date string. It accepts standard date formats and returns the converted Nepali date, handling month day variations and leap year calculations automatically without external dependencies.
+The `ADtoBS` function converts a Gregorian date string to a Bikram Sambat date string. Both use the format `YYYY-MM-DD`. The result does not depend on the timezone of the computer.
 
 ---
 
@@ -8776,8 +8801,10 @@ function ADtoBS(string $adDate, string $dateClass = NepaliDate::class): string;
 
 | Exception Class | Trigger Condition |
 | :--- | :--- |
-| `InvalidArgumentException` | Thrown if input does not match format `YYYY-MM-DD` or contains invalid calendar dates. |
-| `RuntimeException` | Thrown if the date falls outside the supported historical range. |
+| `InvalidArgumentException` | Thrown if the input does not match the format `YYYY-MM-DD`. |
+| `RuntimeException` | Thrown if the date is outside the supported range, 1919-04-13 to 2044-04-12 AD. |
+
+A day that does not exist, such as `2024-02-31`, is not rejected. It rolls over to the next month. Check user input with `checkdate()` first.
 
 ---
 
@@ -8795,6 +8822,8 @@ echo $nepaliDate; // "2080-01-01"
 ### Processing Database Records
 
 ```php
+use function NepaliDateLibrary\ADtoBS;
+
 $records = [
     ['id' => 1, 'created_at' => '2024-01-01'],
     ['id' => 2, 'created_at' => '2024-07-15'],
@@ -8857,8 +8886,8 @@ function BStoAD(string $bsDate, string $dateClass = NepaliDate::class): string;
 
 | Exception Class | Trigger Condition |
 | :--- | :--- |
-| `InvalidArgumentException` | Thrown if input does not match format `YYYY-MM-DD` or has out of range year, month, or day values. |
-| `RuntimeException` | Thrown if the conversion calculation fails unexpectedly. |
+| `InvalidArgumentException` | Thrown if the input does not match the format `YYYY-MM-DD`. |
+| `RuntimeException` | Thrown if the year, month or day does not exist. `getPrevious()` returns the exact cause. |
 
 ---
 
@@ -8876,6 +8905,8 @@ echo $gregorianDate; // "2023-04-14"
 ### Storing in SQL Databases
 
 ```php
+use function NepaliDateLibrary\BStoAD;
+
 $userInputBs = '2081-07-15';
 $databaseAdDate = BStoAD($userInputBs);
 echo $databaseAdDate; // "2024-10-31"
@@ -8990,9 +9021,9 @@ $allQuarters = NepaliDate::getQuarters(2081);
 ---
 
 ## Page: NepaliDate::getCurrentFiscalYear() (PHP) (/docs/php/fiscal-year/get-current-fiscal-year)
-Description: [PHP] Method to retrieve the formatted fiscal year string for a given NepaliDate instance. Official API reference and code examples for PHP.
+Description: [PHP] Get the starting year of today's Nepali fiscal year. Official API reference and code examples for PHP.
 
-The `getCurrentFiscalYear` method determines which official Nepalese fiscal year contains the current date instance. It returns a standardized fiscal year string such as 2081/82 based on whether the date falls before or after the 1 Shrawan fiscal transition boundary.
+The static method `getCurrentFiscalYear` returns the year in which the current Nepali fiscal year started, using today's date in Nepal. For example, it returns 2081 throughout fiscal year 2081/82, which runs from 1 Shrawan 2081 to the end of Ashadh 2082.
 
 ---
 
@@ -9133,7 +9164,7 @@ echo $date4->getCurrentFiscalYearQuarter(); // 4
 ## Page: date->getCurrentFiscalYearQuarterDates() (PHP) (/docs/php/fiscal-year/get-current-fiscal-year-quarter-dates)
 Description: [PHP] Method to retrieve exact start and end boundary dates for the active fiscal quarter. Official API reference and code examples for PHP.
 
-The `getCurrentFiscalYearQuarterDates` method computes the exact starting date and ending date for the fiscal quarter containing the current date instance. It returns an object containing boundary dates as new NepaliDate objects, which is helpful for quarterly financial reporting, audit periods, and tax filing windows.
+The `getCurrentFiscalYearQuarterDates` method computes the exact starting date and ending date for the fiscal quarter containing the current date instance. It returns them as new `NepaliDate` objects, which is helpful for quarterly financial reporting, audit periods, and tax filing windows.
 
 ---
 
@@ -9163,8 +9194,8 @@ public function getCurrentFiscalYearQuarterDates(): array;
 
 * **Type**: `array{start: NepaliDate, end: NepaliDate}`
 * **Structure**:
-  * `'start'`: `NepaliDate` object positioned on the first day of the fiscal quarter at midnight.
-  * `'end'`: `NepaliDate` object positioned on the final day of the fiscal quarter.
+  * `'start'`: `NepaliDate` object positioned on the first day of the fiscal quarter.
+  * `'end'`: `NepaliDate` object positioned on the last day of the fiscal quarter, at 23:59:59.999 in Nepal.
 
 ---
 
@@ -9195,9 +9226,9 @@ echo "Q1 ends:   " . $endDate->format('YYYY-MM-DD') . PHP_EOL;   // "2081-06-30"
 ---
 
 ## Page: NepaliDate::getFiscalYearQuarter() (PHP) (/docs/php/fiscal-year/get-fiscal-year-quarter)
-Description: [PHP] Static method to determine the fiscal trimester number for any specified month index. Official API reference and code examples for PHP.
+Description: [PHP] Get the first and last day of a quarter in any Nepali fiscal year. Official API reference and code examples for PHP.
 
-The static `getFiscalYearQuarter` method determines the fiscal trimester number corresponding to a given Bikram Sambat month index from 0 to 11. It allows quick lookups without needing to instantiate a full NepaliDate object, making it useful in financial aggregation pipelines and reporting utilities.
+The static method `getFiscalYearQuarter` returns the first and last day of one quarter of a Nepali fiscal year. Quarter 1 starts on 1 Shrawan. Quarter 4 (Baisakh to Ashadh) falls in the next calendar year.
 
 ---
 
@@ -9221,7 +9252,7 @@ public static function getFiscalYearQuarter(int $quarter, ?int $fiscalYear = nul
 
 | Parameter | Type | Required | Description |
 | :--- | :--- | :---: | :--- |
-| `$quarter` | `int` | Yes | Trimester index from `1` to `4`. |
+| `$quarter` | `int` | Yes | Quarter from `1` to `4`. |
 | `$fiscalYear` | `int`, `null` | No | Starting Bikram Sambat year of the fiscal period. Defaults to current fiscal year. |
 
 ---
@@ -9241,8 +9272,8 @@ use NepaliDateLibrary\NepaliDate;
 // Get boundaries for Q2 of fiscal year 2081/82 BS
 $q2Dates = NepaliDate::getFiscalYearQuarter(2, 2081);
 
-echo "Start: " . $q2Dates['start']->format('YYYY-MM-DD') . PHP_EOL; // 1 Kartik
-echo "End:   " . $q2Dates['end']->format('YYYY-MM-DD') . PHP_EOL;   // Last day of Poush
+echo "Start: " . $q2Dates['start']->format('YYYY-MM-DD') . PHP_EOL; // "2081-07-01" (1 Kartik)
+echo "End:   " . $q2Dates['end']->format('YYYY-MM-DD') . PHP_EOL;   // "2081-09-29" (last day of Poush)
 ```
 
 ---
@@ -9255,9 +9286,9 @@ echo "End:   " . $q2Dates['end']->format('YYYY-MM-DD') . PHP_EOL;   // Last day 
 ---
 
 ## Page: NepaliDate::getFiscalYearQuarters() (PHP) (/docs/php/fiscal-year/get-fiscal-year-quarters)
-Description: [PHP] Static utility returning all four fiscal trimesters with their constituent months and date ranges for a given year. Official API reference and code examples for PHP.
+Description: [PHP] Get the first and last day of all four quarters in a Nepali fiscal year. Official API reference and code examples for PHP.
 
-The static `getFiscalYearQuarters` method returns a complete structural breakdown of all four fiscal trimesters for a specified Bikram Sambat year. Each quarter entry includes its trimester index, English and Nepali month names, and corresponding calendar boundary information.
+The static method `getFiscalYearQuarters` returns the first and last day of all four quarters of a Nepali fiscal year.
 
 ---
 
@@ -9341,7 +9372,7 @@ Add the package dependency to your `composer.json` file manually if preferred:
 ```json
 {
   "require": {
-    "sghimire/nepali-date-library": "^1.0"
+    "sghimire/nepali-date-library": "^1.1"
   }
 }
 ```
@@ -9375,9 +9406,9 @@ echo $date->format('YYYY-MM-DD');
 ---
 
 ## Page: date->addDays() (PHP) (/docs/php/methods/add-days)
-Description: [PHP] Add or subtract a specified number of days to a NepaliDate instance with automatic month and year rollover. Official API reference and code examples for PHP.
+Description: [PHP] Get a new NepaliDate a number of days later or earlier, across month and year boundaries. Official API reference and code examples for PHP.
 
-The `addDays` method modifies the current `NepaliDate` instance by adding or subtracting a given integer number of days. It automatically handles variable Bikram Sambat month day counts, transitions across month boundaries, and advances or decrements the year when needed.
+The `addDays` method returns a new `NepaliDate` that is the given number of days later, or earlier when the number is negative. It crosses month and year boundaries using the real length of each Bikram Sambat month. The date you call it on does not change, so keep the returned value.
 
 ---
 
@@ -9408,7 +9439,7 @@ public function addDays(int $days): self;
 ## Return Value
 
 * **Type**: `NepaliDate`
-* **Description**: Returns `$this` after mutating internal coordinates.
+* **Description**: A new date. The original is not changed.
 
 ---
 
@@ -9418,8 +9449,8 @@ public function addDays(int $days): self;
 use NepaliDateLibrary\NepaliDate;
 
 $date = new NepaliDate('2081-01-25');
-$date->addDays(10);
-echo $date->format('YYYY-MM-DD'); // Transitions into Jestha
+$later = $date->addDays(10);
+echo $later->format('YYYY-MM-DD'); // "2081-02-04"
 ```
 
 ---
@@ -9432,9 +9463,9 @@ echo $date->format('YYYY-MM-DD'); // Transitions into Jestha
 ---
 
 ## Page: date->addMonths() (PHP) (/docs/php/methods/add-months)
-Description: [PHP] Add or subtract months to a NepaliDate instance while adjusting for variable month lengths. Official API reference and code examples for PHP.
+Description: [PHP] Get a new NepaliDate a number of months later or earlier, adjusted to the length of the target month. Official API reference and code examples for PHP.
 
-The `addMonths` method advances or rewinds the current `NepaliDate` instance by a specified number of months. If the current day of the month exceeds the total days available in the destination month, the method automatically clamps the day to the final valid day of that month to ensure calendar consistency.
+The `addMonths` method returns a new `NepaliDate` that is the given number of months later, or earlier when the number is negative. If the day does not exist in the target month, the result is the last day of that month. The date you call it on does not change, so keep the returned value. The time of the result is always 05:45 in Nepal, which is midnight UTC.
 
 ---
 
@@ -9465,7 +9496,7 @@ public function addMonths(int $months): self;
 ## Return Value
 
 * **Type**: `NepaliDate`
-* **Description**: Returns `$this` after mutation.
+* **Description**: A new date. The original is not changed.
 
 ---
 
@@ -9475,8 +9506,8 @@ public function addMonths(int $months): self;
 use NepaliDateLibrary\NepaliDate;
 
 $date = new NepaliDate('2081-01-15');
-$date->addMonths(6);
-echo $date->format('YYYY-MM-DD'); // "2081-07-15"
+$later = $date->addMonths(6);
+echo $later->format('YYYY-MM-DD'); // "2081-07-15"
 ```
 
 ---
@@ -9489,9 +9520,9 @@ echo $date->format('YYYY-MM-DD'); // "2081-07-15"
 ---
 
 ## Page: date->addYears() (PHP) (/docs/php/methods/add-years)
-Description: [PHP] Add or subtract years to a NepaliDate instance while preserving month and day values. Official API reference and code examples for PHP.
+Description: [PHP] Get a new NepaliDate with the same month and day a number of years later or earlier. Official API reference and code examples for PHP.
 
-The `addYears` method adds or subtracts a specified number of years to the current `NepaliDate` instance. It recalculates the underlying timestamp while retaining the month and day coordinates, adjusting the day number if the target year has fewer days in that specific month.
+The `addYears` method returns a new `NepaliDate` with the same month and day in a later year, or an earlier one when the number is negative. If the day does not exist in that year, the result is the last day of the month. The date you call it on does not change, so keep the returned value. The time of the result is always 05:45 in Nepal, which is midnight UTC.
 
 ---
 
@@ -9522,7 +9553,7 @@ public function addYears(int $years): self;
 ## Return Value
 
 * **Type**: `NepaliDate`
-* **Description**: Returns `$this` after mutation.
+* **Description**: A new date. The original is not changed.
 
 ---
 
@@ -9532,8 +9563,8 @@ public function addYears(int $years): self;
 use NepaliDateLibrary\NepaliDate;
 
 $date = new NepaliDate('2075-01-01');
-$date->addYears(5);
-echo $date->format('YYYY-MM-DD'); // "2080-01-01"
+$later = $date->addYears(5);
+echo $later->format('YYYY-MM-DD'); // "2080-01-01"
 ```
 
 ---
@@ -9548,7 +9579,7 @@ echo $date->format('YYYY-MM-DD'); // "2080-01-01"
 ## Page: date->clone() (PHP) (/docs/php/methods/clone)
 Description: [PHP] Create an independent deep clone of an existing NepaliDate instance. Official API reference and code examples for PHP.
 
-The `clone` method creates and returns an independent duplicate of the current `NepaliDate` instance. Because several library arithmetic and mutation methods alter instances in place, creating a clone allows you to perform calculations without modifying the original date object.
+The `clone` method returns an independent copy of a `NepaliDate`. Setters such as `setDate` change a date in place, so clone it first when you need to keep the original. Methods such as `addDays` already return a new date and do not need a clone.
 
 ---
 
@@ -9589,8 +9620,8 @@ use NepaliDateLibrary\NepaliDate;
 $original = new NepaliDate('2081-07-15');
 $duplicate = $original->clone();
 
-// Mutating duplicate does not affect original
-$duplicate->addDays(10);
+// Changing the copy does not change the original
+$duplicate->setDate(25);
 
 echo $original->format('YYYY-MM-DD') . PHP_EOL;  // "2081-07-15"
 echo $duplicate->format('YYYY-MM-DD') . PHP_EOL; // "2081-07-25"
@@ -9601,7 +9632,7 @@ echo $duplicate->format('YYYY-MM-DD') . PHP_EOL; // "2081-07-25"
 ## Related
 
 * [`NepaliDate Constructor`](/docs/php/class/constructor): Copy constructor support.
-* [`date->addDays()`](/docs/php/methods/add-days): In-place day arithmetic.
+* [`date->addDays()`](/docs/php/methods/add-days): Add or subtract days.
 
 ---
 
@@ -9664,9 +9695,9 @@ echo "Days in Baisakh 2081: " . $date->daysInMonth(); // 31
 ---
 
 ## Page: date->diff() (PHP) (/docs/php/methods/diff)
-Description: [PHP] Calculate the chronological difference between two NepaliDate instances in specific time units. Official API reference and code examples for PHP.
+Description: [PHP] Get the difference between two NepaliDate instances in days, months or years. Official API reference and code examples for PHP.
 
-The `diff` method calculates the elapsed time duration between the current `NepaliDate` instance and another date object. It can return the difference in days, months, years, hours, minutes, seconds, or milliseconds, making it suitable for calculating age, tenure, or interval durations.
+The `diff` method returns the difference between two dates in days, months or years. The result is positive when the date you call it on is later. Months and years compare only the calendar fields, so the last day of one year and the first day of the next are 1 year apart. To get an age, also compare the month and day. Days are counted as full 24 hour periods, rounded down, so compare dates that have the same time of day.
 
 ---
 
@@ -9691,14 +9722,14 @@ public function diff(NepaliDate $date, string $unit): int;
 | Parameter | Type | Required | Description |
 | :--- | :--- | :---: | :--- |
 | `$date` | `NepaliDate` | Yes | Target date instance to compare against. |
-| `$unit` | `string` | Yes | Measurement unit: `'days'`, `'months'`, `'years'`, `'hours'`, `'minutes'`, `'seconds'`. |
+| `$unit` | `string` | Yes | `'day'`, `'month'` or `'year'`. Any other value throws `InvalidArgumentException`. |
 
 ---
 
 ## Return Value
 
 * **Type**: `int`
-* **Description**: Integer difference count in the specified unit.
+* **Description**: The difference in whole units, negative when `$date` is later.
 
 ---
 
@@ -9710,7 +9741,7 @@ use NepaliDateLibrary\NepaliDate;
 $d1 = new NepaliDate('2081-01-01');
 $d2 = new NepaliDate('2081-01-20');
 
-$daysDiff = $d2->diff($d1, 'days');
+$daysDiff = $d2->diff($d1, 'day');
 echo "Difference in days: {$daysDiff}"; // 19
 ```
 
@@ -9755,7 +9786,7 @@ public function endOfDay(): self;
 ## Return Value
 
 * **Type**: `NepaliDate`
-* **Description**: New date instance set to 23:59:59.999 UTC.
+* **Description**: New date instance set to 23:59:59.999 in Nepal time (UTC+05:45).
 
 ---
 
@@ -9822,7 +9853,7 @@ use NepaliDateLibrary\NepaliDate;
 
 $date = new NepaliDate('2081-01-10');
 $lastDay = $date->endOfMonth();
-echo $lastDay->format('YYYY-MM-DD'); // Day 31 for Baisakh 2081
+echo $lastDay->format('YYYY-MM-DD'); // "2081-01-31"
 ```
 
 ---
@@ -9934,7 +9965,7 @@ use NepaliDateLibrary\NepaliDate;
 
 $date = new NepaliDate('2081-07-15');
 $yearEnd = $date->endOfYear();
-echo $yearEnd->format('YYYY-MM-DD');
+echo $yearEnd->format('YYYY-MM-DD'); // "2081-12-31"
 ```
 
 ---
@@ -9949,7 +9980,7 @@ echo $yearEnd->format('YYYY-MM-DD');
 ## Page: date->format() (PHP) (/docs/php/methods/format)
 Description: [PHP] Format a NepaliDate instance into a custom string using token patterns for English and Nepali output. Official API reference and code examples for PHP.
 
-The `format` method transforms a `NepaliDate` instance into a formatted string according to a pattern of token specifiers. It supports tokens for year, month, day, weekday, hours, minutes, and seconds, with full support for localized English names as well as Devanagari script numerals and words.
+The `format` method returns the date as a string that follows your pattern. Uppercase tokens (`Y`, `M`, `D`) give English text and digits. Lowercase tokens (`y`, `m`, `d`) give Nepali text and Devanagari digits. There are no tokens for hours, minutes or seconds.
 
 ---
 
@@ -9971,25 +10002,28 @@ public function format(string $formatStr): string;
 
 ## Common Format Tokens
 
-| Token | Output Format | Example |
+| Token | Output | Example |
 | :--- | :--- | :--- |
 | `YYYY` | Four digit year | `2081` |
 | `YY` | Two digit year | `81` |
 | `MMMM` | Full month name | `Kartik` |
 | `MMM` | Short month name | `Kar` |
 | `MM` | Two digit month number | `07` |
-| `M` | One or two digit month number | `7` |
-| `DD` | Two digit day of month | `15` |
-| `D` | One or two digit day of month | `15` |
-| `dddd` | Full weekday name | `Friday` |
-| `ddd` | Short weekday name | `Fri` |
-| `HH` | Two digit 24-hour time | `14` |
-| `mm` | Two digit minute | `30` |
-| `ss` | Two digit second | `45` |
-| `NYYY` | Devanagari numerals year | `२०८१` |
-| `NMMM` | Full Devanagari month name | `कार्तिक` |
-| `NDD` | Devanagari numerals day | `१५` |
-| `NDDD` | Full Devanagari weekday name | `शुक्रबार` |
+| `M` | Month number | `7` |
+| `DDDD` | Full weekday name | `Thursday` |
+| `DDD` | Short weekday name | `Thu` |
+| `DD` | Two digit day of the month | `15` |
+| `D` | Day of the month | `15` |
+| `yyyy` | Year in Devanagari digits | `२०८१` |
+| `yy` | Two digit year in Devanagari digits | `८१` |
+| `mmmm` | Full Nepali month name | `कार्तिक` |
+| `mmm` | Short Nepali month name | `का` |
+| `mm` | Two digit month number in Devanagari digits | `०७` |
+| `dddd` | Full Nepali weekday name | `बिहिबार` |
+| `ddd` | Short Nepali weekday name | `बिहि` |
+| `dd` | Two digit day of the month in Devanagari digits | `१५` |
+
+Put text that contains token letters in double quotes, for example `"Date: "YYYY-MM-DD`.
 
 ---
 
@@ -10004,10 +10038,10 @@ $date = new NepaliDate('2081-07-15');
 echo $date->format('YYYY-MM-DD'); // "2081-07-15"
 
 // Long English date
-echo $date->format('dddd, MMMM DD, YYYY'); // "Friday, Kartik 15, 2081"
+echo $date->format('DDDD, MMMM DD, YYYY'); // "Thursday, Kartik 15, 2081"
 
 // Devanagari format
-echo $date->format('NDDD, NMMM NDD, NYYY'); // "शुक्रबार, कार्तिक १५, २०८१"
+echo $date->format('dddd, mmmm dd, yyyy'); // "बिहिबार, कार्तिक १५, २०८१"
 ```
 
 ---
@@ -10177,8 +10211,8 @@ use NepaliDateLibrary\Helper\Constants;
 
 $date = new NepaliDate('2081-07-15');
 $weekdayIndex = $date->getDay();
-echo $weekdayIndex . PHP_EOL; // 5 (Friday)
-echo Constants::$WEEK_EN[$weekdayIndex]; // "Friday"
+echo $weekdayIndex . PHP_EOL; // 4 (Thursday)
+echo Constants::$WEEK_EN[$weekdayIndex]; // "Thursday"
 ```
 
 ---
@@ -10191,7 +10225,7 @@ echo Constants::$WEEK_EN[$weekdayIndex]; // "Friday"
 ---
 
 ## Page: date->getEnglishDate() (PHP) (/docs/php/methods/get-english-date)
-Description: [PHP] Retrieve the equivalent Gregorian date as a native JavaScript Date object. Official API reference and code examples for PHP.
+Description: [PHP] Retrieve the equivalent Gregorian date as a native PHP DateTimeImmutable object. Official API reference and code examples for PHP.
 
 The `getEnglishDate` method returns the native PHP DateTimeImmutable object corresponding to the current `NepaliDate` instance. This allows seamless integration with third party libraries, databases, and standard PHP APIs that expect a native Gregorian datetime object.
 
@@ -10250,7 +10284,7 @@ echo $adDate->format('Y-m-d');      // "2024-10-31"
 ## Page: date->getHours() (PHP) (/docs/php/methods/get-hours)
 Description: [PHP] Retrieve the hour component from zero to twenty three for the current date instance. Official API reference and code examples for PHP.
 
-The `getHours` method returns the hour of the day as an integer between 0 and 23 for the current `NepaliDate` instance. It reflects local time coordinates stored within the instance timestamp.
+The `getHours` method returns the hour of the day, from 0 to 23, in Nepal time (UTC+05:45). It does not depend on the timezone of the computer.
 
 ---
 
@@ -10360,7 +10394,7 @@ echo "Milliseconds: " . $now->getMilliseconds();
 ## Page: date->getMinutes() (PHP) (/docs/php/methods/get-minutes)
 Description: [PHP] Retrieve the minute component from zero to fifty nine for the current date instance. Official API reference and code examples for PHP.
 
-The `getMinutes` method returns the minute value as an integer from 0 to 59 for the current `NepaliDate` instance. It is derived from the underlying timestamp representing the recorded time of the date object.
+The `getMinutes` method returns the minute of the hour, from 0 to 59, in Nepal time (UTC+05:45).
 
 ---
 
@@ -10610,7 +10644,7 @@ public function getWeeksInMonth(): int;
 ## Return Value
 
 * **Type**: `int`
-* **Range**: `4`, `5`, or `6`
+* **Range**: `5` or `6`
 * **Description**: Number of week rows needed for a calendar view.
 
 ---
@@ -10621,7 +10655,7 @@ public function getWeeksInMonth(): int;
 use NepaliDateLibrary\NepaliDate;
 
 $date = new NepaliDate('2081-01-01');
-echo "Weeks in month: " . $date->getWeeksInMonth();
+echo "Weeks in month: " . $date->getWeeksInMonth(); // "Weeks in month: 6"
 ```
 
 ---
@@ -10691,7 +10725,7 @@ echo $date->getYear(); // 2081
 ## Page: date->isAfter() (PHP) (/docs/php/methods/is-after)
 Description: [PHP] Check whether the current date occurs chronologically after another specified date. Official API reference and code examples for PHP.
 
-The `isAfter` method evaluates whether the current `NepaliDate` instance occurs chronologically later than another date or timestamp. It compares exact millisecond values to determine chronological order accurately.
+The `isAfter` method checks whether a date is later than another `NepaliDate`. It compares the exact moment, including the time of day.
 
 ---
 
@@ -10905,7 +10939,7 @@ public function isLeapYear(): bool;
 use NepaliDateLibrary\NepaliDate;
 
 $date = new NepaliDate('2081-01-01');
-var_dump($date->isLeapYear());
+var_dump($date->isLeapYear()); // true
 ```
 
 ---
@@ -10918,9 +10952,9 @@ var_dump($date->isLeapYear());
 ---
 
 ## Page: date->isSame() (PHP) (/docs/php/methods/is-same)
-Description: [PHP] Check whether two dates match across a specified granularity such as year, month, or day. Official API reference and code examples for PHP.
+Description: [PHP] Check whether two dates fall in the same year, month or day. Official API reference and code examples for PHP.
 
-The `isSame` method compares the current `NepaliDate` instance with another date at a specified level of granularity, such as year, month, day, hour, or minute. It returns true if both dates match within that specific unit, simplifying range checks and calendar filters.
+The `isSame` method checks whether two dates fall in the same year, the same month of the same year, or on the same day.
 
 ---
 
@@ -10945,7 +10979,7 @@ public function isSame(NepaliDate $date, string $unit): bool;
 | Parameter | Type | Required | Description |
 | :--- | :--- | :---: | :--- |
 | `$date` | `NepaliDate` | Yes | Date instance to compare with. |
-| `$unit` | `string` | Yes | Granularity: `'year'`, `'month'`, `'date'`, `'day'`. |
+| `$unit` | `string` | Yes | `'year'`, `'month'` or `'day'`. Any other value throws `InvalidArgumentException`. |
 
 ---
 
@@ -10968,7 +11002,7 @@ $d2 = new NepaliDate('2081-07-20');
 var_dump($d1->isSame($d2, 'month')); // true
 
 // Different day
-var_dump($d1->isSame($d2, 'date'));  // false
+var_dump($d1->isSame($d2, 'day'));  // false
 ```
 
 ---
@@ -11094,7 +11128,7 @@ echo $date->format('YYYY-MM-DD'); // "2081-07-15"
 ## Page: date->set() (PHP) (/docs/php/methods/set)
 Description: [PHP] Set year, month, and day coordinates simultaneously on a NepaliDate instance. Official API reference and code examples for PHP.
 
-The `set` method updates the Bikram Sambat year, zero based month index, and day values of the current `NepaliDate` instance in a single atomic call. It validates the combined coordinates against the calendar map and recalculates the internal timestamp.
+The `set` method changes the year, month and day of a date in place in one call. Months start at 0. Only the year is checked: a month or day that does not exist rolls over into the next one. Use `isValid` first if you want to reject such values.
 
 ---
 
@@ -11151,9 +11185,9 @@ echo $date->format('YYYY-MM-DD'); // "2081-07-15"
 ---
 
 ## Page: date->setDate() (PHP) (/docs/php/methods/set-date)
-Description: [PHP] Set the day of the month on a NepaliDate instance and recalculate its timestamp. Official API reference and code examples for PHP.
+Description: [PHP] Change the day of the month of a NepaliDate in place. Official API reference and code examples for PHP.
 
-The `setDate` method updates the day of the month for the current `NepaliDate` instance and recalculates its underlying Gregorian timestamp. It validates the new day against the maximum number of days available in the active month.
+The `setDate` method changes the day of the month of a date in place. A day that does not exist in the month rolls over, so day 32 of a 31-day month becomes the 1st of the next month. Use `isValid` first if you want to reject such values.
 
 ---
 
@@ -11208,9 +11242,9 @@ echo $date->format('YYYY-MM-DD'); // "2081-07-15"
 ---
 
 ## Page: date->setMonth() (PHP) (/docs/php/methods/set-month)
-Description: [PHP] Set the Bikram Sambat month index on a NepaliDate instance with automatic day clamping. Official API reference and code examples for PHP.
+Description: [PHP] Change the Bikram Sambat month of a NepaliDate in place. Official API reference and code examples for PHP.
 
-The `setMonth` method updates the Bikram Sambat month for the current `NepaliDate` instance using a zero based month index from 0 for Baisakh to 11 for Chaitra. If the current day exceeds the total days in the destination month, the day is automatically clamped to the final valid day of that month.
+The `setMonth` method changes the month of a date in place. Months start at 0, so 0 is Baisakh and 11 is Chaitra. Values that do not exist roll over: if the day is not in the new month the date moves into the month after it, and month 12 is Baisakh of the next year.
 
 ---
 
@@ -11253,7 +11287,7 @@ use NepaliDateLibrary\NepaliDate;
 $date = new NepaliDate('2081-01-31');
 // Change to month index 1 (Jestha)
 $date->setMonth(1);
-echo $date->format('YYYY-MM-DD');
+echo $date->format('YYYY-MM-DD'); // "2081-02-31"
 ```
 
 ---
@@ -11268,7 +11302,7 @@ echo $date->format('YYYY-MM-DD');
 ## Page: date->setYear() (PHP) (/docs/php/methods/set-year)
 Description: [PHP] Set the Bikram Sambat year on a NepaliDate instance within the supported calendar range. Official API reference and code examples for PHP.
 
-The `setYear` method updates the four digit Bikram Sambat year on the current `NepaliDate` instance and adjusts the timestamp accordingly. The target year must fall within the supported range between 1976 and 2100 BS.
+The `setYear` method changes the Bikram Sambat year of a date in place. The year must be between 1976 and 2100 BS. If the day does not exist in that year, the date rolls over to the 1st of the next month.
 
 ---
 
@@ -11354,7 +11388,7 @@ public function startOfDay(): self;
 ## Return Value
 
 * **Type**: `NepaliDate`
-* **Description**: New date instance set to 00:00:00.000 UTC.
+* **Description**: New date instance set to 00:00:00.000 in Nepal time (UTC+05:45).
 
 ---
 
@@ -11381,7 +11415,7 @@ echo $midnight->getMinutes() . PHP_EOL; // 0
 ## Page: date->startOfMonth() (PHP) (/docs/php/methods/start-of-month)
 Description: [PHP] Return a new NepaliDate instance set to the first day of the current Bikram Sambat month. Official API reference and code examples for PHP.
 
-The `startOfMonth` method returns a new `NepaliDate` instance positioned on day 1 of the active Bikram Sambat month with time set to midnight. It is commonly used for monthly calendar views, statements, and aggregation buckets.
+The `startOfMonth` method returns a new `NepaliDate` instance positioned on day 1 of the active Bikram Sambat month. It is commonly used for monthly calendar views, statements, and aggregation buckets.
 
 ---
 
@@ -11619,26 +11653,24 @@ Initialize dates representing the current moment, specific Bikram Sambat coordin
 require 'vendor/autoload.php';
 
 use NepaliDateLibrary\NepaliDate;
-use DateTimeImmutable;
-use DateTimeZone;
 
 // Current date and time in Nepal
 $now = new NepaliDate();
-echo $now->format('YYYY-MM-DD') . PHP_EOL;
+echo $now->format('YYYY-MM-DD') . PHP_EOL; // e.g. "2083-09-17"
 
 // Specific Bikram Sambat date (Year, Month 0-11, Day 1-32)
-// Month index 6 corresponds to Kartik
+// Month 5 is Aswin (0 = Baisakh, 11 = Chaitra)
 $constitutionDay = new NepaliDate(2072, 5, 3);
-echo $constitutionDay->format('YYYY-MM-DD') . PHP_EOL;
+echo $constitutionDay->format('YYYY-MM-DD') . PHP_EOL; // "2072-06-03"
 
 // Parse from standard string formats (YYYY-MM-DD, YYYY/MM/DD, YYYY.MM.DD)
 $parsedDate = new NepaliDate('2081-07-15');
-echo $parsedDate->format('MMMM DD, YYYY') . PHP_EOL;
+echo $parsedDate->format('MMMM DD, YYYY') . PHP_EOL; // "Kartik 15, 2081"
 
 // From native PHP DateTimeInterface object
 $gregorian = DateTimeImmutable::createFromFormat('!Y-m-d', '2024-10-31', new DateTimeZone('UTC'));
 $fromGregorian = new NepaliDate($gregorian);
-echo $fromGregorian->format('YYYY-MM-DD') . PHP_EOL;
+echo $fromGregorian->format('YYYY-MM-DD') . PHP_EOL; // "2081-07-15"
 ```
 
 ---
@@ -11666,7 +11698,7 @@ echo $adString . PHP_EOL; // "2024-11-15"
 
 ## 3. Date Arithmetic
 
-Add or subtract days, months, and years with automatic rollover:
+Add or subtract days, months and years. Each call returns a new date and leaves the original unchanged:
 
 ```php
 <?php
@@ -11676,23 +11708,23 @@ use NepaliDateLibrary\NepaliDate;
 $date = new NepaliDate('2081-01-25');
 
 // Add 15 days (automatically transitions to Jestha)
-$date->addDays(15);
-echo $date->format('YYYY-MM-DD') . PHP_EOL;
+$later = $date->addDays(15);
+echo $later->format('YYYY-MM-DD') . PHP_EOL; // "2081-02-09"
 
 // Add 3 months
-$date->addMonths(3);
-echo $date->format('YYYY-MM-DD') . PHP_EOL;
+$muchLater = $later->addMonths(3);
+echo $muchLater->format('YYYY-MM-DD') . PHP_EOL; // "2081-05-09"
 
 // Calculate difference in days between two dates
 $d1 = new NepaliDate('2081-01-01');
 $d2 = new NepaliDate('2081-01-15');
-$diffDays = $d2->diff($d1, 'days');
-echo "Days difference: {$diffDays}" . PHP_EOL;
+$diffDays = $d2->diff($d1, 'day');
+echo "Days difference: {$diffDays}" . PHP_EOL; // 14
 ```
 
 ---
 
-## 4. Fiscal Year and Trimesters
+## 4. Fiscal Year and Quarters
 
 Query official Nepalese fiscal calendar information:
 
@@ -11703,18 +11735,18 @@ use NepaliDateLibrary\NepaliDate;
 
 $date = new NepaliDate('2081-06-15');
 
-// Active fiscal quarter (trimester 1 to 4)
+// Active fiscal quarter (1 to 4)
 $quarter = $date->getCurrentFiscalYearQuarter();
-echo "Fiscal Quarter: {$quarter}" . PHP_EOL;
+echo "Fiscal Quarter: {$quarter}" . PHP_EOL; // 1
 
-// Current fiscal year starting integer
+// Starting year of today's fiscal year
 $fy = NepaliDate::getCurrentFiscalYear();
-echo "Current Fiscal Year: {$fy}" . PHP_EOL;
+echo "Current Fiscal Year: {$fy}" . PHP_EOL; // e.g. 2083
 
 // Start and end dates of the active fiscal quarter
 $dates = $date->getCurrentFiscalYearQuarterDates();
-echo "Quarter starts: " . $dates['start']->format('YYYY-MM-DD') . PHP_EOL;
-echo "Quarter ends:   " . $dates['end']->format('YYYY-MM-DD') . PHP_EOL;
+echo "Quarter starts: " . $dates['start']->format('YYYY-MM-DD') . PHP_EOL; // 2081-04-01
+echo "Quarter ends:   " . $dates['end']->format('YYYY-MM-DD') . PHP_EOL; // 2081-06-30
 ```
 
 ---
@@ -11731,19 +11763,20 @@ use NepaliDateLibrary\NepaliDate;
 $date = new NepaliDate('2081-07-15');
 
 // English format tokens
-echo $date->format('dddd, MMMM DD, YYYY') . PHP_EOL;
-// "Friday, Kartik 15, 2081"
+echo $date->format('DDDD, MMMM DD, YYYY') . PHP_EOL;
+// "Thursday, Kartik 15, 2081"
 
 // Devanagari format tokens
-echo $date->format('NDDD, NMMM NDD, NYYY') . PHP_EOL;
+echo $date->format('dddd, mmmm dd, yyyy') . PHP_EOL;
+// "बिहिबार, कार्तिक १५, २०८१"
 ```
 
 ---
 
 ## Page: NepaliDate::getCalendarDays() (PHP) (/docs/php/static/get-calendar-days)
-Description: [PHP] Static utility to generate a complete forty two cell calendar grid matrix for any month and year. Official API reference and code examples for PHP.
+Description: [PHP] Get the day numbers for a 42-cell month view, including the neighbouring months. Official API reference and code examples for PHP.
 
-The `getCalendarDays` static method generates a complete forty two cell grid structure representing six rows of seven days for displaying a monthly calendar view. It includes trailing days from the previous month and leading days from the next month to fill out the matrix, simplifying the creation of date pickers and visual calendar components.
+The static method `getCalendarDays` returns the day numbers for a month view of six rows of seven days, starting on Sunday. It gives you the last days of the previous month, every day of the month, and the first days of the next month to fill the 42 cells.
 
 ---
 
@@ -11774,14 +11807,13 @@ public static function getCalendarDays(int $year, int $month): array;
 
 ## Return Value
 
-* **Type**: `array{year: int, month: int, days: array<int, array{date: NepaliDate, isCurrentMonth: bool, day: int}>}`
-* **Structure**:
-  * `'year'`: Bikram Sambat year integer.
-  * `'month'`: Month index integer.
-  * `'days'`: List of 42 cell associative arrays with keys:
-    * `'date'`: `NepaliDate` instance.
-    * `'isCurrentMonth'`: Boolean indicating if day belongs to requested month.
-    * `'day'`: Day number integer.
+* **Type**: `array`
+* **Structure**: An array with these keys:
+  * `'prevRemainingDays'`: Number of days shown from the previous month.
+  * `'prevMonth'`: Array with the `'year'`, `'month'` and `'days'` of the previous month. `'days'` holds only the days that are shown.
+  * `'currentMonth'`: The same for the requested month, with all its days.
+  * `'nextMonth'`: The same for the next month, with the days that fill the last rows.
+  * `'remainingDays'`: Number of days shown from the next month.
 
 ---
 
@@ -11790,16 +11822,20 @@ public static function getCalendarDays(int $year, int $month): array;
 ```php
 use NepaliDateLibrary\NepaliDate;
 
-// Generate grid matrix for Kartik 2081 BS (month index 6)
+// Kartik 2081 BS (month index 6) starts on a Thursday
 $grid = NepaliDate::getCalendarDays(2081, 6);
 
-echo "Total cells: " . count($grid['days']) . PHP_EOL; // 42 cells
+echo implode(', ', $grid['prevMonth']['days']) . PHP_EOL; // "27, 28, 29, 30"
+echo count($grid['currentMonth']['days']) . PHP_EOL; // 30
+echo implode(', ', $grid['nextMonth']['days']) . PHP_EOL; // "1, 2, 3, 4, 5, 6, 7, 8"
 
-// Iterate cells in monthly view
-foreach ($grid['days'] as $cell) {
-    $status = $cell['isCurrentMonth'] ? 'Current' : 'Neighbor';
-    echo "Day {$cell['day']} ({$status})" . PHP_EOL;
-}
+// The 42 cells in order, ready to split into rows of seven
+$cells = array_merge(
+    $grid['prevMonth']['days'],
+    $grid['currentMonth']['days'],
+    $grid['nextMonth']['days']
+);
+echo count($cells); // 42
 ```
 
 ---
@@ -11870,7 +11906,7 @@ echo NepaliDate::getDayName(5, true) . PHP_EOL; // "Fri"
 echo NepaliDate::getDayName(5, false, true) . PHP_EOL; // "शुक्रबार"
 
 // Devanagari abbreviation
-echo NepaliDate::getDayName(5, true, true) . PHP_EOL; // "शु"
+echo NepaliDate::getDayName(5, true, true) . PHP_EOL; // "शुक्र"
 ```
 
 ---
@@ -12059,11 +12095,11 @@ public static function maximum(): DateTimeImmutable;
 use NepaliDateLibrary\NepaliDate;
 
 $maxDate = NepaliDate::maximum();
-echo "Latest supported AD date: " . $maxDate->format('Y-m-d') . PHP_EOL;
+echo "Latest supported AD date: " . $maxDate->format('Y-m-d') . PHP_EOL; // "Latest supported AD date: 2044-04-12"
 
 // Construct NepaliDate from the maximum boundary
 $ndMax = new NepaliDate($maxDate);
-echo "Latest BS date: " . $ndMax->format('YYYY-MM-DD');
+echo "Latest BS date: " . $ndMax->format('YYYY-MM-DD'); // "Latest BS date: 2100-12-31"
 ```
 
 ---
@@ -12117,7 +12153,7 @@ public static function minimum(): DateTimeImmutable;
 use NepaliDateLibrary\NepaliDate;
 
 $minDate = NepaliDate::minimum();
-echo "Earliest supported AD date: " . $minDate->format('Y-m-d') . PHP_EOL;
+echo "Earliest supported AD date: " . $minDate->format('Y-m-d') . PHP_EOL; // "Earliest supported AD date: 1919-04-13"
 
 // Construct NepaliDate from the minimum boundary
 $ndMin = new NepaliDate($minDate);
@@ -12192,15 +12228,15 @@ from nepali_date_library import NepaliDate, ADtoBS, BStoAD
 
 # Current Nepali date
 today = NepaliDate()
-print(today.format("YYYY-MM-DD"))
+print(today.format("YYYY-MM-DD")) # e.g. "2083-09-17"
 
 # Specific Bikram Sambat date (month 0 is Baisakh)
 event = NepaliDate(2081, 6, 15)
-print(event.format("dddd, MMMM DD, YYYY"))
+print(event.format("DDDD, MMMM DD, YYYY")) # "Thursday, Kartik 15, 2081"
 
 # Standalone date conversion
-bs_date = ADtoBS("2024-11-15")
-ad_date = BStoAD("2081-07-30")
+bs_date = ADtoBS("2024-11-15") # "2081-07-30"
+ad_date = BStoAD("2081-07-30") # "2024-11-15"
 ```
 
 ---
@@ -12225,7 +12261,7 @@ ad_date = BStoAD("2081-07-30")
 | :--- | :--- |
 | **PyPI Package** | [`nepali-date-library`](https://pypi.org/project/nepali-date-library/) |
 | **Repository** | [GitHub](https://github.com/SandipGhimire/Nepali-Date-Library-Python) |
-| **Supported Python** | Python 3.8, 3.9, 3.10, 3.11, 3.12, 3.13+ |
+| **Supported Python** | Python 3.9, 3.10, 3.11, 3.12, 3.13, 3.14+ |
 | **License** | MIT License |
 
 ---
@@ -12273,9 +12309,11 @@ NepaliDate(timestamp_ms: int) -> NepaliDate
 
 | Parameter | Type | Required | Description |
 | :--- | :--- | :---: | :--- |
-| `year_or_date` | `int`, `str`, `datetime`, `NepaliDate`, `None` | No | Year integer, ISO date string, Gregorian datetime, or another NepaliDate instance. |
+| `year_or_date` | `int`, `str`, `datetime`, `NepaliDate`, `None` | No | Bikram Sambat year, Unix timestamp in milliseconds, `YYYY-MM-DD` Bikram Sambat date string, native date, or another `NepaliDate`. Leave it out for the current time. |
 | `month` | `int` | No | Zero based month index from `0` for Baisakh to `11` for Chaitra when specifying integers. |
 | `day` | `int` | No | Day of the month from `1` to `32` depending on the year and month. |
+
+Pass the year, month and day together. A single integer, or an integer with a part missing, is read as a timestamp. Integers are checked only for the year: a month or day that does not exist rolls over into the next one. Date strings are checked fully. Use `is_valid` to check integers first.
 
 ---
 
@@ -12300,6 +12338,8 @@ print(now.format("YYYY-MM-DD"))
 ### From Numeric Coordinates
 
 ```python
+from nepali_date_library import NepaliDate
+
 # Month 0 is Baisakh, Day 1
 new_year = NepaliDate(2081, 0, 1)
 print(new_year.format("YYYY-MM-DD")) # "2081-01-01"
@@ -12308,6 +12348,8 @@ print(new_year.format("YYYY-MM-DD")) # "2081-01-01"
 ### From Date String
 
 ```python
+from nepali_date_library import NepaliDate
+
 # Delimiters can be hyphens, slashes, or dots
 date1 = NepaliDate("2081-07-15")
 date2 = NepaliDate("2081/07/15")
@@ -12318,6 +12360,7 @@ date3 = NepaliDate("2081.07.15")
 
 ```python
 from datetime import datetime, timezone
+from nepali_date_library import NepaliDate
 
 ad_date = datetime(2024, 10, 31, tzinfo=timezone.utc)
 nd = NepaliDate(ad_date)
@@ -12394,8 +12437,10 @@ Override this classmethod in your subclass to return a constants mapping (typica
 Returns the validated, processed constants used by `NepaliDate` or your subclass (with `totalDays` and `daysTillNow` computed for every `dateMap` entry).
 
 ```python
-constants = MyNepaliDate.get_constants()
-print(constants["dateMap"][-1]["year"])  # 2101
+from nepali_date_library import NepaliDate
+
+constants = NepaliDate.get_constants()
+print(constants["dateMap"][-1]["year"])  # 2100
 ```
 
 ---
@@ -12453,7 +12498,7 @@ from nepali_date_library import (
 ## Page: Instance Properties (PYTHON) (/docs/python/class/properties)
 Description: [PYTHON] Reference for public instance properties available on every NepaliDate object including year, month, day, and underlying timestamp. Official API reference and code examples for Python.
 
-Every `NepaliDate` instance provides direct read access to its core calendar coordinates through public properties. These include the four digit Bikram Sambat year, the month number indexed from 0 to 11, the day of the month from 1 to 32, and the underlying UTC timestamp stored as a native Python datetime object. These properties reflect the current state of the date instance after any modifications or arithmetic operations.
+Every `NepaliDate` instance provides direct read access to its core calendar coordinates through public properties. These include the four digit Bikram Sambat year, the month number indexed from 0 to 11, the day of the month from 1 to 32, and the underlying UTC timestamp stored as a native Python datetime object. Change a date with its setters, because assigning to one property does not update the others.
 
 ---
 
@@ -12488,7 +12533,11 @@ print(date.timestamp) # 2024-10-31 00:00:00+00:00
 Because `month` is indexed starting from 0, add 1 when displaying human readable month numbers, or use helper methods:
 
 ```python
-print(date.month + 1) # 7 (Human readable month)
+from nepali_date_library import NepaliDate
+
+date = NepaliDate("2081-07-15")
+
+print(date.month + 1) # 7
 print(date.get_month_name(date.month)) # "Kartik"
 ```
 
@@ -12532,7 +12581,7 @@ A `NepaliConstants` mapping containing all default calendar tables (`dateMap`, `
 
 ## `define_constants(overrides=None)`
 
-```python
+```python no-run
 def define_constants(
     overrides: Optional[NepaliConstants] = None,
 ) -> NepaliConstants:
@@ -12541,6 +12590,8 @@ def define_constants(
 Merges `overrides` on top of `BUNDLED_CONSTANTS` and returns a complete `NepaliConstants` dictionary. Any key you omit falls back to the bundled default. Unknown keys raise `ValueError`.
 
 ```python
+from nepali_date_library import define_constants
+
 custom = define_constants({
     "monthEn": [
         "Baishakh", "Jestha", "Ashadh", "Shrawan",
@@ -12554,7 +12605,7 @@ custom = define_constants({
 
 ## `validate_constants(constants)`
 
-```python
+```python no-run
 def validate_constants(constants: Mapping[str, Any]) -> None:
 ```
 
@@ -12920,12 +12971,12 @@ from nepali_date_library import nepali_date_map
 
 # Retrieve data for year 2081 BS
 year_2081 = next(item for item in nepali_date_map if item["year"] == 2081)
-print(f"Year: {year_2081['year']}")
+print(f"Year: {year_2081['year']}") # "Year: 2081"
 print(f"Month day counts: {year_2081['days']}")
 
 # Day count for Baisakh (index 0) in 2081 BS
 baisakh_days = year_2081["days"][0]
-print(f"Days in Baisakh 2081: {baisakh_days}")
+print(f"Days in Baisakh 2081: {baisakh_days}") # "Days in Baisakh 2081: 31"
 ```
 
 ---
@@ -13051,7 +13102,7 @@ from nepali_date_library import NepaliDate, week_en
 
 date = NepaliDate("2081-07-15")
 day_index = date.get_day()
-print(f"Weekday: {week_en[day_index]}") # "Friday"
+print(f"Weekday: {week_en[day_index]}") # "Thursday"
 ```
 
 ---
@@ -13114,7 +13165,7 @@ week_np = [
 from nepali_date_library import NepaliDate, week_np
 
 date = NepaliDate("2081-07-15")
-print(week_np[date.get_day()]) # "शुक्रबार"
+print(week_np[date.get_day()]) # "बिहिबार"
 ```
 
 ---
@@ -13177,7 +13228,7 @@ week_short_en = [
 from nepali_date_library import NepaliDate, week_short_en
 
 date = NepaliDate("2081-07-15")
-print(week_short_en[date.get_day()]) # "Fri"
+print(week_short_en[date.get_day()]) # "Thu"
 ```
 
 ---
@@ -13208,13 +13259,13 @@ from nepali_date_library import week_short_np
 
 ```python
 week_short_np = [
-    "आ",
-    "सो",
-    "मं",
-    "बु",
-    "बि",
-    "शु",
-    "श",
+    "आइत",
+    "सोम",
+    "मंगल",
+    "बुध",
+    "बिहि",
+    "शुक्र",
+    "शनि",
 ]
 ```
 
@@ -13224,13 +13275,13 @@ week_short_np = [
 
 | Index | Short Devanagari | Full Devanagari | English |
 | :---: | :--- | :--- | :--- |
-| `0` | `आ` | आइतबार | Sunday |
-| `1` | `सो` | सोमबार | Monday |
-| `2` | `मं` | मंगलबार | Tuesday |
-| `3` | `बु` | बुधबार | Wednesday |
-| `4` | `बि` | बिहिबार | Thursday |
-| `5` | `शु` | शुक्रबार | Friday |
-| `6` | `श` | शनिबार | Saturday |
+| `0` | `आइत` | आइतबार | Sunday |
+| `1` | `सोम` | सोमबार | Monday |
+| `2` | `मंगल` | मंगलबार | Tuesday |
+| `3` | `बुध` | बुधबार | Wednesday |
+| `4` | `बिहि` | बिहिबार | Thursday |
+| `5` | `शुक्र` | शुक्रबार | Friday |
+| `6` | `शनि` | शनिबार | Saturday |
 
 ---
 
@@ -13240,7 +13291,7 @@ week_short_np = [
 from nepali_date_library import NepaliDate, week_short_np
 
 date = NepaliDate("2081-07-15")
-print(week_short_np[date.get_day()]) # "शु"
+print(week_short_np[date.get_day()]) # "बिहि"
 ```
 
 ---
@@ -13314,7 +13365,7 @@ print(ad) # "2024-11-15"
 ## Page: ADtoBS() (PYTHON) (/docs/python/date-converter/ad-to-bs)
 Description: [PYTHON] Pure helper function to convert Gregorian calendar date strings into Bikram Sambat date strings. Official API reference and code examples for Python.
 
-The `ADtoBS` function performs direct mathematical conversion of a Gregorian date string into its corresponding Bikram Sambat date string. It accepts standard date formats and returns the converted Nepali date, handling month day variations and leap year calculations automatically without external dependencies.
+The `ADtoBS` function converts a Gregorian date string to a Bikram Sambat date string. Both use the format `YYYY-MM-DD`. The result does not depend on the timezone of the computer.
 
 ---
 
@@ -13358,8 +13409,8 @@ def ADtoBS(
 | Error Message | Trigger Condition |
 | :--- | :--- |
 | `Invalid date format. Expected format: YYYY-MM-DD` | Raised if input does not strictly match the four digit year and two digit month day pattern. |
-| `Invalid date input '<adDate>'` | Raised if date components cannot be parsed into valid Gregorian dates. |
-| `Fail to convert AD to BS` | Raised if the date falls outside the supported historical range. |
+| `Invalid date input '<adDate>'` | Raised if the date does not exist, such as `2024-02-31`. |
+| `Fail to convert AD to BS, Error Detail: ...` | Raised if the date is outside the supported range, 1919-04-13 to 2044-04-12 AD. |
 
 ---
 
@@ -13377,6 +13428,8 @@ print(nepali_date) # "2080-01-01"
 ### Processing Data Records
 
 ```python
+from nepali_date_library import ADtoBS
+
 records = [
     {"id": 1, "created_at": "2024-01-01"},
     {"id": 2, "created_at": "2024-07-15"},
@@ -13442,9 +13495,9 @@ def BStoAD(
 | Error Message | Trigger Condition |
 | :--- | :--- |
 | `Invalid date format. Expected format: YYYY-MM-DD` | Raised if input string fails the regex validation `^\d{4}-\d{2}-\d{2}$`. |
-| `Nepal year out of range` | Raised if the year is earlier than 1976 BS or later than 2100 BS. |
-| `Invalid Nepali month` | Raised if the month number is not between 1 and 12. |
-| `Invalid Nepali date` | Raised if the day number exceeds the actual days in that specific Nepali month. |
+| `Fail to convert BS to AD, Error Detail: Nepal year out of range, Year: <year>` | Raised if the year is earlier than 1976 BS or later than 2100 BS. |
+| `Fail to convert BS to AD, Error Detail: Invalid Nepali month must be between 1 - 12` | Raised if the month number is not between 1 and 12. |
+| `Fail to convert BS to AD, Error Detail: Invalid Nepali date must be between 1 - <max> in <year>-<month>` | Raised if the day number exceeds the actual days in that specific Nepali month. |
 
 ---
 
@@ -13462,6 +13515,8 @@ print(gregorian_date) # "2023-04-14"
 ### Storing in SQL Databases
 
 ```python
+from nepali_date_library import BStoAD
+
 user_input_bs = "2081-07-15"
 database_ad_date = BStoAD(user_input_bs)
 print(database_ad_date) # "2024-10-31"
@@ -13556,12 +13611,12 @@ print(date.current_quarter()) # 1
 
 # Start and end dates of the active calendar quarter
 c_dates = date.current_quarter_dates()
-print(f"Starts: {c_dates['start'].format('YYYY-MM-DD')}")
-print(f"Ends:   {c_dates['end'].format('YYYY-MM-DD')}")
+print(f"Starts: {c_dates['start'].format('YYYY-MM-DD')}") # "Starts: 2081-01-01"
+print(f"Ends:   {c_dates['end'].format('YYYY-MM-DD')}") # "Ends:   2081-03-31"
 
 # Static lookup for a specific year and quarter
 q2_2081 = NepaliDate.get_quarter(quarter=2, year=2081)
-print(f"Q2 starts: {q2_2081['start'].format('YYYY-MM-DD')}")
+print(f"Q2 starts: {q2_2081['start'].format('YYYY-MM-DD')}") # "Q2 starts: 2081-04-01"
 ```
 
 ---
@@ -13578,9 +13633,9 @@ print(f"Q2 starts: {q2_2081['start'].format('YYYY-MM-DD')}")
 ---
 
 ## Page: NepaliDate.current_fiscal_year() (PYTHON) (/docs/python/fiscal-year/current-fiscal-year)
-Description: [PYTHON] Method to retrieve the formatted fiscal year string for a given NepaliDate instance. Official API reference and code examples for Python.
+Description: [PYTHON] Get the starting year of today's Nepali fiscal year. Official API reference and code examples for Python.
 
-The `current_fiscal_year` method determines which official Nepalese fiscal year contains the current date instance. It returns a standardized fiscal year string such as 2081/82 based on whether the date falls before or after the 1 Shrawan fiscal transition boundary.
+The class method `current_fiscal_year` returns the year in which the current Nepali fiscal year started, using today's date in Nepal. For example, it returns 2081 throughout fiscal year 2081/82, which runs from 1 Shrawan 2081 to the end of Ashadh 2082.
 
 ---
 
@@ -13722,7 +13777,7 @@ print(date4.fiscal_quarter())     # 4
 ## Page: date.fiscal_quarter_dates() (PYTHON) (/docs/python/fiscal-year/fiscal-quarter-dates)
 Description: [PYTHON] Method to retrieve exact start and end boundary dates for the active fiscal quarter. Official API reference and code examples for Python.
 
-The `fiscal_quarter_dates` method computes the exact starting date and ending date for the fiscal quarter containing the current date instance. It returns an object containing boundary dates as new NepaliDate objects, which is helpful for quarterly financial reporting, audit periods, and tax filing windows.
+The `fiscal_quarter_dates` method computes the exact starting date and ending date for the fiscal quarter containing the current date instance. It returns them as new `NepaliDate` objects, which is helpful for quarterly financial reporting, audit periods, and tax filing windows.
 
 ---
 
@@ -13752,8 +13807,8 @@ def fiscal_quarter_dates(self) -> Dict[str, NepaliDate]:
 
 * **Type**: `Dict[str, NepaliDate]`
 * **Structure**:
-  * `"start"`: `NepaliDate` object positioned on the first day of the fiscal quarter at midnight.
-  * `"end"`: `NepaliDate` object positioned on the final day of the fiscal quarter.
+  * `"start"`: `NepaliDate` object positioned on the first day of the fiscal quarter.
+  * `"end"`: `NepaliDate` object positioned on the last day of the fiscal quarter, at 23:59:59.999 in Nepal.
 
 ---
 
@@ -13784,9 +13839,9 @@ print(f"Q1 ends:   {end_date.format('YYYY-MM-DD')}")   # "2081-06-30" (End of As
 ---
 
 ## Page: NepaliDate.get_fiscal_quarter() (PYTHON) (/docs/python/fiscal-year/get-fiscal-quarter)
-Description: [PYTHON] Static method to determine the fiscal trimester number for any specified month index. Official API reference and code examples for Python.
+Description: [PYTHON] Get the first and last day of a quarter in any Nepali fiscal year. Official API reference and code examples for Python.
 
-The static `get_fiscal_quarter` method determines the fiscal trimester number corresponding to a given Bikram Sambat month index from 0 to 11. It allows quick lookups without needing to instantiate a full NepaliDate object, making it useful in financial aggregation pipelines and reporting utilities.
+The class method `get_fiscal_quarter` returns the first and last day of one quarter of a Nepali fiscal year. Quarter 1 starts on 1 Shrawan. Quarter 4 (Baisakh to Ashadh) falls in the next calendar year.
 
 ---
 
@@ -13815,7 +13870,7 @@ def get_fiscal_quarter(
 
 | Parameter | Type | Required | Description |
 | :--- | :--- | :---: | :--- |
-| `quarter` | `int` | Yes | Trimester index from `1` to `4`. |
+| `quarter` | `int` | Yes | Quarter from `1` to `4`. |
 | `fiscal_year` | `Optional[int]` | No | Starting Bikram Sambat year of the fiscal period. Defaults to current fiscal year. |
 
 ---
@@ -13835,8 +13890,8 @@ from nepali_date_library import NepaliDate
 # Get boundaries for Q2 of fiscal year 2081/82 BS
 q2_dates = NepaliDate.get_fiscal_quarter(quarter=2, fiscal_year=2081)
 
-print(f"Start: {q2_dates['start'].format('YYYY-MM-DD')}") # 1 Kartik
-print(f"End:   {q2_dates['end'].format('YYYY-MM-DD')}")   # Last day of Poush
+print(f"Start: {q2_dates['start'].format('YYYY-MM-DD')}") # "2081-07-01" (1 Kartik)
+print(f"End:   {q2_dates['end'].format('YYYY-MM-DD')}")   # "2081-09-29" (last day of Poush)
 ```
 
 ---
@@ -13849,9 +13904,9 @@ print(f"End:   {q2_dates['end'].format('YYYY-MM-DD')}")   # Last day of Poush
 ---
 
 ## Page: NepaliDate.get_fiscal_quarters() (PYTHON) (/docs/python/fiscal-year/get-fiscal-quarters)
-Description: [PYTHON] Static utility returning all four fiscal trimesters with their constituent months and date ranges for a given year. Official API reference and code examples for Python.
+Description: [PYTHON] Get the first and last day of all four quarters in a Nepali fiscal year. Official API reference and code examples for Python.
 
-The static `get_fiscal_quarters` method returns a complete structural breakdown of all four fiscal trimesters for a specified Bikram Sambat year. Each quarter entry includes its trimester index, English and Nepali month names, and corresponding calendar boundary information.
+The class method `get_fiscal_quarters` returns the first and last day of all four quarters of a Nepali fiscal year.
 
 ---
 
@@ -13948,7 +14003,7 @@ poetry add nepali-date-library
 Add the package dependency to your `requirements.txt` file:
 
 ```text
-nepali-date-library>=0.0.1
+nepali-date-library>=1.1.0
 ```
 
 ### pyproject.toml
@@ -13958,7 +14013,7 @@ For modern packaging with Flit, Hatch, Poetry, or Setuptools:
 ```toml
 [project]
 dependencies = [
-    "nepali-date-library>=0.0.1",
+    "nepali-date-library>=1.1.0",
 ]
 ```
 
@@ -13982,9 +14037,9 @@ python3 -c "import nepali_date_library; print(nepali_date_library.__version__)"
 ---
 
 ## Page: date.add_days() (PYTHON) (/docs/python/methods/add-days)
-Description: [PYTHON] Add or subtract a specified number of days to a NepaliDate instance with automatic month and year rollover. Official API reference and code examples for Python.
+Description: [PYTHON] Get a new NepaliDate a number of days later or earlier, across month and year boundaries. Official API reference and code examples for Python.
 
-The `add_days` method modifies the current `NepaliDate` instance by adding or subtracting a given integer number of days. It automatically handles variable Bikram Sambat month day counts, transitions across month boundaries, and advances or decrements the year when needed.
+The `add_days` method returns a new `NepaliDate` that is the given number of days later, or earlier when the number is negative. It crosses month and year boundaries using the real length of each Bikram Sambat month. The date you call it on does not change, so keep the returned value.
 
 ---
 
@@ -14015,7 +14070,7 @@ def add_days(self, days: int) -> NepaliDate:
 ## Return Value
 
 * **Type**: `NepaliDate`
-* **Description**: Returns `self` after mutating the internal coordinates.
+* **Description**: A new date. The original is not changed.
 
 ---
 
@@ -14025,8 +14080,8 @@ def add_days(self, days: int) -> NepaliDate:
 from nepali_date_library import NepaliDate
 
 date = NepaliDate("2081-01-25")
-date.add_days(10)
-print(date.format("YYYY-MM-DD")) # Transitions into Jestha
+later = date.add_days(10)
+print(later.format("YYYY-MM-DD")) # "2081-02-04"
 ```
 
 ---
@@ -14039,9 +14094,9 @@ print(date.format("YYYY-MM-DD")) # Transitions into Jestha
 ---
 
 ## Page: date.add_months() (PYTHON) (/docs/python/methods/add-months)
-Description: [PYTHON] Add or subtract months to a NepaliDate instance while adjusting for variable month lengths. Official API reference and code examples for Python.
+Description: [PYTHON] Get a new NepaliDate a number of months later or earlier, adjusted to the length of the target month. Official API reference and code examples for Python.
 
-The `add_months` method advances or rewinds the current `NepaliDate` instance by a specified number of months. If the current day of the month exceeds the total days available in the destination month, the method automatically clamps the day to the final valid day of that month to ensure calendar consistency.
+The `add_months` method returns a new `NepaliDate` that is the given number of months later, or earlier when the number is negative. If the day does not exist in the target month, the result is the last day of that month. The date you call it on does not change, so keep the returned value. The time of the result is always 05:45 in Nepal, which is midnight UTC.
 
 ---
 
@@ -14072,7 +14127,7 @@ def add_months(self, months: int) -> NepaliDate:
 ## Return Value
 
 * **Type**: `NepaliDate`
-* **Description**: Returns `self` after mutation.
+* **Description**: A new date. The original is not changed.
 
 ---
 
@@ -14082,8 +14137,8 @@ def add_months(self, months: int) -> NepaliDate:
 from nepali_date_library import NepaliDate
 
 date = NepaliDate("2081-01-15")
-date.add_months(6)
-print(date.format("YYYY-MM-DD")) # "2081-07-15"
+later = date.add_months(6)
+print(later.format("YYYY-MM-DD")) # "2081-07-15"
 ```
 
 ---
@@ -14096,9 +14151,9 @@ print(date.format("YYYY-MM-DD")) # "2081-07-15"
 ---
 
 ## Page: date.add_years() (PYTHON) (/docs/python/methods/add-years)
-Description: [PYTHON] Add or subtract years to a NepaliDate instance while preserving month and day values. Official API reference and code examples for Python.
+Description: [PYTHON] Get a new NepaliDate with the same month and day a number of years later or earlier. Official API reference and code examples for Python.
 
-The `add_years` method adds or subtracts a specified number of years to the current `NepaliDate` instance. It recalculates the underlying timestamp while retaining the month and day coordinates, adjusting the day number if the target year has fewer days in that specific month.
+The `add_years` method returns a new `NepaliDate` with the same month and day in a later year, or an earlier one when the number is negative. If the day does not exist in that year, the result is the last day of the month. The date you call it on does not change, so keep the returned value. The time of the result is always 05:45 in Nepal, which is midnight UTC.
 
 ---
 
@@ -14129,7 +14184,7 @@ def add_years(self, years: int) -> NepaliDate:
 ## Return Value
 
 * **Type**: `NepaliDate`
-* **Description**: Returns `self` after mutation.
+* **Description**: A new date. The original is not changed.
 
 ---
 
@@ -14139,8 +14194,8 @@ def add_years(self, years: int) -> NepaliDate:
 from nepali_date_library import NepaliDate
 
 date = NepaliDate("2075-01-01")
-date.add_years(5)
-print(date.format("YYYY-MM-DD")) # "2080-01-01"
+later = date.add_years(5)
+print(later.format("YYYY-MM-DD")) # "2080-01-01"
 ```
 
 ---
@@ -14155,7 +14210,7 @@ print(date.format("YYYY-MM-DD")) # "2080-01-01"
 ## Page: date.clone() (PYTHON) (/docs/python/methods/clone)
 Description: [PYTHON] Create an independent deep clone of an existing NepaliDate instance. Official API reference and code examples for Python.
 
-The `clone` method creates and returns an independent duplicate of the current `NepaliDate` instance. Because several library arithmetic and mutation methods alter instances in place, creating a clone allows you to perform calculations without modifying the original date object.
+The `clone` method returns an independent copy of a `NepaliDate`. Setters such as `set_date` change a date in place, so clone it first when you need to keep the original. Methods such as `add_days` already return a new date and do not need a clone.
 
 ---
 
@@ -14196,8 +14251,8 @@ from nepali_date_library import NepaliDate
 original = NepaliDate("2081-07-15")
 duplicate = original.clone()
 
-# Mutating duplicate does not affect original
-duplicate.add_days(10)
+# Changing the copy does not change the original
+duplicate.set_date(25)
 
 print(original.format("YYYY-MM-DD"))  # "2081-07-15"
 print(duplicate.format("YYYY-MM-DD")) # "2081-07-25"
@@ -14208,7 +14263,7 @@ print(duplicate.format("YYYY-MM-DD")) # "2081-07-25"
 ## Related
 
 * [`NepaliDate Constructor`](/docs/python/class/constructor): Copy constructor support.
-* [`date.add_days()`](/docs/python/methods/add-days): In-place day arithmetic.
+* [`date.add_days()`](/docs/python/methods/add-days): Add or subtract days.
 
 ---
 
@@ -14326,9 +14381,9 @@ print(f"Days in Baisakh 2081: {date.days_in_month()}") # 31
 ---
 
 ## Page: date.diff() (PYTHON) (/docs/python/methods/diff)
-Description: [PYTHON] Calculate the chronological difference between two NepaliDate instances in specific time units. Official API reference and code examples for Python.
+Description: [PYTHON] Get the difference between two NepaliDate instances in days, months or years. Official API reference and code examples for Python.
 
-The `diff` method calculates the elapsed time duration between the current `NepaliDate` instance and another date object. It can return the difference in days, months, years, hours, minutes, seconds, or milliseconds, making it suitable for calculating age, tenure, or interval durations.
+The `diff` method returns the difference between two dates in days, months or years. The result is positive when the date you call it on is later. Months and years compare only the calendar fields, so the last day of one year and the first day of the next are 1 year apart. To get an age, also compare the month and day. Days are counted as full 24 hour periods, rounded down, so compare dates that have the same time of day.
 
 ---
 
@@ -14353,14 +14408,14 @@ def diff(self, date: NepaliDate, unit: str) -> int:
 | Parameter | Type | Required | Description |
 | :--- | :--- | :---: | :--- |
 | `date` | `NepaliDate` | Yes | Target date instance to compare against. |
-| `unit` | `str` | Yes | Measurement unit: `"days"`, `"months"`, `"years"`, `"hours"`, `"minutes"`, `"seconds"`. |
+| `unit` | `str` | Yes | `"day"`, `"month"` or `"year"`. Any other value raises `ValueError`. |
 
 ---
 
 ## Return Value
 
 * **Type**: `int`
-* **Description**: Integer difference count in the specified unit.
+* **Description**: The difference in whole units, negative when `date` is later.
 
 ---
 
@@ -14372,7 +14427,7 @@ from nepali_date_library import NepaliDate
 d1 = NepaliDate("2081-01-01")
 d2 = NepaliDate("2081-01-20")
 
-days_diff = d2.diff(d1, "days")
+days_diff = d2.diff(d1, "day")
 print(f"Difference in days: {days_diff}") # 19
 ```
 
@@ -14417,7 +14472,7 @@ def end_of_day(self) -> NepaliDate:
 ## Return Value
 
 * **Type**: `NepaliDate`
-* **Description**: New date instance set to 23:59:59.999 UTC.
+* **Description**: New date instance set to 23:59:59.999 in Nepal time (UTC+05:45).
 
 ---
 
@@ -14484,7 +14539,7 @@ from nepali_date_library import NepaliDate
 
 date = NepaliDate("2081-01-10")
 last_day = date.end_of_month()
-print(last_day.format("YYYY-MM-DD")) # Day 31 for Baisakh 2081
+print(last_day.format("YYYY-MM-DD")) # "2081-01-31"
 ```
 
 ---
@@ -14596,7 +14651,7 @@ from nepali_date_library import NepaliDate
 
 date = NepaliDate("2081-07-15")
 year_end = date.end_of_year()
-print(year_end.format("YYYY-MM-DD")) # "2081-12-30" or similar
+print(year_end.format("YYYY-MM-DD")) # "2081-12-31"
 ```
 
 ---
@@ -14611,7 +14666,7 @@ print(year_end.format("YYYY-MM-DD")) # "2081-12-30" or similar
 ## Page: date.format() (PYTHON) (/docs/python/methods/format)
 Description: [PYTHON] Format a NepaliDate instance into a custom string using token patterns for English and Nepali output. Official API reference and code examples for Python.
 
-The `format` method transforms a `NepaliDate` instance into a formatted string according to a pattern of token specifiers. It supports tokens for year, month, day, weekday, hours, minutes, and seconds, with full support for localized English names as well as Devanagari script numerals and words.
+The `format` method returns the date as a string that follows your pattern. Uppercase tokens (`Y`, `M`, `D`) give English text and digits. Lowercase tokens (`y`, `m`, `d`) give Nepali text and Devanagari digits. There are no tokens for hours, minutes or seconds.
 
 ---
 
@@ -14633,21 +14688,28 @@ def format(self, format_str: str) -> str:
 
 ## Common Format Tokens
 
-| Token | Output Format | Example |
+| Token | Output | Example |
 | :--- | :--- | :--- |
 | `YYYY` | Four digit year | `2081` |
 | `YY` | Two digit year | `81` |
 | `MMMM` | Full month name | `Kartik` |
 | `MMM` | Short month name | `Kar` |
 | `MM` | Two digit month number | `07` |
-| `M` | One or two digit month number | `7` |
-| `DD` | Two digit day of month | `15` |
-| `D` | One or two digit day of month | `15` |
-| `dddd` | Full weekday name | `Friday` |
-| `ddd` | Short weekday name | `Fri` |
-| `HH` | Two digit 24-hour time | `14` |
-| `mm` | Two digit minute | `30` |
-| `ss` | Two digit second | `45` |
+| `M` | Month number | `7` |
+| `DDDD` | Full weekday name | `Thursday` |
+| `DDD` | Short weekday name | `Thu` |
+| `DD` | Two digit day of the month | `15` |
+| `D` | Day of the month | `15` |
+| `yyyy` | Year in Devanagari digits | `२०८१` |
+| `yy` | Two digit year in Devanagari digits | `८१` |
+| `mmmm` | Full Nepali month name | `कार्तिक` |
+| `mmm` | Short Nepali month name | `का` |
+| `mm` | Two digit month number in Devanagari digits | `०७` |
+| `dddd` | Full Nepali weekday name | `बिहिबार` |
+| `ddd` | Short Nepali weekday name | `बिहि` |
+| `dd` | Two digit day of the month in Devanagari digits | `१५` |
+
+Put text that contains token letters in double quotes, for example `"Date: "YYYY-MM-DD`.
 
 ---
 
@@ -14662,7 +14724,7 @@ date = NepaliDate("2081-07-15")
 print(date.format("YYYY-MM-DD")) # "2081-07-15"
 
 # Long English date
-print(date.format("dddd, MMMM DD, YYYY")) # "Friday, Kartik 15, 2081"
+print(date.format("DDDD, MMMM DD, YYYY")) # "Thursday, Kartik 15, 2081"
 ```
 
 ---
@@ -14773,8 +14835,8 @@ from nepali_date_library import NepaliDate, week_en
 
 date = NepaliDate("2081-07-15")
 weekday_index = date.get_day()
-print(weekday_index) # 5 (Friday)
-print(week_en[weekday_index]) # "Friday"
+print(weekday_index) # 4 (Thursday)
+print(week_en[weekday_index]) # "Thursday"
 ```
 
 ---
@@ -14846,7 +14908,7 @@ print(ad_date.strftime("%Y-%m-%d")) # "2024-10-31"
 ## Page: date.get_hours() (PYTHON) (/docs/python/methods/get-hours)
 Description: [PYTHON] Retrieve the hour component from zero to twenty three for the current date instance. Official API reference and code examples for Python.
 
-The `get_hours` method returns the hour of the day as an integer between 0 and 23 for the current `NepaliDate` instance. It reflects local time coordinates stored within the instance timestamp.
+The `get_hours` method returns the hour of the day, from 0 to 23, in Nepal time (UTC+05:45). It does not depend on the timezone of the computer.
 
 ---
 
@@ -14956,7 +15018,7 @@ print(f"Milliseconds: {now.get_milliseconds()}")
 ## Page: date.get_minutes() (PYTHON) (/docs/python/methods/get-minutes)
 Description: [PYTHON] Retrieve the minute component from zero to fifty nine for the current date instance. Official API reference and code examples for Python.
 
-The `get_minutes` method returns the minute value as an integer from 0 to 59 for the current `NepaliDate` instance. It is derived from the underlying timestamp representing the recorded time of the date object.
+The `get_minutes` method returns the minute of the hour, from 0 to 59, in Nepal time (UTC+05:45).
 
 ---
 
@@ -15206,7 +15268,7 @@ def get_weeks_in_month(self) -> int:
 ## Return Value
 
 * **Type**: `int`
-* **Range**: `4`, `5`, or `6`
+* **Range**: `5` or `6`
 * **Description**: Number of week rows needed for a calendar view.
 
 ---
@@ -15217,7 +15279,7 @@ def get_weeks_in_month(self) -> int:
 from nepali_date_library import NepaliDate
 
 date = NepaliDate("2081-01-01")
-print(f"Weeks in month: {date.get_weeks_in_month()}")
+print(f"Weeks in month: {date.get_weeks_in_month()}") # "Weeks in month: 6"
 ```
 
 ---
@@ -15287,7 +15349,7 @@ print(date.get_year()) # 2081
 ## Page: date.is_after() (PYTHON) (/docs/python/methods/is-after)
 Description: [PYTHON] Check whether the current date occurs chronologically after another specified date. Official API reference and code examples for Python.
 
-The `is_after` method evaluates whether the current `NepaliDate` instance occurs chronologically later than another date or timestamp. It compares exact millisecond values to determine chronological order accurately.
+The `is_after` method checks whether a date is later than another `NepaliDate`. It compares the exact moment, including the time of day.
 
 ---
 
@@ -15501,7 +15563,7 @@ def is_leap_year(self) -> bool:
 from nepali_date_library import NepaliDate
 
 date = NepaliDate("2081-01-01")
-print(date.is_leap_year())
+print(date.is_leap_year()) # True
 ```
 
 ---
@@ -15514,9 +15576,9 @@ print(date.is_leap_year())
 ---
 
 ## Page: date.is_same() (PYTHON) (/docs/python/methods/is-same)
-Description: [PYTHON] Check whether two dates match across a specified granularity such as year, month, or day. Official API reference and code examples for Python.
+Description: [PYTHON] Check whether two dates fall in the same year, month or day. Official API reference and code examples for Python.
 
-The `is_same` method compares the current `NepaliDate` instance with another date at a specified level of granularity, such as year, month, day, hour, or minute. It returns true if both dates match within that specific unit, simplifying range checks and calendar filters.
+The `is_same` method checks whether two dates fall in the same year, the same month of the same year, or on the same day.
 
 ---
 
@@ -15541,7 +15603,7 @@ def is_same(self, date: NepaliDate, unit: str) -> bool:
 | Parameter | Type | Required | Description |
 | :--- | :--- | :---: | :--- |
 | `date` | `NepaliDate` | Yes | Date instance to compare with. |
-| `unit` | `str` | Yes | Granularity: `"year"`, `"month"`, `"date"`, `"day"`. |
+| `unit` | `str` | Yes | `"year"`, `"month"` or `"day"`. Any other value raises `ValueError`. |
 
 ---
 
@@ -15564,7 +15626,7 @@ d2 = NepaliDate("2081-07-20")
 print(d1.is_same(d2, "month")) # True
 
 # Different day
-print(d1.is_same(d2, "date"))  # False
+print(d1.is_same(d2, "day"))  # False
 ```
 
 ---
@@ -15690,7 +15752,7 @@ print(date.format("YYYY-MM-DD")) # "2081-07-15"
 ## Page: date.set() (PYTHON) (/docs/python/methods/set)
 Description: [PYTHON] Set year, month, and day coordinates simultaneously on a NepaliDate instance. Official API reference and code examples for Python.
 
-The `set` method updates the Bikram Sambat year, zero based month index, and day values of the current `NepaliDate` instance in a single atomic call. It validates the combined coordinates against the calendar map and recalculates the internal timestamp.
+The `set` method changes the year, month and day of a date in place in one call. Months start at 0. Only the year is checked: a month or day that does not exist rolls over into the next one. Use `is_valid` first if you want to reject such values.
 
 ---
 
@@ -15747,9 +15809,9 @@ print(date.format("YYYY-MM-DD")) # "2081-07-15"
 ---
 
 ## Page: date.set_date() (PYTHON) (/docs/python/methods/set-date)
-Description: [PYTHON] Set the day of the month on a NepaliDate instance and recalculate its timestamp. Official API reference and code examples for Python.
+Description: [PYTHON] Change the day of the month of a NepaliDate in place. Official API reference and code examples for Python.
 
-The `set_date` method updates the day of the month for the current `NepaliDate` instance and recalculates its underlying Gregorian timestamp. It validates the new day against the maximum number of days available in the active month.
+The `set_date` method changes the day of the month of a date in place. A day that does not exist in the month rolls over, so day 32 of a 31-day month becomes the 1st of the next month. Use `is_valid` first if you want to reject such values.
 
 ---
 
@@ -15864,9 +15926,9 @@ print(nd.format("YYYY-MM-DD")) # "2080-01-01"
 ---
 
 ## Page: date.set_month() (PYTHON) (/docs/python/methods/set-month)
-Description: [PYTHON] Set the Bikram Sambat month index on a NepaliDate instance with automatic day clamping. Official API reference and code examples for Python.
+Description: [PYTHON] Change the Bikram Sambat month of a NepaliDate in place. Official API reference and code examples for Python.
 
-The `set_month` method updates the Bikram Sambat month for the current `NepaliDate` instance using a zero based month index from 0 for Baisakh to 11 for Chaitra. If the current day exceeds the total days in the destination month, the day is automatically clamped to the final valid day of that month.
+The `set_month` method changes the month of a date in place. Months start at 0, so 0 is Baisakh and 11 is Chaitra. Values that do not exist roll over: if the day is not in the new month the date moves into the month after it, and month 12 is Baisakh of the next year.
 
 ---
 
@@ -15909,7 +15971,7 @@ from nepali_date_library import NepaliDate
 date = NepaliDate("2081-01-31")
 # Change to month index 1 (Jestha)
 date.set_month(1)
-print(date.format("YYYY-MM-DD"))
+print(date.format("YYYY-MM-DD")) # "2081-02-31"
 ```
 
 ---
@@ -15924,7 +15986,7 @@ print(date.format("YYYY-MM-DD"))
 ## Page: date.set_year() (PYTHON) (/docs/python/methods/set-year)
 Description: [PYTHON] Set the Bikram Sambat year on a NepaliDate instance within the supported calendar range. Official API reference and code examples for Python.
 
-The `set_year` method updates the four digit Bikram Sambat year on the current `NepaliDate` instance and adjusts the timestamp accordingly. The target year must fall within the supported range between 1976 and 2100 BS.
+The `set_year` method changes the Bikram Sambat year of a date in place. The year must be between 1976 and 2100 BS. If the day does not exist in that year, the date rolls over to the 1st of the next month.
 
 ---
 
@@ -16010,7 +16072,7 @@ def start_of_day(self) -> NepaliDate:
 ## Return Value
 
 * **Type**: `NepaliDate`
-* **Description**: New date instance set to 00:00:00.000 UTC.
+* **Description**: New date instance set to 00:00:00.000 in Nepal time (UTC+05:45).
 
 ---
 
@@ -16218,21 +16280,21 @@ from nepali_date_library import NepaliDate
 
 # Current date and time in Nepal
 now = NepaliDate()
-print(now.format("YYYY-MM-DD"))
+print(now.format("YYYY-MM-DD")) # e.g. "2083-09-17"
 
 # Specific Bikram Sambat date (Year, Month 0-11, Day 1-32)
-# Month index 6 corresponds to Kartik
+# Month 5 is Aswin (0 = Baisakh, 11 = Chaitra)
 constitution_day = NepaliDate(2072, 5, 3)
-print(constitution_day.format("YYYY-MM-DD"))
+print(constitution_day.format("YYYY-MM-DD")) # "2072-06-03"
 
 # Parse from standard string formats (YYYY-MM-DD, YYYY/MM/DD, YYYY.MM.DD)
 parsed_date = NepaliDate("2081-07-15")
-print(parsed_date.format("MMMM DD, YYYY"))
+print(parsed_date.format("MMMM DD, YYYY")) # "Kartik 15, 2081"
 
 # From native Python datetime
 gregorian_dt = datetime(2024, 10, 31, tzinfo=timezone.utc)
 from_gregorian = NepaliDate(gregorian_dt)
-print(from_gregorian.format("YYYY-MM-DD"))
+print(from_gregorian.format("YYYY-MM-DD")) # "2081-07-15"
 ```
 
 ---
@@ -16257,7 +16319,7 @@ print(ad_string) # "2024-11-15"
 
 ## 3. Date Arithmetic
 
-Add or subtract days, months, and years with automatic rollover:
+Add or subtract days, months and years. Each call returns a new date and leaves the original unchanged:
 
 ```python
 from nepali_date_library import NepaliDate
@@ -16265,23 +16327,23 @@ from nepali_date_library import NepaliDate
 date = NepaliDate("2081-01-25")
 
 # Add 15 days (automatically transitions to Jestha)
-date.add_days(15)
-print(date.format("YYYY-MM-DD"))
+later = date.add_days(15)
+print(later.format("YYYY-MM-DD")) # "2081-02-09"
 
 # Add 3 months
-date.add_months(3)
-print(date.format("YYYY-MM-DD"))
+much_later = later.add_months(3)
+print(much_later.format("YYYY-MM-DD")) # "2081-05-09"
 
 # Calculate difference in days between two dates
 d1 = NepaliDate("2081-01-01")
 d2 = NepaliDate("2081-01-15")
-diff_days = d2.diff(d1, "days")
-print(f"Days difference: {diff_days}")
+diff_days = d2.diff(d1, "day")
+print(f"Days difference: {diff_days}") # 14
 ```
 
 ---
 
-## 4. Fiscal Year and Trimesters
+## 4. Fiscal Year and Quarters
 
 Query official Nepalese fiscal calendar information:
 
@@ -16290,18 +16352,18 @@ from nepali_date_library import NepaliDate
 
 date = NepaliDate("2081-06-15")
 
-# Active fiscal quarter (trimester 1 to 4)
+# Active fiscal quarter (1 to 4)
 quarter = date.fiscal_quarter()
-print(f"Fiscal Quarter: {quarter}")
+print(f"Fiscal Quarter: {quarter}") # 1
 
-# Current fiscal year string
+# Starting year of today's fiscal year
 fy = NepaliDate.current_fiscal_year()
-print(f"Current Fiscal Year: {fy}")
+print(f"Current Fiscal Year: {fy}") # e.g. 2083
 
 # Start and end dates of the active fiscal quarter
 dates = date.fiscal_quarter_dates()
-print(f"Quarter starts: {dates['start'].format('YYYY-MM-DD')}")
-print(f"Quarter ends: {dates['end'].format('YYYY-MM-DD')}")
+print(f"Quarter starts: {dates['start'].format('YYYY-MM-DD')}") # 2081-04-01
+print(f"Quarter ends: {dates['end'].format('YYYY-MM-DD')}") # 2081-06-30
 ```
 
 ---
@@ -16316,19 +16378,20 @@ from nepali_date_library import NepaliDate
 date = NepaliDate("2081-07-15")
 
 # English format tokens
-print(date.format("dddd, MMMM DD, YYYY"))
-# "Friday, Kartik 15, 2081"
+print(date.format("DDDD, MMMM DD, YYYY"))
+# "Thursday, Kartik 15, 2081"
 
 # Devanagari Nepali format tokens
-print(date.format("dddd, MMMM DD, YYYY", nepali=True))
+print(date.format("dddd, mmmm dd, yyyy"))
+# "बिहिबार, कार्तिक १५, २०८१"
 ```
 
 ---
 
 ## Page: NepaliDate.get_calendar_days() (PYTHON) (/docs/python/static/get-calendar-days)
-Description: [PYTHON] Static utility to generate a complete forty two cell calendar grid matrix for any month and year. Official API reference and code examples for Python.
+Description: [PYTHON] Get the day numbers for a 42-cell month view, including the neighbouring months. Official API reference and code examples for Python.
 
-The `get_calendar_days` static method generates a complete forty two cell grid structure representing six rows of seven days for displaying a monthly calendar view. It includes trailing days from the previous month and leading days from the next month to fill out the matrix, simplifying the creation of date pickers and visual calendar components.
+The class method `get_calendar_days` returns the day numbers for a month view of six rows of seven days, starting on Sunday. It gives you the last days of the previous month, every day of the month, and the first days of the next month to fill the 42 cells.
 
 ---
 
@@ -16361,13 +16424,12 @@ def get_calendar_days(cls, year: int, month: int) -> Dict[str, Any]:
 ## Return Value
 
 * **Type**: `Dict[str, Any]`
-* **Structure**:
-  * `"year"`: Bikram Sambat year.
-  * `"month"`: Month index.
-  * `"days"`: List of 42 cell dictionaries with keys:
-    * `"date"`: `NepaliDate` instance.
-    * `"isCurrentMonth"`: Boolean indicating if day belongs to requested month.
-    * `"day"`: Day integer.
+* **Structure**: A dictionary with these keys:
+  * `"prev_remaining_days"`: Number of days shown from the previous month.
+  * `"prev_month"`: Dictionary with the `"year"`, `"month"` and `"days"` of the previous month. `"days"` holds only the days that are shown.
+  * `"current_month"`: The same for the requested month, with all its days.
+  * `"next_month"`: The same for the next month, with the days that fill the last rows.
+  * `"remaining_days"`: Number of days shown from the next month.
 
 ---
 
@@ -16376,15 +16438,20 @@ def get_calendar_days(cls, year: int, month: int) -> Dict[str, Any]:
 ```python
 from nepali_date_library import NepaliDate
 
-# Generate grid matrix for Kartik 2081 BS (month index 6)
+# Kartik 2081 BS (month index 6) starts on a Thursday
 grid = NepaliDate.get_calendar_days(2081, 6)
 
-print(f"Total cells: {len(grid['days'])}") # 42 cells
+print(grid["prev_month"]["days"]) # [27, 28, 29, 30]
+print(len(grid["current_month"]["days"])) # 30
+print(grid["next_month"]["days"]) # [1, 2, 3, 4, 5, 6, 7, 8]
 
-# Print each day in the calendar view
-for cell in grid["days"]:
-    status = "Current" if cell["isCurrentMonth"] else "Neighbor"
-    print(f"Day {cell['day']} ({status})")
+# The 42 cells in order, ready to split into rows of seven
+cells = [
+    *grid["prev_month"]["days"],
+    *grid["current_month"]["days"],
+    *grid["next_month"]["days"],
+]
+print(len(cells)) # 42
 ```
 
 ---
@@ -16457,7 +16524,7 @@ print(NepaliDate.get_day_name(5, short=True)) # "Fri"
 print(NepaliDate.get_day_name(5, nepali=True)) # "शुक्रबार"
 
 # Devanagari abbreviation
-print(NepaliDate.get_day_name(5, short=True, nepali=True)) # "शु"
+print(NepaliDate.get_day_name(5, short=True, nepali=True)) # "शुक्र"
 ```
 
 ---
@@ -16579,7 +16646,7 @@ def is_valid(cls, year: int, month: int, date: int) -> bool:
 ## Return Value
 
 * **Type**: `bool`
-* **Description**: Returns `True` if the date is astronomically and historically valid, otherwise `False`.
+* **Description**: Returns `True` if the date is valid, otherwise `False`.
 
 ---
 
@@ -16654,7 +16721,7 @@ print(f"Latest supported AD date: {max_date}")
 
 # Construct NepaliDate from the maximum boundary
 nd_max = NepaliDate(max_date)
-print(f"Latest BS date: {nd_max.format('YYYY-MM-DD')}")
+print(f"Latest BS date: {nd_max.format('YYYY-MM-DD')}") # "Latest BS date: 2100-12-31"
 ```
 
 ---

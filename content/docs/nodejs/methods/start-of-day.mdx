@@ -62,8 +62,8 @@ import { NepaliDate } from "nepali-date-library";
 const fromDate = new NepaliDate("2081-02-10").startOfDay();
 const toDate = new NepaliDate("2081-02-10").endOfDay();
 
-console.log(fromDate.getEnglishDate().toISOString());
-console.log(toDate.getEnglishDate().toISOString());
+console.log(fromDate.getEnglishDate().toISOString()); // "2024-05-22T18:15:00.000Z"
+console.log(toDate.getEnglishDate().toISOString()); // "2024-05-23T18:14:59.999Z"
 ```
 
 ---

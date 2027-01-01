@@ -61,8 +61,10 @@ Override this method in your subclass to return a `NepaliConstants` object (typi
 Returns the validated, processed, and frozen constants used by `NepaliDate` or your subclass (with `totalDays` and `daysTillNow` computed for every `dateMap` entry).
 
 ```typescript
-const constants = MyNepaliDate.getConstants();
-console.log(constants.dateMap[constants.dateMap.length - 1].year); // 2101
+import { NepaliDate } from "nepali-date-library";
+
+const { dateMap } = NepaliDate.getConstants();
+console.log(dateMap[dateMap.length - 1].year); // 2100
 ```
 
 ---

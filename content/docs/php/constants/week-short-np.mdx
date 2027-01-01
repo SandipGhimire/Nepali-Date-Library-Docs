@@ -20,13 +20,13 @@ use NepaliDateLibrary\Helper\Constants;
 
 ```php
 Constants::$WEEK_SHORT_NP = [
-    "आ",
-    "सो",
-    "मं",
-    "बु",
-    "बि",
-    "शु",
-    "श",
+    "आइत",
+    "सोम",
+    "मंगल",
+    "बुध",
+    "बिहि",
+    "शुक्र",
+    "शनि",
 ];
 ```
 
@@ -36,13 +36,13 @@ Constants::$WEEK_SHORT_NP = [
 
 | Index | Short Devanagari | Full Devanagari | English |
 | :---: | :--- | :--- | :--- |
-| `0` | `आ` | आइतबार | Sunday |
-| `1` | `सो` | सोमबार | Monday |
-| `2` | `मं` | मंगलबार | Tuesday |
-| `3` | `बु` | बुधबार | Wednesday |
-| `4` | `बि` | बिहिबार | Thursday |
-| `5` | `शु` | शुक्रबार | Friday |
-| `6` | `श` | शनिबार | Saturday |
+| `0` | `आइत` | आइतबार | Sunday |
+| `1` | `सोम` | सोमबार | Monday |
+| `2` | `मंगल` | मंगलबार | Tuesday |
+| `3` | `बुध` | बुधबार | Wednesday |
+| `4` | `बिहि` | बिहिबार | Thursday |
+| `5` | `शुक्र` | शुक्रबार | Friday |
+| `6` | `शनि` | शनिबार | Saturday |
 
 ---
 
@@ -53,7 +53,7 @@ use NepaliDateLibrary\NepaliDate;
 use NepaliDateLibrary\Helper\Constants;
 
 $date = new NepaliDate('2081-07-15');
-echo Constants::$WEEK_SHORT_NP[$date->getDay()]; // "शु"
+echo Constants::$WEEK_SHORT_NP[$date->getDay()]; // "बिहि"
 ```
 
 ---

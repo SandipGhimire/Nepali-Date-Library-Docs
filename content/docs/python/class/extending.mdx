@@ -62,8 +62,10 @@ Override this classmethod in your subclass to return a constants mapping (typica
 Returns the validated, processed constants used by `NepaliDate` or your subclass (with `totalDays` and `daysTillNow` computed for every `dateMap` entry).
 
 ```python
-constants = MyNepaliDate.get_constants()
-print(constants["dateMap"][-1]["year"])  # 2101
+from nepali_date_library import NepaliDate
+
+constants = NepaliDate.get_constants()
+print(constants["dateMap"][-1]["year"])  # 2100
 ```
 
 ---

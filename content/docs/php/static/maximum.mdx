@@ -43,11 +43,11 @@ public static function maximum(): DateTimeImmutable;
 use NepaliDateLibrary\NepaliDate;
 
 $maxDate = NepaliDate::maximum();
-echo "Latest supported AD date: " . $maxDate->format('Y-m-d') . PHP_EOL;
+echo "Latest supported AD date: " . $maxDate->format('Y-m-d') . PHP_EOL; // "Latest supported AD date: 2044-04-12"
 
 // Construct NepaliDate from the maximum boundary
 $ndMax = new NepaliDate($maxDate);
-echo "Latest BS date: " . $ndMax->format('YYYY-MM-DD');
+echo "Latest BS date: " . $ndMax->format('YYYY-MM-DD'); // "Latest BS date: 2100-12-31"
 ```
 
 ---

@@ -35,12 +35,12 @@ print(date.current_quarter()) # 1
 
 # Start and end dates of the active calendar quarter
 c_dates = date.current_quarter_dates()
-print(f"Starts: {c_dates['start'].format('YYYY-MM-DD')}")
-print(f"Ends:   {c_dates['end'].format('YYYY-MM-DD')}")
+print(f"Starts: {c_dates['start'].format('YYYY-MM-DD')}") # "Starts: 2081-01-01"
+print(f"Ends:   {c_dates['end'].format('YYYY-MM-DD')}") # "Ends:   2081-03-31"
 
 # Static lookup for a specific year and quarter
 q2_2081 = NepaliDate.get_quarter(quarter=2, year=2081)
-print(f"Q2 starts: {q2_2081['start'].format('YYYY-MM-DD')}")
+print(f"Q2 starts: {q2_2081['start'].format('YYYY-MM-DD')}") # "Q2 starts: 2081-04-01"
 ```
 
 ---

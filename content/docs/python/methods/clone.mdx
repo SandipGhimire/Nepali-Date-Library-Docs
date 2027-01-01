@@ -4,7 +4,7 @@ description: Create an independent deep clone of an existing NepaliDate instance
 icon: Copy
 ---
 
-The `clone` method creates and returns an independent duplicate of the current `NepaliDate` instance. Because several library arithmetic and mutation methods alter instances in place, creating a clone allows you to perform calculations without modifying the original date object.
+The `clone` method returns an independent copy of a `NepaliDate`. Setters such as `set_date` change a date in place, so clone it first when you need to keep the original. Methods such as `add_days` already return a new date and do not need a clone.
 
 ---
 
@@ -45,8 +45,8 @@ from nepali_date_library import NepaliDate
 original = NepaliDate("2081-07-15")
 duplicate = original.clone()
 
-# Mutating duplicate does not affect original
-duplicate.add_days(10)
+# Changing the copy does not change the original
+duplicate.set_date(25)
 
 print(original.format("YYYY-MM-DD"))  # "2081-07-15"
 print(duplicate.format("YYYY-MM-DD")) # "2081-07-25"
@@ -57,4 +57,4 @@ print(duplicate.format("YYYY-MM-DD")) # "2081-07-25"
 ## Related
 
 * [`NepaliDate Constructor`](/docs/python/class/constructor): Copy constructor support.
-* [`date.add_days()`](/docs/python/methods/add-days): In-place day arithmetic.
+* [`date.add_days()`](/docs/python/methods/add-days): Add or subtract days.

@@ -28,11 +28,11 @@ Every package in the suite is built from the ground up without runtime external 
 ### 2. Standardized Cross-Language API
 Developers working across full-stack applications (e.g., a Python backend with a Node.js frontend or a PHP Laravel service with a TypeScript worker) enjoy identical method names, formatting tokens, and date manipulation semantics.
 
-### 3. Annual Calendar Verification & 124-Year Range (1976 – 2100 BS)
+### 3. Annual Calendar Verification & 125-Year Range (1976 – 2100 BS)
 Because Bikram Sambat months are based on solar ingress (*Sankranti*) and vary from 29 to 32 days based on astronomical solar transit, official month lengths are determined each year by the **Nepal Panchanga Nirnayak Samiti** (नेपाल पञ्चाङ्ग निर्णायक समिति). Every year around the month of **Ashwin (Ashoj)**, when the Government of Nepal officially gazettes the upcoming year's calendar, the library audits and updates its mapping data. Dates up to the current active calendar year are verified against official gazettes, while future projections up to 2100 BS are systematically updated each year upon official publication.
 
 ### 4. High-Throughput Performance
-All date conversions and arithmetic execute in under a few microseconds, making the library suitable for high-frequency database batch migrations, real-time analytics pipelines, and edge compute functions.
+Conversions and arithmetic use a precomputed calendar table and make no network requests, so the library suits high-frequency database batch migrations, real-time analytics pipelines, and edge compute functions.
 
 ### 5. Built-In Nepalese Fiscal Year Logic
 Native support for Nepal's official fiscal calendar (*Aarthik Barsha*), running from 1 Shrawan to the final day of Ashadh, including quarter categorization (Q1 to Q4) and fiscal year string formatting (`2081/82`).
@@ -50,7 +50,7 @@ Native support for Nepal's official fiscal calendar (*Aarthik Barsha*), running 
 | **Custom Format Tokens (`YYYY-MM-DD`, etc.)** | Yes | Yes | Yes |
 | **Nepali Fiscal Year & Quarter Calculation** | Yes | Yes | Yes |
 | **Devanagari Numerals & Month Names** | Yes | Yes | Yes |
-| **Strict Type Safety & IntelliSense** | TypeScript types (`.d.ts`) | Type hints (`py.typed`) | PHP 8.0+ strict typing |
+| **Strict Type Safety & IntelliSense** | TypeScript types (`.d.ts`) | Type hints | Type declarations (PHP 7.1+) |
 | **Zero Runtime Dependencies** | Yes | Yes | Yes |
 | **Package Distribution** | npm / yarn / pnpm | PyPI (pip / uv / poetry) | Packagist (Composer) |
 

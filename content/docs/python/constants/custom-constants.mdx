@@ -31,7 +31,7 @@ A `NepaliConstants` mapping containing all default calendar tables (`dateMap`, `
 
 ## `define_constants(overrides=None)`
 
-```python
+```python no-run
 def define_constants(
     overrides: Optional[NepaliConstants] = None,
 ) -> NepaliConstants:
@@ -40,6 +40,8 @@ def define_constants(
 Merges `overrides` on top of `BUNDLED_CONSTANTS` and returns a complete `NepaliConstants` dictionary. Any key you omit falls back to the bundled default. Unknown keys raise `ValueError`.
 
 ```python
+from nepali_date_library import define_constants
+
 custom = define_constants({
     "monthEn": [
         "Baishakh", "Jestha", "Ashadh", "Shrawan",
@@ -53,7 +55,7 @@ custom = define_constants({
 
 ## `validate_constants(constants)`
 
-```python
+```python no-run
 def validate_constants(constants: Mapping[str, Any]) -> None:
 ```
 

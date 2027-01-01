@@ -1,10 +1,10 @@
 ---
 title: NepaliDate.getFiscalYearQuarter()
-description: Static method to determine the fiscal trimester number for any specified month index.
+description: Get the first and last day of a quarter in any Nepali fiscal year.
 icon: Calendar
 ---
 
-The static `getFiscalYearQuarter` method determines the fiscal trimester number corresponding to a given Bikram Sambat month index from 0 to 11. It allows quick lookups without needing to instantiate a full NepaliDate object, making it useful in financial aggregation pipelines and reporting utilities.
+The static method `getFiscalYearQuarter` returns the first and last day of one quarter of a Nepali fiscal year. Quarter 1 starts on 1 Shrawan. Quarter 4 (Baisakh to Ashadh) falls in the next calendar year.
 
 ---
 
@@ -59,13 +59,13 @@ static getFiscalYearQuarter(
 
 ## Examples
 
-### Querying Specific Quarter for Current Fiscal Year
+### Querying a Quarter
 
 ```typescript
 import { NepaliDate } from "nepali-date-library";
 
-// Get Q1 of the current fiscal year
-const q1 = NepaliDate.getFiscalYearQuarter(1);
+// Q1 of fiscal year 2081/82. Leave out the year for the current fiscal year.
+const q1 = NepaliDate.getFiscalYearQuarter(1, 2081);
 console.log(q1.start.format("YYYY-MM-DD")); // "2081-04-01" (1 Shrawan)
 console.log(q1.end.format("YYYY-MM-DD"));   // "2081-06-30" (End of Ashwin)
 ```

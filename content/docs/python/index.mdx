@@ -60,15 +60,15 @@ from nepali_date_library import NepaliDate, ADtoBS, BStoAD
 
 # Current Nepali date
 today = NepaliDate()
-print(today.format("YYYY-MM-DD"))
+print(today.format("YYYY-MM-DD")) # e.g. "2083-09-17"
 
 # Specific Bikram Sambat date (month 0 is Baisakh)
 event = NepaliDate(2081, 6, 15)
-print(event.format("dddd, MMMM DD, YYYY"))
+print(event.format("DDDD, MMMM DD, YYYY")) # "Thursday, Kartik 15, 2081"
 
 # Standalone date conversion
-bs_date = ADtoBS("2024-11-15")
-ad_date = BStoAD("2081-07-30")
+bs_date = ADtoBS("2024-11-15") # "2081-07-30"
+ad_date = BStoAD("2081-07-30") # "2024-11-15"
 ```
 
 ---
@@ -93,5 +93,5 @@ ad_date = BStoAD("2081-07-30")
 | :--- | :--- |
 | **PyPI Package** | [`nepali-date-library`](https://pypi.org/project/nepali-date-library/) |
 | **Repository** | [GitHub](https://github.com/SandipGhimire/Nepali-Date-Library-Python) |
-| **Supported Python** | Python 3.8, 3.9, 3.10, 3.11, 3.12, 3.13+ |
+| **Supported Python** | Python 3.9, 3.10, 3.11, 3.12, 3.13, 3.14+ |
 | **License** | MIT License |

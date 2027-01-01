@@ -4,7 +4,7 @@ description: Format a NepaliDate instance into a custom string using token patte
 icon: FileText
 ---
 
-The `format` method transforms a `NepaliDate` instance into a formatted string according to a pattern of token specifiers. It supports tokens for year, month, day, weekday, hours, minutes, and seconds, with full support for localized English names as well as Devanagari script numerals and words.
+The `format` method returns the date as a string that follows your pattern. Uppercase tokens (`Y`, `M`, `D`) give English text and digits. Lowercase tokens (`y`, `m`, `d`) give Nepali text and Devanagari digits. There are no tokens for hours, minutes or seconds.
 
 ---
 
@@ -118,7 +118,7 @@ import { NepaliDate } from "nepali-date-library";
 const date = new NepaliDate("2081-01-25");
 
 console.log(date.format("DDDD, MMMM DD, YYYY"));
-// "Thursday, Baisakh 25, 2081"
+// "Tuesday, Baisakh 25, 2081"
 ```
 
 ### Native Nepali Devanagari Formatting
@@ -129,7 +129,7 @@ import { NepaliDate } from "nepali-date-library";
 const date = new NepaliDate("2081-01-25");
 
 console.log(date.format("dddd, mmmm dd, yyyy"));
-// "बिहिबार, बैशाख २५, २०८१"
+// "मंगलबार, बैशाख २५, २०८१"
 
 console.log(date.format("yyyy-mm-dd"));
 // "२०८१-०१-२५"

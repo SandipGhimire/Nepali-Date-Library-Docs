@@ -60,34 +60,31 @@ display_bs = ADtoBS(ad_str) # "2081-06-29"
 
 ## 2. Calculating Age from a Bikram Sambat Date of Birth
 
-Calculate precise age breakdown (Years, Months, Days) from a BS date of birth:
+Calculate an exact age in years, months and days from a BS date of birth:
 
 ### Node.js / TypeScript
 ```typescript
 import { NepaliDate } from "nepali-date-library";
 
-function calculateAge(dobBS: string) {
+const todayBS = () => new NepaliDate().format("YYYY-MM-DD");
+
+function calculateAge(dobBS: string, onBS = todayBS()) {
   const birth = new NepaliDate(dobBS);
-  const today = new NepaliDate(); // Today in BS
+  const day = new NepaliDate(onBS);
 
-  let years = today.getYear() - birth.getYear();
-  let months = today.getMonth() - birth.getMonth();
-  let days = today.getDate() - birth.getDate();
+  // Whole months, less one if this month's birthday has not come yet
+  let months = day.diff(birth, "month");
+  if (birth.addMonths(months).isAfter(day)) months -= 1;
 
-  if (days < 0) {
-    months -= 1;
-    days += 30; // approximate month adjustment
-  }
-  if (months < 0) {
-    years -= 1;
-    months += 12;
-  }
-
-  return { years, months, days };
+  return {
+    years: Math.floor(months / 12),
+    months: months % 12,
+    days: day.diff(birth.addMonths(months), "day"),
+  };
 }
 
-console.log(calculateAge("2064-03-23"));
-// { years: 17, months: 3, days: 6 }
+console.log(calculateAge("2064-03-23", "2081-06-29")); // { years: 17, months: 3, days: 6 }
+console.log(calculateAge("2064-03-23")); // e.g. { years: 19, months: 5, days: 24 }
 ```
 
 ---
@@ -123,7 +120,7 @@ console.log(`Fiscal Quarter: Q${date.getCurrentFiscalYearQuarter()}`); // "Q1"
 
 ## 4. Date Arithmetic & Expiry Tracking
 
-Add or subtract days, months, and years with built-in month-length clamping:
+Add or subtract days, months and years. Each call returns a new date and keeps the day within the target month:
 
 ### Python
 ```python
@@ -131,13 +128,13 @@ from nepali_date_library import NepaliDate
 
 subscription = NepaliDate("2081-01-31")
 
-# Add 1 month (safely clamps to Jestha end without month overflow)
-subscription.add_months(1)
-print("Next renewal:", subscription.format("YYYY-MM-DD"))
+# Add 1 month. The day is lowered if the next month is shorter.
+renewal = subscription.add_months(1)
+print("Next renewal:", renewal.format("YYYY-MM-DD")) # 2081-02-31
 
 # Add 15 days
-subscription.add_days(15)
-print("Grace period:", subscription.format("YYYY-MM-DD"))
+grace = renewal.add_days(15)
+print("Grace period:", grace.format("YYYY-MM-DD")) # 2081-03-14
 ```
 
 ### Node.js / TypeScript
@@ -147,8 +144,8 @@ import { NepaliDate } from "nepali-date-library";
 const contract = new NepaliDate("2081-01-15");
 
 // 90-day review period
-contract.addDays(90);
-console.log(contract.format("DDDD, MMMM D, YYYY"));
+const reviewEnds = contract.addDays(90);
+console.log(reviewEnds.format("DDDD, MMMM D, YYYY")); // "Friday, Shrawan 11, 2081"
 ```
 
 ---
@@ -165,11 +162,11 @@ const date = new NepaliDate("2081-07-15");
 
 // English formatting
 console.log(date.format("YYYY MMMM DD, DDDD"));
-// "2081 Kartik 15, Friday"
+// "2081 Kartik 15, Thursday"
 
 // Devanagari Nepali script formatting
 console.log(date.format("yyyy mmmm dd, dddd"));
-// "२०८१ कार्तिक १५, शुक्रबार"
+// "२०८१ कार्तिक १५, बिहिबार"
 ```
 
 ---

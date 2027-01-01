@@ -41,7 +41,7 @@ This method does not take any parameters.
 
 The calculation evaluates the weekday offset of the 1st of the month added to the month's total days, divided by 7:
 
-```typescript
+```typescript no-run
 Math.ceil((firstDayOfWeek + totalDays) / 7)
 ```
 
@@ -57,7 +57,7 @@ import { NepaliDate } from "nepali-date-library";
 const date = new NepaliDate("2081-01-15");
 const rowCount = date.getWeeksInMonth();
 
-console.log(`Calendar requires ${rowCount} week rows.`);
+console.log(`Calendar requires ${rowCount} week rows.`); // "Calendar requires 6 week rows."
 ```
 
 ---
