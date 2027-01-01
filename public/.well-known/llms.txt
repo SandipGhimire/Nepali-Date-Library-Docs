@@ -106,6 +106,7 @@ echo $bsDate->getCurrentFiscalYearQuarter(), PHP_EOL; // 1
 - [Nepali Calendar (Patro)](https://nepali-pkg.date/calendar): Interactive Bikram Sambat monthly calendar with dual BS/AD dates.
 
 ## Complete Method Directory
+- [Changelog](https://nepali-pkg.date/docs/changelog): Every release of the Nepali Date Library for Node.js, Python and PHP, with what was added, changed, removed and fixed.
 - [Contribution Guide](https://nepali-pkg.date/docs/contribution): Learn how to contribute to the Nepali Date Library ecosystem across Node.js, Python, PHP, and Documentation.
 - [Examples & Practical Recipes](https://nepali-pkg.date/docs/examples): Real-world patterns and cross-language code recipes for working with Nepali dates.
 - [Installation](https://nepali-pkg.date/docs/installation): Install Nepali Date Library in your project using your preferred package manager across Node.js, Python, or PHP.

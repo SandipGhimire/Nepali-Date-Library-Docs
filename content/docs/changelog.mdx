@@ -1,0 +1,453 @@
+---
+title: Changelog
+description: Every release of the Nepali Date Library for Node.js, Python and PHP, with what was added, changed, removed and fixed.
+icon: History
+---
+
+All notable changes to the three Nepali Date Library packages are listed here, newest first. The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/).
+
+Each package has its own version number, so check the section for the language you use:
+
+| Package | Latest version | Releases |
+| :--- | :--- | :--- |
+| Node.js / TypeScript | 1.2.0 | [Node.js releases](#nodejs) |
+| Python | 1.1.0 | [Python releases](#python) |
+| PHP | 1.1.0 | [PHP releases](#php) |
+
+Changes marked **Breaking** can need an edit in your code when you upgrade.
+
+---
+
+## Node.js [#nodejs]
+
+### 1.2.0 - 2027-01-01 [#nodejs-1-2-0]
+
+[View on npm](https://www.npmjs.com/package/nepali-date-library/v/1.2.0)
+
+First stable release with [custom calendar data](/docs/nodejs/class/extending). It includes everything in 1.2.0-beta.1, plus the changes below.
+
+#### Added [!toc] [#nodejs-1-2-0-added]
+
+- An `exports` map in `package.json`, with separate entries for `import` and `require`.
+- Type definitions that work with TypeScript's `nodenext` module mode, for both ES modules and CommonJS.
+
+#### Changed [!toc] [#nodejs-1-2-0-changed]
+
+- **Breaking:** in Node.js ES modules, the default import is now the `NepaliDate` class. If you used `import pkg from "nepali-date-library"` and then read `pkg.NepaliDate`, use `import { NepaliDate } from "nepali-date-library"` instead.
+- **Breaking:** `getCurrentFiscalYearQuarterDates()` returns the quarter that contains the date you call it on. Before, it combined that date's quarter with today's fiscal year.
+- The constructor and `getEnglishDate()` copy the `Date` object, so changing one no longer affects the other.
+- Methods that return a new date, such as `clone()` and `addDays()`, copy the instance instead of calling the constructor. Subclasses can have their own constructor, and extra fields are kept.
+- Those methods are typed as `this`, so TypeScript keeps the type of your subclass.
+- Static helpers throw when a subclass constructor does not accept `(year, month, day)`, instead of returning a wrong date.
+
+#### Fixed [!toc] [#nodejs-1-2-0-fixed]
+
+- `import { NepaliDate } from "nepali-date-library"` works in Node.js ES modules. It threw a `SyntaxError` from 1.1.12 onwards.
+- `import` and `require` share one `NepaliDate` class in Node.js, so `instanceof` works between them.
+- `isValid()` returns `false` for fractional months and days.
+- A failed `set()` leaves the date unchanged.
+- Custom calendars with a `utcOffsetMs` below 0, or of 24 hours or more, give the correct day.
+- `NaN` and invalid `Date` values throw again. In the beta they returned a date in 2100.
+- Static helpers such as `getQuarter()` can be called on their own again, for example after destructuring. In the beta this threw an error.
+- `null` constants and `null` entries in `dateMap` are reported with a clear error.
+
+### 1.2.0-beta.1 - 2026-11-20 [#nodejs-1-2-0-beta-1]
+
+[View on npm](https://www.npmjs.com/package/nepali-date-library/v/1.2.0-beta.1)
+
+#### Added [!toc] [#nodejs-1-2-0-beta-1-added]
+
+- Custom calendar data: subclass `NepaliDate` and override the static `constants()` method to add years, change month lengths or replace month, weekday and number labels.
+- `getConstants()`, on the class and on instances, to read the calendar data in use.
+- `defineConstants()` and `validateConstants()` to build and check calendar data, and `BUNDLED_CONSTANTS` with the built-in data.
+- An optional second argument for `ADtoBS()` and `BStoAD()`: the `NepaliDate` subclass to convert with.
+- The types `NepaliConstants`, `NepaliDateMapEntry`, `ProcessedDateMapEntry` and `ProcessedNepaliConstants`.
+
+### 1.1.16 - 2026-08-11 [#nodejs-1-1-16]
+
+[View on npm](https://www.npmjs.com/package/nepali-date-library/v/1.1.16)
+
+#### Changed [!toc] [#nodejs-1-1-16-changed]
+
+- Dates and times always use Nepal time (UTC+05:45), whatever the timezone of the computer. This affects `getDay()`, `getHours()`, `getMinutes()`, `getSeconds()`, `startOfDay()` and `endOfDay()`.
+
+#### Removed [!toc] [#nodejs-1-1-16-removed]
+
+- Duplicate type definitions under `dist/src`, published by mistake in 1.1.15.
+
+#### Fixed [!toc] [#nodejs-1-1-16-fixed]
+
+- Moments between midnight and 05:45 in Nepal give the correct Nepali date. They gave the previous day from 1.1.11 onwards.
+
+### 1.1.15 - 2026-07-26 [#nodejs-1-1-15]
+
+[View on npm](https://www.npmjs.com/package/nepali-date-library/v/1.1.15)
+
+#### Added [!toc] [#nodejs-1-1-15-added]
+
+- Support for Node.js 8 and later. Versions 1.1.12 to 1.1.14 declared support for Node.js 24 only.
+
+#### Fixed [!toc] [#nodejs-1-1-15-fixed]
+
+- `addMonths()` with a negative number no longer goes back one year too many when it crosses the start of a year.
+- `maximum()` returns the last supported day. It returned the day after it.
+- Weekdays are correct on computers set to a timezone behind UTC.
+
+### 1.1.14 - 2026-03-17 [#nodejs-1-1-14]
+
+[View on npm](https://www.npmjs.com/package/nepali-date-library/v/1.1.14)
+
+#### Added [!toc] [#nodejs-1-1-14-added]
+
+- Optional `year` and `month` arguments for `daysInMonth()`.
+
+#### Changed [!toc] [#nodejs-1-1-14-changed]
+
+- `isLeapYear()` returns `true` for every year of 366 days or more, not only for exactly 366.
+- The repository moved to its current address, and the package links were updated.
+
+#### Fixed [!toc] [#nodejs-1-1-14-fixed]
+
+- `addYears()` uses the last day of the month when the day does not exist in the new year. Before, it moved into the next month.
+
+### 1.1.13 - 2026-02-10 [#nodejs-1-1-13]
+
+[View on npm](https://www.npmjs.com/package/nepali-date-library/v/1.1.13)
+
+#### Changed [!toc] [#nodejs-1-1-13-changed]
+
+- README updates. The library code is the same as in 1.1.12.
+
+### 1.1.12 - 2026-01-17 [#nodejs-1-1-12]
+
+[View on npm](https://www.npmjs.com/package/nepali-date-library/v/1.1.12)
+
+#### Added [!toc] [#nodejs-1-1-12-added]
+
+- A default export, so TypeScript projects and bundlers can use `import NepaliDate from "nepali-date-library"`.
+- The licence file, and repository details on the npm page.
+
+#### Changed [!toc] [#nodejs-1-1-12-changed]
+
+- **Breaking:** the package declares support for Node.js 24 only. Version 1.1.15 restored support for older versions.
+- The built files are named `index.cjs` and `index.mjs` again.
+
+#### Removed [!toc] [#nodejs-1-1-12-removed]
+
+- The `exports` map in `package.json`. Because of this, named imports fail in Node.js ES modules until 1.2.0.
+
+#### Fixed [!toc] [#nodejs-1-1-12-fixed]
+
+- `require("nepali-date-library")` works again. It failed from 1.1.5 onwards.
+- Years outside the supported range throw `Nepal year out of range!` instead of an unclear `TypeError`.
+
+### 1.1.11 - 2025-11-25 [#nodejs-1-1-11]
+
+[View on npm](https://www.npmjs.com/package/nepali-date-library/v/1.1.11)
+
+#### Changed [!toc] [#nodejs-1-1-11-changed]
+
+- Conversion uses UTC dates, so the result no longer depends on the timezone of the browser or server.
+
+#### Fixed [!toc] [#nodejs-1-1-11-fixed]
+
+- `ADtoBS()` no longer returns the previous day in timezones behind UTC.
+
+### 1.1.10 - 2025-11-25 [#nodejs-1-1-10]
+
+[View on npm](https://www.npmjs.com/package/nepali-date-library/v/1.1.10)
+
+#### Changed [!toc] [#nodejs-1-1-10-changed]
+
+- Short month names are back to their form before 1.1.7: `Bhd` for Bhadra, and `अ` and `श्रा` for Asar and Shrawan.
+
+### 1.1.9 - 2025-09-01 [#nodejs-1-1-9]
+
+[View on npm](https://www.npmjs.com/package/nepali-date-library/v/1.1.9)
+
+#### Removed [!toc] [#nodejs-1-1-9-removed]
+
+- **Breaking:** the `inputFormat` and `outputFormat` arguments of `ADtoBS()` and `BStoAD()`, added in 1.1.6. Both functions use `YYYY-MM-DD` again.
+
+#### Fixed [!toc] [#nodejs-1-1-9-fixed]
+
+- `ADtoBS()` returns the correct day on computers set to Nepal time. Versions 1.1.6 to 1.1.8 returned the previous day.
+
+### 1.1.8 - 2025-09-01 [#nodejs-1-1-8]
+
+[View on npm](https://www.npmjs.com/package/nepali-date-library/v/1.1.8)
+
+#### Changed [!toc] [#nodejs-1-1-8-changed]
+
+- README updates. The library code is the same as in 1.1.7.
+
+### 1.1.7 - 2025-09-01 [#nodejs-1-1-7]
+
+[View on npm](https://www.npmjs.com/package/nepali-date-library/v/1.1.7)
+
+#### Changed [!toc] [#nodejs-1-1-7-changed]
+
+- Short month names: `Bha` instead of `Bhd`, `अस` instead of `अ`, and `श्र` instead of `श्रा`. Version 1.1.10 reverted this.
+
+#### Removed [!toc] [#nodejs-1-1-7-removed]
+
+- Type definitions for internal test code, published by mistake in 1.1.6.
+
+### 1.1.6 - 2025-09-01 [#nodejs-1-1-6]
+
+[View on npm](https://www.npmjs.com/package/nepali-date-library/v/1.1.6)
+
+#### Added [!toc] [#nodejs-1-1-6-added]
+
+- Support for the years 1976 to 1999 BS. The supported range is now 1976 to 2100 BS.
+- Optional `inputFormat` and `outputFormat` arguments for `ADtoBS()` and `BStoAD()`. Version 1.1.9 removed them.
+
+#### Fixed [!toc] [#nodejs-1-1-6-fixed]
+
+- `getCalendarDays()` returns the year and month of the previous month for dates in the first supported year. Both were 0 before.
+
+### 1.1.5 - 2025-08-17 [#nodejs-1-1-5]
+
+[View on npm](https://www.npmjs.com/package/nepali-date-library/v/1.1.5)
+
+#### Changed [!toc] [#nodejs-1-1-5-changed]
+
+- The code is compiled with Babel to run in older browsers.
+
+#### Fixed [!toc] [#nodejs-1-1-5-fixed]
+
+- `import { NepaliDate } from "nepali-date-library"` finds the package again. The package pointed to files that did not exist from 1.1.0 onwards. `require()` still failed until 1.1.12.
+
+### 1.1.4 - 2025-08-05 [#nodejs-1-1-4]
+
+[View on npm](https://www.npmjs.com/package/nepali-date-library/v/1.1.4)
+
+#### Changed [!toc] [#nodejs-1-1-4-changed]
+
+- The code is compiled for older JavaScript versions.
+- The README was rewritten.
+
+### 1.1.3 - 2025-05-18 [#nodejs-1-1-3]
+
+[View on npm](https://www.npmjs.com/package/nepali-date-library/v/1.1.3)
+
+#### Fixed [!toc] [#nodejs-1-1-3-fixed]
+
+- Month lengths for 2082 BS and 2084 BS. Earlier versions were one day off for dates in Shrawan 2082, for most dates from Ashadh to Magh 2084, and for all dates from 2085 onwards.
+
+### 1.1.2 - 2025-03-23 [#nodejs-1-1-2]
+
+[View on npm](https://www.npmjs.com/package/nepali-date-library/v/1.1.2)
+
+#### Added [!toc] [#nodejs-1-1-2-added]
+
+- Search keywords on the npm page. The library code is the same as in 1.1.1.
+
+### 1.1.1 - 2025-02-28 [#nodejs-1-1-1]
+
+[View on npm](https://www.npmjs.com/package/nepali-date-library/v/1.1.1)
+
+#### Added [!toc] [#nodejs-1-1-1-added]
+
+- `startOfWeek()` and `endOfWeek()`, with a choice of first weekday.
+- Calendar year quarters: `getQuarter()`, `getQuarters()` and `getCurrentQuarter()`.
+- Fiscal years and their quarters: `getCurrentFiscalYear()`, `getFiscalYearQuarter()`, `getFiscalYearQuarters()`, `getCurrentFiscalYearQuarter()` and `getCurrentFiscalYearQuarterDates()`.
+
+#### Fixed [!toc] [#nodejs-1-1-1-fixed]
+
+- Date strings in the month of Chaitra (month 12) can be parsed. They were rejected before.
+- Month 0 in a date string is rejected.
+
+### 1.1.0 - 2025-02-26 [#nodejs-1-1-0]
+
+[View on npm](https://www.npmjs.com/package/nepali-date-library/v/1.1.0)
+
+#### Changed [!toc] [#nodejs-1-1-0-changed]
+
+- **Breaking:** `getCalendarDays()` returns an object with `prevMonth`, `currentMonth`, `nextMonth`, `prevRemainingDays` and `remainingDays`, instead of a list of days.
+- The licence is MIT. It was ISC in 1.0.0.
+
+#### Removed [!toc] [#nodejs-1-1-0-removed]
+
+- Source files from the npm package. Only the built files are published.
+
+### 1.0.0 - 2025-02-26 [#nodejs-1-0-0]
+
+[View on npm](https://www.npmjs.com/package/nepali-date-library/v/1.0.0)
+
+First release.
+
+#### Added [!toc] [#nodejs-1-0-0-added]
+
+- The `NepaliDate` class for the years 2000 to 2100 BS, created from a year, month and day, a string, a timestamp, a `Date` or another `NepaliDate`.
+- `ADtoBS()` and `BStoAD()` to convert dates in both directions.
+- Formatting in English and Nepali with `format()`.
+- Date arithmetic and comparison, such as `addDays()`, `addMonths()`, `addYears()`, `diff()`, `isBefore()`, `isAfter()` and `isSame()`.
+- Start and end of a day, month and year.
+- Calendar helpers, such as `getCalendarDays()`, `daysInMonth()`, `isLeapYear()` and `isValid()`.
+- Month, weekday and number names in English and Nepali.
+
+---
+
+## Python [#python]
+
+### 1.1.0 - 2027-01-01 [#python-1-1-0]
+
+[View on PyPI](https://pypi.org/project/nepali-date-library/1.1.0/)
+
+First stable release with [custom calendar data](/docs/python/class/extending). It includes everything in 1.1.0b1, plus the changes below.
+
+#### Changed [!toc] [#python-1-1-0-changed]
+
+- **Breaking:** `datetime` values with a timezone are converted to UTC first, so some results move to another day. Values without a timezone are still treated as UTC.
+- **Breaking:** `fiscal_quarter_dates()` returns the quarter that contains the date you call it on. Before, it combined that date's quarter with today's fiscal year.
+- **Breaking:** editing exported lists such as `nepali_date_map` or `month_en` no longer changes conversions. Use [custom calendar data](/docs/python/class/extending) instead.
+- `BUNDLED_CONSTANTS` is read-only and its lists are tuples. Use `define_constants()` to get a copy you can edit.
+- Comparing a date with another type using `==` returns `False` instead of raising `ValueError`.
+- Methods that return a new date, such as `clone()` and `add_days()`, copy the instance instead of calling the constructor. Subclasses can have their own constructor, and extra fields are kept.
+- Class methods raise `TypeError` when a subclass constructor does not accept `(year, month, day)`, instead of returning a wrong date.
+
+#### Fixed [!toc] [#python-1-1-0-fixed]
+
+- Dates before 1970 work on Windows.
+- Timestamps are exact. They could be 1 millisecond off.
+- `is_valid()` returns `False` for fractional days.
+- A failed `set()` leaves the date unchanged.
+- Custom calendars with a `utcOffsetMs` below 0, or of 24 hours or more, give the correct day.
+
+### 1.1.0b1 - 2026-11-20 [#python-1-1-0b1]
+
+[View on PyPI](https://pypi.org/project/nepali-date-library/1.1.0b1/)
+
+#### Added [!toc] [#python-1-1-0b1-added]
+
+- Custom calendar data: subclass `NepaliDate` and override the `constants()` class method to add years, change month lengths or replace month, weekday and number labels.
+- `get_constants()`, on the class and on instances, to read the calendar data in use.
+- `define_constants()` and `validate_constants()` to build and check calendar data, and `BUNDLED_CONSTANTS` with the built-in data.
+- An optional second argument for `ADtoBS()` and `BStoAD()`: the `NepaliDate` subclass to convert with.
+- The types `NepaliConstants`, `NepaliDateMapEntry`, `ProcessedDateMapEntry` and `ProcessedNepaliConstants`.
+
+#### Fixed [!toc] [#python-1-1-0b1-fixed]
+
+- `nepali_date_library.__version__` matches the installed version. It was always `0.0.1`.
+
+### 1.0.2 - 2026-08-11 [#python-1-0-2]
+
+[View on PyPI](https://pypi.org/project/nepali-date-library/1.0.2/)
+
+#### Changed [!toc] [#python-1-0-2-changed]
+
+- Dates and times always use Nepal time (UTC+05:45) instead of UTC. This affects `get_day()`, `get_hours()`, `get_minutes()`, `get_seconds()`, `start_of_day()` and `end_of_day()`.
+
+#### Fixed [!toc] [#python-1-0-2-fixed]
+
+- Moments between midnight and 05:45 in Nepal give the correct Nepali date. They gave the previous day before.
+
+### 1.0.1 - 2026-07-26 [#python-1-0-1]
+
+[View on PyPI](https://pypi.org/project/nepali-date-library/1.0.1/)
+
+#### Added [!toc] [#python-1-0-1-added]
+
+- `get_hours()`, `get_minutes()`, `get_seconds()`, `get_milliseconds()` and `get_time()`.
+- The licence file.
+
+#### Changed [!toc] [#python-1-0-1-changed]
+
+- **Breaking:** `get_day()` returns 0 for Sunday, like the Node.js and PHP packages. It returned 0 for Monday.
+
+#### Removed [!toc] [#python-1-0-1-removed]
+
+- Support for Python 3.8. Python 3.9 or later is needed.
+
+#### Fixed [!toc] [#python-1-0-1-fixed]
+
+- `format()` shows the correct weekday. It showed the day before.
+- Timestamps give the same date in every timezone. They used the timezone of the computer.
+- `maximum()` returns the last supported day. It returned the day after it.
+- Dates outside the supported range raise a clear error. Dates before the range returned a wrong result.
+
+### 1.0.0 - 2026-03-17 [#python-1-0-0]
+
+[View on PyPI](https://pypi.org/project/nepali-date-library/1.0.0/)
+
+First release, for Python 3.8 and later.
+
+#### Added [!toc] [#python-1-0-0-added]
+
+- The `NepaliDate` class for the years 1976 to 2100 BS.
+- `ADtoBS()` and `BStoAD()` to convert dates in both directions.
+- Formatting in English and Nepali with `format()`.
+- Date arithmetic and comparison, including the `==`, `<` and `>` operators.
+- Start and end of a day, week, month and year.
+- Calendar year quarters, fiscal years and fiscal year quarters.
+- Calendar helpers, such as `get_calendar_days()`, `days_in_month()`, `is_leap_year()` and `is_valid()`.
+- Month, weekday and number names in English and Nepali.
+
+---
+
+## PHP [#php]
+
+### 1.1.0 - 2027-01-01 [#php-1-1-0]
+
+[View on Packagist](https://packagist.org/packages/sghimire/nepali-date-library#1.1.0)
+
+First stable release with [custom calendar data](/docs/php/class/extending). It includes everything in 1.1.0-beta.1, plus the changes below.
+
+#### Changed [!toc] [#php-1-1-0-changed]
+
+- **Breaking:** `getCurrentFiscalYearQuarterDates()` returns the quarter that contains the date you call it on. Before, it combined that date's quarter with today's fiscal year.
+- Constants returned by `getConstants()` are read-only, and setting a field throws `LogicException`. Clone the object to make changes.
+- Methods that return a new date, such as `clone()` and `addDays()`, copy the instance instead of calling the constructor. Subclasses can have their own constructor, and extra fields are kept.
+- Static helpers throw `LogicException` when a subclass constructor does not accept `(year, month, day)`, instead of returning a wrong date.
+
+#### Fixed [!toc] [#php-1-1-0-fixed]
+
+- `getEnglishDate()` is correct for dates before 1970 that include milliseconds.
+- A failed `set()` leaves the date unchanged.
+- Changes to a cloned `NepaliConstants` object are used. In the beta they were ignored.
+- Custom calendars with a `utcOffsetMs` below 0, or of 24 hours or more, give the correct day.
+
+### 1.1.0-beta.1 - 2026-11-20 [#php-1-1-0-beta-1]
+
+[View on Packagist](https://packagist.org/packages/sghimire/nepali-date-library#1.1.0-beta.1)
+
+#### Added [!toc] [#php-1-1-0-beta-1-added]
+
+- Custom calendar data: extend `NepaliDate` and override the static `constants()` method to add years, change month lengths or replace month, weekday and number labels.
+- `getConstants()` to read the calendar data in use.
+- The `NepaliConstants` class, with `define()` and `fromArray()` to build and check calendar data.
+- An optional second argument for `ADtoBS()` and `BStoAD()`: the `NepaliDate` subclass to convert with.
+
+#### Changed [!toc] [#php-1-1-0-beta-1-changed]
+
+- `NepaliDate` is no longer `final`, so you can extend it.
+
+### 1.0.1 - 2026-08-10 [#php-1-0-1]
+
+[View on Packagist](https://packagist.org/packages/sghimire/nepali-date-library#1.0.1)
+
+#### Changed [!toc] [#php-1-0-1-changed]
+
+- Dates and times always use Nepal time (UTC+05:45) instead of UTC. This affects `getDay()`, `getHours()`, `getMinutes()`, `getSeconds()`, `startOfDay()` and `endOfDay()`.
+
+#### Fixed [!toc] [#php-1-0-1-fixed]
+
+- Moments between midnight and 05:45 in Nepal give the correct Nepali date. They gave the previous day before.
+
+### 1.0.0 - 2026-07-26 [#php-1-0-0]
+
+[View on Packagist](https://packagist.org/packages/sghimire/nepali-date-library#1.0.0)
+
+First release, for PHP 7.1 and later.
+
+#### Added [!toc] [#php-1-0-0-added]
+
+- The `NepaliDate` class for the years 1976 to 2100 BS.
+- `ADtoBS()` and `BStoAD()` to convert dates in both directions.
+- Formatting in English and Nepali with `format()`.
+- Date arithmetic and comparison, such as `addDays()`, `addMonths()`, `addYears()`, `diff()`, `isBefore()`, `isAfter()` and `isSame()`.
+- Start and end of a day, week, month and year.
+- Calendar year quarters, fiscal years and fiscal year quarters.
+- Calendar helpers, such as `getCalendarDays()`, `daysInMonth()`, `isLeapYear()` and `isValid()`.
+- Month, weekday and number names in English and Nepali.

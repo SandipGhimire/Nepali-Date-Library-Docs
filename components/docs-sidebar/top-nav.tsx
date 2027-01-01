@@ -2,7 +2,7 @@
 
 import Link from "fumadocs-core/link";
 import { usePathname } from "fumadocs-core/framework";
-import { CalendarDays, LayoutDashboard, Download, Code2, GitPullRequest } from "lucide-react";
+import { CalendarDays, LayoutDashboard, Download, Code2, GitPullRequest, History } from "lucide-react";
 import { cn } from "../../lib/cn";
 
 export function SidebarTopNavigation() {
@@ -28,6 +28,11 @@ export function SidebarTopNavigation() {
       title: "Examples",
       href: "/docs/examples",
       icon: <Code2 className="size-4 shrink-0" />,
+    },
+    {
+      title: "Changelog",
+      href: "/docs/changelog",
+      icon: <History className="size-4 shrink-0" />,
     },
     {
       title: "Contribution Guide",

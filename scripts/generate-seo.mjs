@@ -385,7 +385,11 @@ Bikram Sambat is a solar calendar historically used in Nepal and parts of South 
 
 for (const doc of sortedDocPages) {
   // Strip frontmatter from mdx content
-  const cleanBody = doc.content.replace(/^---\r?\n[\s\S]*?\r?\n---/, "").trim();
+  const cleanBody = doc.content
+    .replace(/^---\r?\n[\s\S]*?\r?\n---/, "")
+    // Drop heading ids and table of contents markers, which only the site uses.
+    .replace(/^(#{1,6} .*?)(?: \[(?:#[\w-]+|!toc)\])+$/gm, "$1")
+    .trim();
   llmsFullTxt += `\n\n## Page: ${doc.title} (${doc.url})\n`;
   if (doc.description) {
     llmsFullTxt += `Description: ${doc.description}\n\n`;
