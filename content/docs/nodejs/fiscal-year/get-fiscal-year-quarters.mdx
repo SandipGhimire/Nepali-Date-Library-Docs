@@ -75,7 +75,7 @@ console.log("Q4 End:  ", quarters.Q4.end.format("YYYY-MM-DD"));   // 2082-03-32
 ### Iterating for Financial Charts
 
 ```typescript
-import { NepaliDate } from "nepali-date-library";
+import { BStoAD, NepaliDate } from "nepali-date-library";
 
 const quarters = NepaliDate.getFiscalYearQuarters(2080);
 
@@ -83,8 +83,8 @@ const quarterList = Object.entries(quarters).map(([quarterName, dates]) => ({
   quarter: quarterName,
   startDateBS: dates.start.format("YYYY-MM-DD"),
   endDateBS: dates.end.format("YYYY-MM-DD"),
-  startDateAD: dates.start.getEnglishDate().toISOString().split("T")[0],
-  endDateAD: dates.end.getEnglishDate().toISOString().split("T")[0],
+  startDateAD: BStoAD(dates.start.format("YYYY-MM-DD")),
+  endDateAD: BStoAD(dates.end.format("YYYY-MM-DD")),
 }));
 
 console.log(quarterList);

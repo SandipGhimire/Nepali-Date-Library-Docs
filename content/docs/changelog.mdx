@@ -41,6 +41,7 @@ First stable release with [custom calendar data](/docs/nodejs/class/extending). 
 - Static helpers throw when a subclass constructor does not accept `(year, month, day)`, instead of returning a wrong date.
 - **Breaking:** `ADtoBS()` throws an error for a date that does not exist, such as `2024-02-31`. It rolled over into the next month and returned that date.
 - **Breaking:** `startOfMonth()` and `startOfYear()` return 00:00 in Nepal, like `startOfDay()` and `startOfWeek()`. They returned 05:45.
+- **Breaking:** the `start` of every quarter and fiscal year quarter is at 00:00 in Nepal, so it covers the whole first day. It was at 05:45. For the AD date, use `BStoAD(start.format("YYYY-MM-DD"))`, because 00:00 in Nepal is still the day before in UTC.
 
 #### Fixed [!toc] [#nodejs-1-2-0-fixed]
 
@@ -310,6 +311,7 @@ First stable release with [custom calendar data](/docs/python/class/extending). 
 - Comparing a date with another type using `==` returns `False` instead of raising `ValueError`.
 - Methods that return a new date, such as `clone()` and `add_days()`, copy the instance instead of calling the constructor. Subclasses can have their own constructor, and extra fields are kept.
 - Class methods raise `TypeError` when a subclass constructor does not accept `(year, month, day)`, instead of returning a wrong date.
+- **Breaking:** the `start` of every quarter and fiscal quarter is at 00:00 in Nepal, so it covers the whole first day. It was at 05:45. For the AD date, use `BStoAD(start.format("YYYY-MM-DD"))`, because 00:00 in Nepal is still the day before in UTC.
 
 #### Fixed [!toc] [#python-1-1-0-fixed]
 
@@ -408,6 +410,7 @@ First stable release with [custom calendar data](/docs/php/class/extending). It 
 - Static helpers throw `LogicException` when a subclass constructor does not accept `(year, month, day)`, instead of returning a wrong date.
 - **Breaking:** `ADtoBS()` throws an `InvalidArgumentException` for a date that does not exist, such as `2024-02-31`. It rolled over into the next month and returned that date.
 - **Breaking:** `startOfMonth()` and `startOfYear()` return 00:00 in Nepal, like `startOfDay()` and `startOfWeek()`. They returned 05:45.
+- **Breaking:** the `start` of every quarter and fiscal year quarter is at 00:00 in Nepal, so it covers the whole first day. It was at 05:45. For the AD date, use `BStoAD($start->format('YYYY-MM-DD'))`, because 00:00 in Nepal is still the day before in UTC.
 
 #### Fixed [!toc] [#php-1-1-0-fixed]
 
