@@ -3101,7 +3101,7 @@ import NepaliDate from "nepali-date-library";
 const { NepaliDate, ADtoBS, BStoAD } = require("nepali-date-library");
 
 // or default require
-const NepaliDate = require("nepali-date-library");
+const NepaliDate = require("nepali-date-library").default;
 ```
 
 ---
