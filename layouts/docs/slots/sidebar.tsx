@@ -65,9 +65,9 @@ export function Sidebar({ footer, banner, collapsible = true, components, ...res
   const iconLinks = menuItems.filter((item) => item.type === "icon");
   const pathname = usePathname();
   const activeVersion = useMemo(() => {
-    if (pathname.includes("/python")) return "v1.0.2";
-    if (pathname.includes("/php")) return "v1.0.1";
-    return "v1.1.16";
+    if (pathname.includes("/python")) return "v1.1.0";
+    if (pathname.includes("/php")) return "v1.1.0";
+    return "v1.2.0";
   }, [pathname]);
   const viewport = (
     <Base.SidebarViewport>

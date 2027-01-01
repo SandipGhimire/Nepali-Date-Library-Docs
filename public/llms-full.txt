@@ -717,7 +717,7 @@ console.log(date.format("yyyy mmmm dd, dddd"));
 ## 6. Extending `NepaliDate` with Custom Calendar Data
 
 > [!NOTE]
-> Custom calendar data is in beta. Install the beta version to use it: see [Beta versions](/docs/installation#beta-versions).
+> Custom calendar data needs version 1.2.0 or later for Node.js, and 1.1.0 or later for Python and PHP. See [how to upgrade](/docs/installation#upgrade).
 
 Subclass `NepaliDate` to add future BS years (such as `2101`), adjust month lengths, or customize localized labels. Static helpers and `ADtoBS` / `BStoAD` converters automatically respect your subclass.
 
@@ -913,19 +913,19 @@ echo $today->format('YYYY-MM-DD');
 
 ---
 
-## Beta versions
+## Upgrade
 
-[Custom calendar data](/docs/nodejs/class/extending) is only available in the beta versions for now:
+[Custom calendar data](/docs/nodejs/class/extending) needs version 1.2.0 or later for Node.js, and 1.1.0 or later for Python and PHP:
 
 ```bash
 # Node.js / TypeScript
-npm install nepali-date-library@beta
+npm install nepali-date-library@latest
 
 # Python
-pip install nepali-date-library==1.1.0b1
+pip install --upgrade nepali-date-library
 
 # PHP
-composer require sghimire/nepali-date-library:^1.1@beta
+composer require sghimire/nepali-date-library:^1.1
 ```
 
 ---
@@ -1182,7 +1182,7 @@ const copy = new NepaliDate(parsed);
 Description: [NodeJS] Subclass NepaliDate to plug in custom calendar tables, epochs, or localized month, weekday, and numeral labels. Official API reference and code examples for NodeJS / TypeScript.
 
 > [!NOTE]
-> Custom calendar data is in beta. Install the beta version to use it: see [Beta versions](/docs/installation#beta-versions).
+> Custom calendar data needs version 1.2.0 or later. See [how to upgrade](/docs/installation#upgrade).
 
 The calendar tables used by `NepaliDate` are pluggable. By subclassing `NepaliDate` and overriding the static `constants()` hook, you can add new Bikram Sambat years, adjust month lengths, or customize localized labels without waiting for a library release.
 
@@ -1358,7 +1358,7 @@ date.setDate(16); // Safely validates days in month and recalculates timestamp
 Description: [NodeJS] Helpers and bundled constants for building and validating pluggable calendar definitions in Node.js and TypeScript. Official API reference and code examples for NodeJS / TypeScript.
 
 > [!NOTE]
-> Custom calendar data is in beta. Install the beta version to use it: see [Beta versions](/docs/installation#beta-versions).
+> Custom calendar data needs version 1.2.0 or later. See [how to upgrade](/docs/installation#upgrade).
 
 Use `BUNDLED_CONSTANTS`, `defineConstants()`, and `validateConstants()` to construct custom calendar tables for [`NepaliDate` subclasses](/docs/nodejs/class/extending).
 
@@ -7327,7 +7327,7 @@ echo $nd->format('YYYY-MM-DD'); // "2081-07-15"
 Description: [PHP] Subclass NepaliDate in PHP to plug in custom calendar tables, epochs, or localized month, weekday, and numeral labels. Official API reference and code examples for PHP.
 
 > [!NOTE]
-> Custom calendar data is in beta. Install the beta version to use it: see [Beta versions](/docs/installation#beta-versions).
+> Custom calendar data needs version 1.1.0 or later. See [how to upgrade](/docs/installation#upgrade).
 
 The calendar tables used by `NepaliDate` are pluggable. By extending `NepaliDateLibrary\NepaliDate` and overriding the static `constants()` hook, you can add new Bikram Sambat years, adjust month lengths, or customize localized labels without waiting for a library release.
 
@@ -7785,7 +7785,7 @@ echo Constants::$MONTH_SHORT_NP[$date->getMonth()]; // "का"
 Description: [PHP] Helper class for defining and validating pluggable calendar definitions in PHP. Official API reference and code examples for PHP.
 
 > [!NOTE]
-> Custom calendar data is in beta. Install the beta version to use it: see [Beta versions](/docs/installation#beta-versions).
+> Custom calendar data needs version 1.1.0 or later. See [how to upgrade](/docs/installation#upgrade).
 
 `NepaliDateLibrary\Helper\NepaliConstants` holds the validated, processed calendar data used by `NepaliDate` and its subclasses.
 
@@ -11881,7 +11881,7 @@ print(nd.format("YYYY-MM-DD")) # "2081-07-15"
 Description: [PYTHON] Subclass NepaliDate in Python to plug in custom calendar tables, epochs, or localized month, weekday, and numeral labels. Official API reference and code examples for Python.
 
 > [!NOTE]
-> Custom calendar data is in beta. Install the beta version to use it: see [Beta versions](/docs/installation#beta-versions).
+> Custom calendar data needs version 1.1.0 or later. See [how to upgrade](/docs/installation#upgrade).
 
 The calendar tables used by `NepaliDate` are pluggable. By subclassing `NepaliDate` and overriding the `constants()` classmethod, you can add new Bikram Sambat years, adjust month lengths, or customize localized labels without waiting for a library release.
 
@@ -12050,7 +12050,7 @@ print(date.get_month_name(date.month)) # "Kartik"
 Description: [PYTHON] Helpers and bundled constants for building and validating pluggable calendar definitions in Python. Official API reference and code examples for Python.
 
 > [!NOTE]
-> Custom calendar data is in beta. Install the beta version to use it: see [Beta versions](/docs/installation#beta-versions).
+> Custom calendar data needs version 1.1.0 or later. See [how to upgrade](/docs/installation#upgrade).
 
 Use `BUNDLED_CONSTANTS`, `define_constants()`, and `validate_constants()` to construct custom calendar tables for [`NepaliDate` subclasses](/docs/python/class/extending).
 
