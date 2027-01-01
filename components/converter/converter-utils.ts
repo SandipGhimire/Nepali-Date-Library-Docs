@@ -1,4 +1,5 @@
 import { NepaliDate } from "nepali-date-library";
+import { getNepalToday, type DateParts } from "@/lib/nepal-date";
 
 export interface MonthInfo {
   index: number; // 0-11
@@ -137,22 +138,12 @@ export function getDaysInADMonth(year: number, monthIndex: number): number {
   return new Date(year, monthIndex + 1, 0).getDate();
 }
 
-export function getTodayBS(): { year: number; month: number; day: number } {
-  const today = new NepaliDate();
-  return {
-    year: today.getYear(),
-    month: today.getMonth(),
-    day: today.getDate(),
-  };
+export function getTodayBS(): DateParts {
+  return getNepalToday().bs;
 }
 
-export function getTodayAD(): { year: number; month: number; day: number } {
-  const today = new Date();
-  return {
-    year: today.getFullYear(),
-    month: today.getMonth(),
-    day: today.getDate(),
-  };
+export function getTodayAD(): DateParts {
+  return getNepalToday().ad;
 }
 
 /**

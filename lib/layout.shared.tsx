@@ -6,8 +6,8 @@ import { NpmLogo, PackagistLogo, PypiLogo } from "@/components/icons/package-log
 function NavTitle() {
   return (
     <span className="flex items-center gap-2.5 tracking-tight select-none">
-      <img src="/Logo/Dark/Logo.svg" alt="Nepali Date" className="h-9 w-auto shrink-0 dark:hidden drop-shadow-xs" />
-      <img src="/Logo/Light/Logo.svg" alt="Nepali Date" className="h-9 w-auto shrink-0 hidden dark:block drop-shadow-xs" />
+      <img src="/Logo/Dark/Logo.svg" width={1192} height={1274} alt="Nepali Date" className="h-9 w-auto shrink-0 dark:hidden drop-shadow-xs" />
+      <img src="/Logo/Light/Logo.svg" width={1192} height={1274} alt="Nepali Date" className="h-9 w-auto shrink-0 hidden dark:block drop-shadow-xs" />
       <span className="flex flex-col text-left justify-center">
         <span className="text-fd-foreground font-bold text-sm sm:text-[15px] leading-tight">Nepali Date</span>
         <span className="text-[10px] sm:text-[11px] font-normal text-fd-muted-foreground leading-tight tracking-normal">

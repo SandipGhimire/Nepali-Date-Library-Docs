@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { getMDXComponents } from "@/components/mdx";
 import type { Metadata } from "next";
 import { createRelativeLink } from "fumadocs-ui/mdx";
-import { SITE_URL, SITE_NAME, getBreadcrumbSchema, getTechArticleSchema } from "@/lib/seo";
+import { SITE_URL, SITE_NAME, getOgImage, getBreadcrumbSchema, getTechArticleSchema } from "@/lib/seo";
 import { AdSenseBanner } from "@/components/ads/adsense-banner";
 
 import * as LucideIcons from "lucide-react";
@@ -68,7 +68,7 @@ export default async function Page(props: PageProps<"/docs/[[...slug]]">) {
   // Generate breadcrumb items
   const breadcrumbItems = [
     { name: "Home", url: "/" },
-    { name: "Docs", url: "/docs" },
+    { name: "Docs", url: "/docs/origination" },
   ];
 
   let currentPath = "/docs";
@@ -161,31 +161,9 @@ export async function generateMetadata(props: PageProps<"/docs/[[...slug]]">): P
     description = `Official guide for ${page.data.title} in the Nepali Date (Bikram Sambat) multi-language ecosystem.`;
   }
 
-  const keywords = [
-    page.data.title.toLowerCase(),
-    `nepali date ${page.data.title.toLowerCase()}`,
-    `bikram sambat ${page.data.title.toLowerCase()}`,
-    `${langInfo.name.toLowerCase()} nepali date`,
-    "date converter",
-    "nepali date converter",
-    "nepali date",
-    "nepali date library",
-    "bikram sambat",
-    "bikram sambat date",
-    "bikram sambat date converter",
-    "bs date",
-    "bs to ad",
-    "ad to bs",
-    "nepali calendar",
-    "nepali patro",
-    "bikram sambat library",
-    ...(slugArray || []),
-  ];
-
   return {
     title: pageTitle,
     description,
-    keywords,
     alternates: {
       canonical: canonicalUrl,
     },
@@ -195,20 +173,13 @@ export async function generateMetadata(props: PageProps<"/docs/[[...slug]]">): P
       description,
       url: canonicalUrl,
       siteName: SITE_NAME,
-      images: [
-        {
-          url: `${SITE_URL}/Logo/Dark/Logo.png`,
-          width: 1200,
-          height: 630,
-          alt: fullTitle,
-        },
-      ],
+      images: [getOgImage(pagePath, fullTitle)],
     },
     twitter: {
       card: "summary_large_image",
       title: fullTitle,
       description,
-      images: [`${SITE_URL}/Logo/Dark/Logo.png`],
+      images: [getOgImage(pagePath, fullTitle)],
     },
   };
 }

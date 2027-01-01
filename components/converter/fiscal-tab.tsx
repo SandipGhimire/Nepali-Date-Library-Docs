@@ -105,7 +105,7 @@ export function FiscalTab() {
               <Landmark className="size-4" />
             </div>
             <div>
-              <h3 className="text-sm font-bold text-fd-foreground">Select Date for Fiscal Analysis</h3>
+              <h2 className="text-sm font-bold text-fd-foreground">Select Date for Fiscal Analysis</h2>
               <p className="text-[11px] text-fd-muted-foreground">नेपाल सरकारको आर्थिक वर्ष गणना</p>
             </div>
           </div>
@@ -171,7 +171,7 @@ export function FiscalTab() {
               </div>
 
               <div className="text-left sm:text-right">
-                <span className="inline-flex items-center gap-1.5 rounded-xl border border-[#E1804B]/30 bg-[#E1804B]/10 px-3.5 py-2 text-sm font-bold text-[#E1804B]">
+                <span className="inline-flex items-center gap-1.5 rounded-xl border border-[#E1804B]/30 bg-[#E1804B]/10 px-3.5 py-2 text-sm font-bold text-fd-primary">
                   <PieChart className="size-4" />
                   <span>{fiscalInfo.details.quarterName}</span>
                 </span>
@@ -222,14 +222,14 @@ export function FiscalTab() {
                 }`}
               >
                 <div className="flex items-start justify-between gap-2">
-                  <h4 className="text-sm font-bold text-fd-foreground">{q.name}</h4>
+                  <h3 className="text-sm font-bold text-fd-foreground">{q.name}</h3>
                   {q.isActive ? (
                     <span className="inline-flex items-center gap-1 rounded-md bg-fd-primary/10 px-2 py-0.5 text-[11px] font-semibold text-fd-primary">
                       <Clock3 className="size-3" />
                       <span>Active Now</span>
                     </span>
                   ) : q.isPassed ? (
-                    <span className="inline-flex items-center gap-1 rounded-md bg-emerald-500/10 px-2 py-0.5 text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
+                    <span className="inline-flex items-center gap-1 rounded-md bg-emerald-500/10 px-2 py-0.5 text-[11px] font-medium text-emerald-800 dark:text-emerald-400">
                       <CheckCircle2 className="size-3" />
                       <span>Completed</span>
                     </span>

@@ -1,5 +1,6 @@
 import { RootProvider } from "@fumadocs/base-ui/provider/next";
 import { ADSENSE_CLIENT_ID } from "@/lib/adsense";
+import { ANALYTICS } from "@/lib/analytics";
 import type { ReactNode } from "react";
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
@@ -9,10 +10,10 @@ import {
   SITE_NAME,
   DEFAULT_TITLE,
   DEFAULT_DESCRIPTION,
-  SEO_KEYWORDS,
   AUTHOR_INFO,
   getWebSiteSchema,
   getSoftwareApplicationSchema,
+  getOgImage,
 } from "@/lib/seo";
 
 export const viewport: Viewport = {
@@ -32,7 +33,6 @@ export const metadata: Metadata = {
   },
   description: DEFAULT_DESCRIPTION,
   applicationName: SITE_NAME,
-  keywords: SEO_KEYWORDS,
   authors: [{ name: AUTHOR_INFO.name, url: AUTHOR_INFO.url }],
   creator: AUTHOR_INFO.name,
   publisher: AUTHOR_INFO.name,
@@ -65,21 +65,14 @@ export const metadata: Metadata = {
     siteName: SITE_NAME,
     title: DEFAULT_TITLE,
     description: DEFAULT_DESCRIPTION,
-    images: [
-      {
-        url: `${SITE_URL}/Logo/Dark/Logo.png`,
-        width: 1200,
-        height: 630,
-        alt: "Nepali Date - Bikram Sambat Library & Converter",
-      },
-    ],
+    images: [getOgImage("/", "Nepali Date Library")],
   },
   twitter: {
     card: "summary_large_image",
     title: DEFAULT_TITLE,
     description: DEFAULT_DESCRIPTION,
     creator: AUTHOR_INFO.twitter,
-    images: [`${SITE_URL}/Logo/Dark/Logo.png`],
+    images: [getOgImage("/", "Nepali Date Library")],
   },
   robots: {
     index: true,
@@ -100,11 +93,9 @@ export const metadata: Metadata = {
     yandex: process.env.NEXT_PUBLIC_YANDEX_VERIFICATION || undefined,
   },
   other: {
-    "ai-content-declaration": "documentation,educational",
-    "applicable-device": "pc,mobile",
-    "rating": "General",
-    "revisit-after": "1 days",
-    "Content-Signal": "search=yes, ai-train=yes, ai-input=yes",
+    ...(process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION
+      ? { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION }
+      : {}),
     ...(ADSENSE_CLIENT_ID ? { "google-adsense-account": ADSENSE_CLIENT_ID } : {}),
   },
 };
@@ -125,9 +116,7 @@ export default function Layout({ children }: { children: ReactNode }) {
         {/* Machine-readable LLMs & AI indexing links */}
         <link rel="help" href="/llms.txt" title="LLM Context Specification" />
         <link rel="alternate" type="text/plain" href="/llms-full.txt" title="Full AI Knowledge Context" />
-        <link rel="service-desc" type="application/linkset+json" href="/.well-known/api-catalog" title="RFC 9727 API Catalog" />
-        <link rel="mcp-server-card" type="application/json" href="/.well-known/mcp/server-card.json" title="MCP Server Card" />
-        <link rel="agent-card" type="application/json" href="/.well-known/agent-card.json" title="A2A Agent Card" />
+        <link rel="api-catalog" type="application/linkset+json" href="/.well-known/api-catalog" title="RFC 9727 API Catalog" />
       </head>
       <body className="flex flex-col min-h-screen">
         {/* Google AdSense Verification & Loader (Non-blocking afterInteractive prevents hydration conflicts) */}
@@ -139,6 +128,8 @@ export default function Layout({ children }: { children: ReactNode }) {
             crossOrigin="anonymous"
           />
         )}
+        {/* Cookieless analytics, off unless configured at build time */}
+        {ANALYTICS && <Script src={ANALYTICS.src} data-website-id={ANALYTICS.websiteId} strategy="afterInteractive" />}
         {/* Global JSON-LD Structured Data */}
         <script
           id="schema-website"

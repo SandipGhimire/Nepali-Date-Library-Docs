@@ -126,7 +126,7 @@ export function AgeTab() {
               <Cake className="size-4" />
             </div>
             <div>
-              <h3 className="text-sm font-bold text-fd-foreground">Date of Birth (BS)</h3>
+              <h2 className="text-sm font-bold text-fd-foreground">Date of Birth (BS)</h2>
               <p className="text-[11px] text-fd-muted-foreground">जन्म मिति (विक्रम संवत्)</p>
             </div>
           </div>
@@ -168,7 +168,7 @@ export function AgeTab() {
                 <Calendar className="size-4" />
               </div>
               <div>
-                <h3 className="text-sm font-bold text-fd-foreground">Age As Of (BS)</h3>
+                <h2 className="text-sm font-bold text-fd-foreground">Age As Of (BS)</h2>
                 <p className="text-[11px] text-fd-muted-foreground">Defaults to today</p>
               </div>
             </div>
@@ -251,13 +251,13 @@ export function AgeTab() {
             {/* Next Birthday Countdown Banner */}
             <div className="mt-6 rounded-2xl border border-[#E1804B]/30 bg-[#E1804B]/5 p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-left">
               <div className="flex items-center gap-3">
-                <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#E1804B]/15 text-[#E1804B]">
+                <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#E1804B]/15 text-fd-primary">
                   <Cake className="size-5" />
                 </div>
                 <div>
-                  <h4 className="text-xs sm:text-sm font-bold text-fd-foreground">
+                  <h3 className="text-xs sm:text-sm font-bold text-fd-foreground">
                     Next Birthday ({ageData.nextBirthday.nextAge}th Birthday)
-                  </h4>
+                  </h3>
                   <p className="text-xs text-fd-muted-foreground">
                     Date: <span className="font-mono">{ageData.nextBirthday.dateBS}</span>
                   </p>
@@ -265,7 +265,7 @@ export function AgeTab() {
               </div>
 
               <div className="text-right">
-                <div className="text-lg sm:text-xl font-extrabold font-mono text-[#E1804B]">
+                <div className="text-lg sm:text-xl font-extrabold font-mono text-fd-primary">
                   {ageData.nextBirthday.daysRemaining}{" "}
                   <span className="text-xs font-normal text-fd-muted-foreground">Days to go</span>
                 </div>

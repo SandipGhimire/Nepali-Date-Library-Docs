@@ -14,6 +14,7 @@ import { DifferenceTab } from "./difference-tab";
 import { AgeTab } from "./age-tab";
 import { ArithmeticTab } from "./arithmetic-tab";
 import { FiscalTab } from "./fiscal-tab";
+import type { NepalToday } from "@/lib/nepal-date";
 
 export type ConverterTabId = "convert" | "difference" | "age" | "arithmetic" | "fiscal";
 
@@ -58,7 +59,7 @@ const TABS: TabItem[] = [
   },
 ];
 
-export function ConverterSuite() {
+export function ConverterSuite({ today }: { today: NepalToday }) {
   const [activeTab, setActiveTab] = useState<ConverterTabId>("convert");
 
   return (
@@ -107,7 +108,7 @@ export function ConverterSuite() {
 
       {/* Active Tab Workspace Content */}
       <div className="relative">
-        {activeTab === "convert" && <ConvertTab />}
+        {activeTab === "convert" && <ConvertTab today={today} />}
         {activeTab === "difference" && <DifferenceTab />}
         {activeTab === "age" && <AgeTab />}
         {activeTab === "arithmetic" && <ArithmeticTab />}

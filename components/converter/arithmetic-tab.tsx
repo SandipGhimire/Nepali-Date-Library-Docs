@@ -13,7 +13,6 @@ import {
 import { CustomSelect } from "@/components/ui/custom-select";
 import {
   WEEK_DAYS,
-  GREGORIAN_MONTHS,
   toDevanagariNumerals,
   padZero,
   getDaysInBSMonth,
@@ -23,6 +22,7 @@ import {
   getBSMonthOptions,
   getBSDayOptions,
 } from "./converter-utils";
+import { adISO, formatAD } from "@/lib/nepal-date";
 
 export function ArithmeticTab() {
   const today = useMemo(() => getTodayBS(), []);
@@ -85,8 +85,8 @@ export function ArithmeticTab() {
       const bsDevanagari = `${toDevanagariNumerals(target.getYear())} ${monthInfo.np} ${toDevanagariNumerals(target.getDate())}, ${dayOfWeek.np}`;
       const bsEnglish = `${target.getDate()} ${monthInfo.en} ${target.getYear()}, ${dayOfWeek.en}`;
 
-      const adFormatted = adDate.toISOString().split("T")[0];
-      const adFull = `${dayOfWeek.en}, ${GREGORIAN_MONTHS[adDate.getMonth()]} ${adDate.getDate()}, ${adDate.getFullYear()}`;
+      const adFormatted = adISO(adDate);
+      const adFull = formatAD(adDate, { weekday: "long", year: "numeric", month: "long", day: "numeric" });
 
       return {
         result: {
@@ -128,7 +128,7 @@ export function ArithmeticTab() {
               <div className="flex size-7 items-center justify-center rounded-lg bg-fd-primary/10 text-fd-primary">
                 <Calculator className="size-4" />
               </div>
-              <h3 className="text-sm font-bold text-fd-foreground">Starting Date (BS)</h3>
+              <h2 className="text-sm font-bold text-fd-foreground">Starting Date (BS)</h2>
             </div>
             <button
               type="button"
@@ -176,7 +176,7 @@ export function ArithmeticTab() {
         {/* Operation & Values */}
         <div className="rounded-2xl sm:rounded-3xl border border-fd-border/80 bg-fd-card p-5 sm:p-6 shadow-xs">
           <div className="flex items-center justify-between pb-3.5 border-b border-fd-border/60">
-            <h3 className="text-sm font-bold text-fd-foreground">Amount to Add / Subtract</h3>
+            <h2 className="text-sm font-bold text-fd-foreground">Amount to Add / Subtract</h2>
 
             {/* Toggle Add / Subtract */}
             <div className="inline-flex rounded-lg border border-fd-border bg-fd-secondary/30 p-0.5 text-xs">
@@ -322,7 +322,7 @@ export function ArithmeticTab() {
               {copied ? (
                 <>
                   <Check className="size-3.5 text-emerald-500" />
-                  <span className="text-emerald-500">Copied</span>
+                  <span className="text-emerald-800 dark:text-emerald-400">Copied</span>
                 </>
               ) : (
                 <>

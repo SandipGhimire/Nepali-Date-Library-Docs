@@ -10,9 +10,10 @@
 [data-theme="light"] {
   color-scheme: light;
 
-  --primary: #e1804b;
-  --primary-hover: #c96937;
-  --primary-active: #ad5429;
+  /* Darker than the logo orange (#e1804b), which is too light for text: 2.8:1 on white, 4.5:1 needed */
+  --primary: #9c4a22;
+  --primary-hover: #8a411e;
+  --primary-active: #7f3c1c;
   --primary-foreground: #ffffff;
   --primary-subtle: #f6e5da;
 
@@ -30,7 +31,7 @@
   --ring: #e1804b;
 
   --muted: #f0efec;
-  --muted-foreground: #77746e;
+  --muted-foreground: #66635d;
 
   --success: #27845a;
   --warning: #b7791f;
@@ -41,7 +42,7 @@
   --color-fd-foreground: #262522;
 
   --color-fd-muted: #f0efec;
-  --color-fd-muted-foreground: #77746e;
+  --color-fd-muted-foreground: #66635d;
 
   --color-fd-popover: #ffffff;
   --color-fd-popover-foreground: #262522;
@@ -51,14 +52,14 @@
 
   --color-fd-border: #e5e2dc;
 
-  --color-fd-primary: #e1804b;
+  --color-fd-primary: #9c4a22;
   --color-fd-primary-foreground: #ffffff;
 
   --color-fd-secondary: #f0efec;
   --color-fd-secondary-foreground: #262522;
 
   --color-fd-accent: #f6e5da;
-  --color-fd-accent-foreground: #ad5429;
+  --color-fd-accent-foreground: #9c4a22;
 
   --color-fd-ring: #e1804b;
 
@@ -132,18 +133,18 @@
   --color-fd-background: #f7f7f5;
   --color-fd-foreground: #262522;
   --color-fd-muted: #f0efec;
-  --color-fd-muted-foreground: #77746e;
+  --color-fd-muted-foreground: #66635d;
   --color-fd-popover: #ffffff;
   --color-fd-popover-foreground: #262522;
   --color-fd-card: #ffffff;
   --color-fd-card-foreground: #262522;
   --color-fd-border: #e5e2dc;
-  --color-fd-primary: #e1804b;
+  --color-fd-primary: #9c4a22;
   --color-fd-primary-foreground: #ffffff;
   --color-fd-secondary: #f0efec;
   --color-fd-secondary-foreground: #262522;
   --color-fd-accent: #f6e5da;
-  --color-fd-accent-foreground: #ad5429;
+  --color-fd-accent-foreground: #9c4a22;
   --color-fd-ring: #e1804b;
 }
 

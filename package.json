@@ -9,6 +9,8 @@
     "sitemap": "node scripts/generate-seo.mjs",
     "generate:seo": "node scripts/generate-seo.mjs",
     "start": "next start",
+    "test": "node --test \"tests/*.test.mjs\"",
+    "stats": "node scripts/registry-stats.mjs",
     "postinstall": "node scripts/patch-tailwindcss.cjs",
     "format": "prettier --write .",
     "format:check": "prettier --check ."

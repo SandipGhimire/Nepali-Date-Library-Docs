@@ -3,7 +3,10 @@ import { Footer } from "@/components/home/footer";
 import { ConverterSuite } from "@/components/converter/converter-suite";
 import { AdSenseBanner } from "@/components/ads/adsense-banner";
 import type { Metadata } from "next";
-import { SITE_URL, SITE_NAME, getConverterWebAppSchema, getFAQSchema } from "@/lib/seo";
+import { connection } from "next/server";
+import { FAQ } from "@/components/home/faq";
+import { getNepalToday } from "@/lib/nepal-date";
+import { SITE_URL, SITE_NAME, getOgImage, getConverterWebAppSchema, getFAQSchema } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: {
@@ -11,22 +14,6 @@ export const metadata: Metadata = {
   },
   description:
     "Free online Nepali Date Converter. Instant bidirectional Bikram Sambat (BS) to Gregorian (AD) conversion, Nepali age calculation, date difference, and fiscal quarters.",
-  keywords: [
-    "nepali date converter",
-    "bs to ad converter",
-    "ad to bs converter",
-    "bikram sambat converter",
-    "nepali miti converter",
-    "nepali date to english date converter",
-    "english date to nepali date converter",
-    "nepali calendar online",
-    "today nepali date",
-    "aajako nepali date",
-    "nepali age calculator",
-    "nepali date difference calculator",
-    "nepali fiscal year calculator",
-    "bikram sambat to gregorian converter",
-  ],
   alternates: {
     canonical: `${SITE_URL}/converter`,
   },
@@ -37,21 +24,14 @@ export const metadata: Metadata = {
       "Free interactive online Nepali Date Converter. Instant BS to AD and AD to BS conversion, Nepali age calculation, date arithmetic, and Nepal fiscal quarters.",
     url: `${SITE_URL}/converter`,
     siteName: SITE_NAME,
-    images: [
-      {
-        url: `${SITE_URL}/Logo/Dark/Logo.png`,
-        width: 1200,
-        height: 630,
-        alt: "Nepali Date Converter & Bikram Sambat Tools Suite",
-      },
-    ],
+    images: [getOgImage("/converter", "Nepali Date Converter")],
   },
   twitter: {
     card: "summary_large_image",
     title: "Nepali Date Converter - BS to AD & AD to BS Online",
     description:
       "Fast, verified Bikram Sambat (BS) to Gregorian (AD) date converter, age calculator, and fiscal year suite.",
-    images: [`${SITE_URL}/Logo/Dark/Logo.png`],
+    images: [getOgImage("/converter", "Nepali Date Converter")],
   },
 };
 
@@ -59,12 +39,12 @@ const converterFAQs = [
   {
     question: "How do I convert Nepali Date (BS) to English Date (AD) online?",
     answer:
-      "Select the 'Date Converter' tab above, choose 'BS to AD', pick or type the Bikram Sambat Year, Month, and Day, and the converter will instantly calculate the Gregorian (AD) date along with weekday, full month name, and Devanagari details.",
+      "In the 'Convert BS ↔ AD' tab, pick the Bikram Sambat Year, Month, and Day, and the converter will instantly calculate the Gregorian (AD) date along with weekday, full month name, and Devanagari details.",
   },
   {
     question: "Can I convert English Date (AD) to Nepali Date (BS)?",
     answer:
-      "Yes. Select the 'AD to BS' toggle in the Date Converter tool, input any Gregorian date from 1919 to 2044 AD, and get the accurate Bikram Sambat date immediately.",
+      "Yes. Press 'Swap Direction' in the converter, pick a Gregorian date from 1920 to 2044 AD, and get the accurate Bikram Sambat date immediately.",
   },
   {
     question: "How does the Nepali Age Calculator work?",
@@ -83,7 +63,10 @@ const converterFAQs = [
   },
 ];
 
-export default function ConverterPage() {
+export default async function ConverterPage() {
+  // Render per request: a prerendered page would keep showing the build date as today.
+  await connection();
+  const today = getNepalToday();
   const webAppSchema = getConverterWebAppSchema();
   const faqSchema = getFAQSchema(converterFAQs);
 
@@ -103,7 +86,7 @@ export default function ConverterPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
 
-      <main className="flex flex-1 flex-col w-full">
+      <div className="flex flex-1 flex-col w-full">
         {/* Top Header Banner with Woven Background Pattern */}
         <section className="relative isolate overflow-hidden border-b border-fd-border/70 text-center">
           {/* Ambient Woven Pattern confined strictly to Header Banner */}
@@ -133,11 +116,13 @@ export default function ConverterPage() {
         {/* Content Section: Plain Default Background with Slick Converter Suite */}
         <section className="relative w-full flex-1 bg-fd-background px-4 sm:px-6 py-10 sm:py-16 md:py-20">
           <div className="mx-auto w-full max-w-4xl lg:max-w-5xl">
-            <ConverterSuite />
+            <ConverterSuite today={today} />
             <AdSenseBanner className="mt-12" />
           </div>
         </section>
-      </main>
+
+        <FAQ items={converterFAQs} />
+      </div>
 
       {/* Shared Footer */}
       <Footer />

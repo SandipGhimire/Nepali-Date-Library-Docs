@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import { HomeView } from "@/components/home/home-view";
+import { FAQ } from "@/components/home/faq";
+import { getNepalToday } from "@/lib/nepal-date";
 import {
   SITE_URL,
   SITE_NAME,
   DEFAULT_TITLE,
   DEFAULT_DESCRIPTION,
-  SEO_KEYWORDS,
   getFAQSchema,
+  getOgImage,
 } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -14,7 +17,6 @@ export const metadata: Metadata = {
     absolute: DEFAULT_TITLE,
   },
   description: DEFAULT_DESCRIPTION,
-  keywords: SEO_KEYWORDS,
   alternates: {
     canonical: `${SITE_URL}/`,
   },
@@ -24,20 +26,13 @@ export const metadata: Metadata = {
     description: DEFAULT_DESCRIPTION,
     url: `${SITE_URL}/`,
     siteName: SITE_NAME,
-    images: [
-      {
-        url: `${SITE_URL}/Logo/Dark/Logo.png`,
-        width: 1200,
-        height: 630,
-        alt: "Nepali Date - Nepali Package Date & Bikram Sambat Library",
-      },
-    ],
+    images: [getOgImage("/", "Nepali Date Library")],
   },
   twitter: {
     card: "summary_large_image",
     title: DEFAULT_TITLE,
     description: DEFAULT_DESCRIPTION,
-    images: [`${SITE_URL}/Logo/Dark/Logo.png`],
+    images: [getOgImage("/", "Nepali Date Library")],
   },
 };
 
@@ -55,7 +50,7 @@ const homeFAQs = [
   {
     question: "How do I convert Nepali Date (BS) to English Date (AD)?",
     answer:
-      "In NodeJS/TypeScript use NepaliDate.fromBS(year, month, day).toAD() or NepaliDate.toAD(). In Python use NepaliDate(year, month, day).to_ad(). In PHP use (new NepaliDate(year, month, day))->toAD(). You can also use the free online converter at /converter.",
+      "Call BStoAD(\"2081-06-29\"), which returns \"2024-10-15\". The function has the same name in Node.js, Python and PHP, and ADtoBS() converts the other way. On a NepaliDate object, use getEnglishDate() in Node.js and PHP or get_english_date() in Python. You can also use the free online converter at /converter.",
   },
   {
     question: "What date range is supported by the Nepali Date Library?",
@@ -74,7 +69,9 @@ const homeFAQs = [
   },
 ];
 
-export default function HomePage() {
+export default async function HomePage() {
+  // Render per request: a prerendered page would keep showing the build date as today.
+  await connection();
   const faqSchema = getFAQSchema(homeFAQs);
 
   return (
@@ -85,7 +82,7 @@ export default function HomePage() {
         suppressHydrationWarning
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
-      <HomeView />
+      <HomeView today={getNepalToday()} faq={<FAQ items={homeFAQs} />} />
     </>
   );
 }

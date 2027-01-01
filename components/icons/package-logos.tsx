@@ -49,8 +49,10 @@ export function PypiLogo({ className = "size-4" }: { className?: string }) {
 export function PackagistLogo({ className = "size-4" }: { className?: string }) {
   return (
     <img
-      src="/images/packagist-logo.png"
+      src="/images/packagist-logo-small.png"
       alt="Packagist"
+      width={100}
+      height={100}
       className={cn("inline-block shrink-0 object-contain aspect-square select-none", className)}
       loading="eager"
       decoding="async"

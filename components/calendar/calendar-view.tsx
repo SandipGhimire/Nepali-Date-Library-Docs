@@ -24,13 +24,13 @@ import {
   WEEK_DAYS,
   toDevanagariNumerals,
   padZero,
-  getTodayBS,
   getBSYearOptions,
   getBSMonthOptions,
   MIN_BS_YEAR,
   MAX_BS_YEAR,
   getFiscalYearDetails,
 } from "@/components/converter/converter-utils";
+import { adISO, adParts, formatAD, type NepalToday } from "@/lib/nepal-date";
 
 interface CalendarCell {
   year: number;
@@ -48,8 +48,8 @@ interface CalendarCell {
   adMonthShort: string | null;
 }
 
-export function CalendarView() {
-  const todayBS = useMemo(() => getTodayBS(), []);
+export function CalendarView({ today }: { today: NepalToday }) {
+  const todayBS = today.bs;
 
   // Current viewed month and year
   const [viewYear, setViewYear] = useState<number>(todayBS.year);
@@ -245,9 +245,9 @@ export function CalendarView() {
         isSunday,
         nepaliNumeral: toDevanagariNumerals(d),
         adDate,
-        adDay: adDate ? adDate.getDate() : null,
+        adDay: adDate ? adParts(adDate).day : null,
         adMonthShort: adDate
-          ? adDate.toLocaleDateString("en-US", { month: "short" })
+          ? formatAD(adDate, { month: "short" })
           : null,
       };
     };
@@ -357,13 +357,13 @@ export function CalendarView() {
         formattedBS: npDate.format("YYYY-MM-DD"),
         formattedBSDevanagari: `${weekDayInfo.np}, ${toDevanagariNumerals(selectedDate.day)} ${monthInfo.np} ${toDevanagariNumerals(selectedDate.year)}`,
         formattedBSEnglish: `${weekDayInfo.en}, ${selectedDate.day} ${monthInfo.en} ${selectedDate.year}`,
-        formattedAD: adDate.toLocaleDateString("en-US", {
+        formattedAD: formatAD(adDate, {
           weekday: "long",
           year: "numeric",
           month: "long",
           day: "numeric",
         }),
-        formattedADISO: adDate.toISOString().split("T")[0],
+        formattedADISO: adISO(adDate),
       };
     } catch {
       return null;
@@ -396,7 +396,7 @@ export function CalendarView() {
               </div>
               <p className="text-xs sm:text-sm text-fd-muted-foreground font-medium mt-0.5">
                 {monthStats.firstAD && monthStats.lastAD
-                  ? `${monthStats.firstAD.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })} – ${monthStats.lastAD.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })} AD`
+                  ? `${formatAD(monthStats.firstAD, { month: "short", day: "numeric", year: "numeric" })} – ${formatAD(monthStats.lastAD, { month: "short", day: "numeric", year: "numeric" })} AD`
                   : `Bikram Sambat Calendar`}
               </p>
             </div>
@@ -455,7 +455,7 @@ export function CalendarView() {
           <button
             type="button"
             onClick={handleJumpToday}
-            className="inline-flex items-center gap-1.5 h-9.5 px-3 rounded-xl border border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-xs sm:text-sm font-semibold transition-all hover:bg-emerald-500/20 hover:border-emerald-500/50 active:scale-95"
+            className="inline-flex items-center gap-1.5 h-9.5 px-3 rounded-xl border border-emerald-500/30 bg-emerald-500/10 text-emerald-800 dark:text-emerald-400 text-xs sm:text-sm font-semibold transition-all hover:bg-emerald-500/20 hover:border-emerald-500/50 active:scale-95"
             title="Jump to current Nepali date"
           >
             <RotateCcw className="size-3.5" />
@@ -481,14 +481,14 @@ export function CalendarView() {
                   className={cn(
                     "flex flex-col items-center justify-center py-2 px-1 rounded-xl transition-colors",
                     isWeekend
-                      ? "text-red-600 dark:text-red-400 bg-red-500/[0.08] dark:bg-red-500/[0.12] border border-red-500/20 font-bold"
+                      ? "text-red-700 dark:text-red-400 bg-red-500/[0.08] dark:bg-red-500/[0.12] border border-red-500/20 font-bold"
                       : "text-fd-muted-foreground bg-fd-secondary/30 font-medium"
                   )}
                 >
                   <span className="text-xs sm:text-sm font-bold font-mono">
                     {day.shortNp}
                   </span>
-                  <span className="text-[10px] sm:text-xs opacity-80 uppercase tracking-wider font-sans">
+                  <span className="text-[10px] sm:text-xs uppercase tracking-wider font-sans">
                     {day.shortEn}
                   </span>
                 </div>
@@ -522,8 +522,8 @@ export function CalendarView() {
                   }}
                   className={cn(
                     "group relative flex flex-col justify-between p-1.5 sm:p-2 min-h-[64px] sm:min-h-[80px] md:min-h-[88px] rounded-xl border text-left transition-all duration-150 select-none",
-                    // Month opacity
-                    !cell.isCurrentMonth && "opacity-35 hover:opacity-70 bg-fd-muted/10 border-transparent",
+                    // Days of the previous and next month: lighter weight, no border, still readable
+                    !cell.isCurrentMonth && "border-transparent hover:bg-fd-accent/40 [&_span]:font-normal [&_span]:text-fd-muted-foreground",
                     // Normal state (unselected, current month)
                     cell.isCurrentMonth &&
                       !isSelected &&
@@ -535,7 +535,7 @@ export function CalendarView() {
                       !isSelected &&
                       !cell.isToday &&
                       (cell.isSaturday || cell.isSunday) &&
-                      "bg-red-500/[0.04] dark:bg-red-500/[0.07] border-red-500/25 hover:border-red-500/40 text-red-600 dark:text-red-400",
+                      "bg-red-500/[0.04] dark:bg-red-500/[0.07] border-red-500/25 hover:border-red-500/40 text-red-700 dark:text-red-400",
                     // Today state (unselected) -> Highlighted by Green
                     cell.isToday &&
                       !isSelected &&
@@ -548,7 +548,7 @@ export function CalendarView() {
                     (cell.isSaturday || cell.isSunday) &&
                       isSelected &&
                       !cell.isToday &&
-                      "ring-2 ring-red-500 dark:ring-red-400 border-red-500 dark:border-red-400 bg-red-500/20 dark:bg-red-500/30 text-red-600 dark:text-red-400 shadow-sm z-10",
+                      "ring-2 ring-red-500 dark:ring-red-400 border-red-500 dark:border-red-400 bg-red-500/20 dark:bg-red-500/30 text-red-700 dark:text-red-400 shadow-sm z-10",
                     // Weekday state (SELECTED) -> Clean darker selection (no orange!)
                     !(cell.isSaturday || cell.isSunday) &&
                       isSelected &&
@@ -563,10 +563,10 @@ export function CalendarView() {
                       className={cn(
                         "text-[11px] sm:text-xs font-mono font-semibold transition-colors",
                         cell.isToday
-                          ? "text-emerald-700 dark:text-emerald-300 font-bold"
+                          ? "text-emerald-800 dark:text-emerald-300 font-bold"
                           : cell.isSaturday || cell.isSunday
-                            ? "text-red-600/85 dark:text-red-400/85"
-                            : "text-fd-muted-foreground/75"
+                            ? "text-red-700 dark:text-red-400"
+                            : "text-fd-muted-foreground"
                       )}
                     >
                       {cell.adDay !== null
@@ -583,9 +583,9 @@ export function CalendarView() {
                       className={cn(
                         "text-xl sm:text-2xl md:text-3xl font-bold font-mono tracking-tight leading-none text-center select-none",
                         cell.isToday
-                          ? "text-emerald-600 dark:text-emerald-400 font-black scale-105"
+                          ? "text-emerald-800 dark:text-emerald-400 font-black scale-105"
                           : cell.isSaturday || cell.isSunday
-                            ? "text-red-600 dark:text-red-400"
+                            ? "text-red-700 dark:text-red-400"
                             : "text-fd-foreground"
                       )}
                     >
@@ -606,7 +606,7 @@ export function CalendarView() {
                   Total Days: <strong>{monthStats.totalDays} दिन</strong>
                 </span>
               </span>
-              <span className="flex items-center gap-1.5 text-red-600 dark:text-red-400 font-medium">
+              <span className="flex items-center gap-1.5 text-red-700 dark:text-red-400 font-medium">
                 <span className="size-2 rounded-full bg-red-500" />
                 <span>
                   Saturdays: <strong>{monthStats.totalSaturdays} शनिबार</strong>
@@ -642,9 +642,9 @@ export function CalendarView() {
                       selectedInfo.npDate.getYear() === todayBS.year &&
                         selectedInfo.npDate.getMonth() === todayBS.month &&
                         selectedInfo.npDate.getDate() === todayBS.day
-                        ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400"
+                        ? "bg-emerald-500/15 text-emerald-800 dark:text-emerald-400"
                         : selectedInfo.weekDayInfo.index === 6 || selectedInfo.weekDayInfo.index === 0
-                          ? "bg-red-500/15 text-red-600 dark:text-red-400"
+                          ? "bg-red-500/15 text-red-700 dark:text-red-400"
                           : "bg-fd-secondary text-fd-foreground"
                     )}
                   >
@@ -664,9 +664,9 @@ export function CalendarView() {
                     selectedInfo.npDate.getYear() === todayBS.year &&
                       selectedInfo.npDate.getMonth() === todayBS.month &&
                       selectedInfo.npDate.getDate() === todayBS.day
-                      ? "text-emerald-600 dark:text-emerald-400"
+                      ? "text-emerald-800 dark:text-emerald-400"
                       : selectedInfo.weekDayInfo.index === 6 || selectedInfo.weekDayInfo.index === 0
-                        ? "text-red-600 dark:text-red-400"
+                        ? "text-red-700 dark:text-red-400"
                         : "text-fd-muted-foreground"
                   )}
                 >
@@ -749,7 +749,7 @@ export function CalendarView() {
                 <div className="flex items-center justify-between py-1 border-b border-fd-border/40">
                   <span>Fiscal Quarter:</span>
                   <span className="font-semibold text-fd-foreground">
-                    Quarter {selectedInfo.fiscal.quarter} ({selectedInfo.fiscal.quarterName})
+                    {selectedInfo.fiscal.quarterName}
                   </span>
                 </div>
 
@@ -766,9 +766,9 @@ export function CalendarView() {
                     className={cn(
                       "font-semibold",
                       selectedInfo.weekDayInfo.index === 6
-                        ? "text-red-600 dark:text-red-400"
+                        ? "text-red-700 dark:text-red-400"
                         : selectedInfo.weekDayInfo.index === 0
-                          ? "text-red-500/90 dark:text-red-400/90"
+                          ? "text-red-700 dark:text-red-400"
                           : "text-fd-muted-foreground"
                     )}
                   >

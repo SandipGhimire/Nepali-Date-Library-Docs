@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo, useEffect, useRef } from "react";
+import { useState, useMemo, useRef } from "react";
 import Link from "next/link";
 import { NepaliDate, NUMBER_NP, MONTH_NP } from "nepali-date-library";
 import {
@@ -9,12 +9,14 @@ import {
   Copy,
   RefreshCw,
 } from "lucide-react";
+import { CodeSample } from "@/components/code-sample";
+import { conversionSamples } from "@/lib/code-samples.mjs";
+import { adISO, formatAD, type NepalToday } from "@/lib/nepal-date";
 
 // Short Nepali weekday headers for clean 7 equal columns
 const WEEKDAYS = ["आ", "सोम", "मं", "बुध", "बिह", "शुक्र", "शनि"];
 
-export function HeroVisual() {
-  const [mounted, setMounted] = useState(false);
+export function HeroVisual({ today }: { today: NepalToday }) {
   const [codeTab, setCodeTab] = useState<"ts" | "python" | "php">("ts");
   const [copied, setCopied] = useState(false);
 
@@ -22,101 +24,36 @@ export function HeroVisual() {
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
   const containerRef = useRef<HTMLDivElement>(null);
 
-  // Today's date components
-  const today = useMemo(() => new NepaliDate(), []);
-  const initialYear = today.getYear();
-  const initialMonth = today.getMonth(); // 0-indexed
-  const initialDate = today.getDate();
+  const { year: initialYear, month: initialMonth, day: initialDate } = today.bs;
 
   // Selected day state (defaults to today's date)
   const [selectedDay, setSelectedDay] = useState<number>(initialDate);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   const toNp = (num: number | string) =>
     String(num).replace(/\d/g, (d) => NUMBER_NP[Number(d)] || d);
 
   // Compute date information based on selected day
   const dateInfo = useMemo(() => {
-    try {
-      const active = new NepaliDate(initialYear, initialMonth, selectedDay);
-      const y = active.getYear();
-      const m = active.getMonth();
-      const dt = active.getDate();
-      const totalDays = active.daysInMonth();
+    const active = new NepaliDate(initialYear, initialMonth, selectedDay);
+    const greg = active.getEnglishDate();
 
-      // First day of this month (0 = Sunday, 1 = Monday...)
-      const firstDay = new NepaliDate(y, m, 1).getDay();
-
-      const greg = active.getEnglishDate();
-      const gregFormatted = greg.toLocaleDateString("en-US", {
-        year: "numeric",
-        month: "short",
-        day: "numeric",
-      });
-      const gregIso = greg.toISOString().split("T")[0];
-
-      const days: { day: number; dayNp: string; isSelected: boolean }[] = [];
-      for (let i = 1; i <= totalDays; i++) {
-        days.push({
-          day: i,
-          dayNp: toNp(i),
-          isSelected: i === selectedDay,
-        });
-      }
-
-      return {
-        bsYear: y,
-        bsMonth: m,
-        bsDate: dt,
-        bsYearNp: toNp(y),
-        bsDateNp: toNp(dt),
-        monthNameNp: MONTH_NP[m] || "आश्विन",
-        gregFormatted,
-        gregIso,
-        firstDayOffset: firstDay,
-        days,
-      };
-    } catch {
-      return {
-        bsYear: 2083,
-        bsMonth: 6,
-        bsDate: selectedDay,
-        bsYearNp: "२०८३",
-        bsDateNp: toNp(selectedDay),
-        monthNameNp: "कार्तिक",
-        gregFormatted: "Nov 15, 2026",
-        gregIso: "2026-11-15",
-        firstDayOffset: 0,
-        days: Array.from({ length: 30 }, (_, i) => ({
-          day: i + 1,
-          dayNp: toNp(i + 1),
-          isSelected: i + 1 === selectedDay,
-        })),
-      };
-    }
+    return {
+      bsIso: active.format("YYYY-MM-DD"),
+      bsYearNp: toNp(initialYear),
+      bsDateNp: toNp(selectedDay),
+      monthNameNp: MONTH_NP[initialMonth],
+      gregFormatted: formatAD(greg, { year: "numeric", month: "short", day: "numeric" }),
+      gregIso: adISO(greg),
+      firstDayOffset: new NepaliDate(initialYear, initialMonth, 1).getDay(),
+      days: Array.from({ length: active.daysInMonth() }, (_, i) => ({
+        day: i + 1,
+        dayNp: toNp(i + 1),
+        isSelected: i + 1 === selectedDay,
+      })),
+    };
   }, [initialYear, initialMonth, selectedDay]);
 
-  const snippets = {
-    ts: `import { NepaliDate } from 'nepali-date-library';
-
-const date = new NepaliDate(${dateInfo.bsYear}, ${dateInfo.bsMonth + 1}, ${dateInfo.bsDate});
-console.log(date.toAD());
-// ${dateInfo.gregIso}`,
-    python: `from nepali_date_library import NepaliDate
-
-date = NepaliDate(${dateInfo.bsYear}, ${dateInfo.bsMonth + 1}, ${dateInfo.bsDate})
-print(date.to_ad())
-# ${dateInfo.gregIso}`,
-    php: `<?php
-use NepaliDateLibrary\\NepaliDate;
-
-$date = new NepaliDate(${dateInfo.bsYear}, ${dateInfo.bsMonth + 1}, ${dateInfo.bsDate});
-echo $date->toAD();
-// ${dateInfo.gregIso}`,
-  };
+  const snippets = conversionSamples(dateInfo.bsIso, dateInfo.gregIso);
 
   const handleCopy = () => {
     navigator.clipboard.writeText(snippets[codeTab]);
@@ -221,7 +158,7 @@ echo $date->toAD();
             <button
               type="button"
               onClick={() => setSelectedDay(initialDate)}
-              className="inline-flex items-center gap-1 rounded-lg border border-[#E1804B]/40 bg-[#E1804B]/10 hover:bg-[#E1804B]/20 text-[#E1804B] px-2.5 py-1 text-[11px] font-semibold transition-all active:scale-95"
+              className="inline-flex items-center gap-1 rounded-lg border border-[#E1804B]/40 bg-[#E1804B]/10 hover:bg-[#E1804B]/20 text-fd-primary px-2.5 py-1 text-[11px] font-semibold transition-all active:scale-95"
               title="Reset to today's date"
             >
               Today
@@ -233,7 +170,7 @@ echo $date->toAD();
             {/* Left Box: Bikram Sambat */}
             <div className="flex flex-col text-left pl-1">
               <span className="font-bold text-fd-foreground text-[13px] leading-tight">
-                {mounted ? `${dateInfo.bsYearNp} ${dateInfo.monthNameNp} ${dateInfo.bsDateNp}` : "२०८३ आश्विन २९"}
+                {`${dateInfo.bsYearNp} ${dateInfo.monthNameNp} ${dateInfo.bsDateNp}`}
               </span>
               <span className="text-[10px] font-medium text-fd-muted-foreground">
                 (Bikram Sambat)
@@ -241,14 +178,14 @@ echo $date->toAD();
             </div>
 
             {/* Exchange Button */}
-            <div className="flex h-6.5 w-6.5 shrink-0 items-center justify-center rounded-full bg-[#E1804B] text-white shadow-sm shadow-[#E1804B]/40">
+            <div className="flex h-6.5 w-6.5 shrink-0 items-center justify-center rounded-full bg-fd-primary text-fd-primary-foreground shadow-sm shadow-[#E1804B]/40">
               <ArrowLeftRight className="h-3.5 w-3.5 stroke-[2.2]" />
             </div>
 
             {/* Right Box: Gregorian */}
             <div className="flex flex-col text-right pr-1">
               <span className="font-bold text-fd-foreground text-[13px] leading-tight">
-                {mounted ? dateInfo.gregFormatted : "Oct 15, 2026"}
+                {dateInfo.gregFormatted}
               </span>
               <span className="text-[10px] font-medium text-fd-muted-foreground">
                 (Gregorian)
@@ -260,7 +197,7 @@ echo $date->toAD();
           <div className="mt-4 pb-1">
             {/* Month & Year Title */}
             <div className="text-left font-bold text-fd-foreground text-[14px]">
-              {mounted ? `${dateInfo.monthNameNp} ${dateInfo.bsYearNp}` : "आश्विन २०८३"}
+              {`${dateInfo.monthNameNp} ${dateInfo.bsYearNp}`}
             </div>
 
             {/* Weekdays Row: Equal 7 Columns */}
@@ -287,8 +224,8 @@ echo $date->toAD();
                     onClick={() => setSelectedDay(d.day)}
                     className={`flex h-6 w-6 items-center justify-center rounded-full transition-all duration-150 ${
                       d.isSelected
-                        ? "bg-[#E1804B] font-bold text-white shadow-md shadow-[#E1804B]/50 ring-2 ring-white dark:ring-[#1C1C19] scale-110"
-                        : "text-fd-muted-foreground hover:bg-[#E1804B]/15 hover:text-[#E1804B] hover:font-bold"
+                        ? "bg-fd-primary font-bold text-fd-primary-foreground shadow-md shadow-[#E1804B]/50 ring-2 ring-white dark:ring-[#1C1C19] scale-110"
+                        : "text-fd-muted-foreground hover:bg-[#E1804B]/15 hover:text-fd-primary hover:font-bold"
                     }`}
                   >
                     {d.dayNp}
@@ -307,7 +244,7 @@ echo $date->toAD();
           style={{ transform: "translateZ(46px)" }}
           className="absolute left-[360px] sm:left-[395px] top-[156px] sm:top-[164px] flex items-center gap-2 rounded-xl border border-[#E1804B]/40 bg-white/95 dark:bg-[#20201D]/95 px-3 py-1.5 shadow-lg shadow-[#E1804B]/15 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-[#E1804B] cursor-pointer"
         >
-          <div className="flex h-5 w-5 items-center justify-center rounded-md bg-[#E1804B]/15 text-[#E1804B]">
+          <div className="flex h-5 w-5 items-center justify-center rounded-md bg-[#E1804B]/15 text-fd-primary">
             <RefreshCw className="h-3 w-3 stroke-[2.4]" />
           </div>
           <span className="font-bold text-fd-foreground text-[11.5px] tracking-tight">Convert</span>
@@ -349,66 +286,7 @@ echo $date->toAD();
 
           {/* Syntax Highlighted Code without Scrollbars */}
           <div className="mt-2 font-mono text-[9.5px] sm:text-[10px] leading-[1.55] text-zinc-300 overflow-hidden text-left">
-            {codeTab === "ts" && (
-              <pre className="m-0 p-0 overflow-hidden">
-                <code>
-                  <span className="text-[#C470D7]">import</span> {"{ "}
-                  <span className="text-[#E1804B] font-semibold">NepaliDate</span>
-                  {" } "}
-                  <span className="text-[#C470D7]">from</span>{" "}
-                  <span className="text-[#55B987]">'nepali-date-library'</span>;{"\n\n"}
-                  <span className="text-[#C470D7]">const</span>{" "}
-                  <span className="text-[#6CB6FF]">date</span> ={" "}
-                  <span className="text-[#C470D7]">new</span>{" "}
-                  <span className="text-[#E1804B] font-semibold">NepaliDate</span>(
-                  <span className="text-[#E8B65B]">{dateInfo.bsYear}</span>,{" "}
-                  <span className="text-[#E8B65B]">{dateInfo.bsMonth + 1}</span>,{" "}
-                  <span className="text-[#E8B65B]">{dateInfo.bsDate}</span>
-                  );{"\n"}
-                  console.<span className="text-[#6CB6FF]">log</span>(date.
-                  <span className="text-[#6CB6FF]">toAD</span>());{"\n"}
-                  <span className="text-[#77746E]">// {dateInfo.gregIso}</span>
-                </code>
-              </pre>
-            )}
-
-            {codeTab === "python" && (
-              <pre className="m-0 p-0 overflow-hidden">
-                <code>
-                  <span className="text-[#C470D7]">from</span> nepali_date_library{" "}
-                  <span className="text-[#C470D7]">import</span>{" "}
-                  <span className="text-[#E1804B] font-semibold">NepaliDate</span>
-                  {"\n\n"}
-                  <span className="text-[#6CB6FF]">date</span> ={" "}
-                  <span className="text-[#E1804B] font-semibold">NepaliDate</span>(
-                  <span className="text-[#E8B65B]">{dateInfo.bsYear}</span>,{" "}
-                  <span className="text-[#E8B65B]">{dateInfo.bsMonth + 1}</span>,{" "}
-                  <span className="text-[#E8B65B]">{dateInfo.bsDate}</span>
-                  ){"\n"}
-                  print(date.<span className="text-[#6CB6FF]">to_ad</span>()){"\n"}
-                  <span className="text-[#77746E]"># {dateInfo.gregIso}</span>
-                </code>
-              </pre>
-            )}
-
-            {codeTab === "php" && (
-              <pre className="m-0 p-0 overflow-hidden">
-                <code>
-                  <span className="text-[#C470D7]">&lt;?php</span>{"\n"}
-                  <span className="text-[#C470D7]">use</span> NepaliDateLibrary\NepaliDate;
-                  {"\n\n"}
-                  <span className="text-[#6CB6FF]">$date</span> ={" "}
-                  <span className="text-[#C470D7]">new</span>{" "}
-                  <span className="text-[#E1804B] font-semibold">NepaliDate</span>(
-                  <span className="text-[#E8B65B]">{dateInfo.bsYear}</span>,{" "}
-                  <span className="text-[#E8B65B]">{dateInfo.bsMonth + 1}</span>,{" "}
-                  <span className="text-[#E8B65B]">{dateInfo.bsDate}</span>
-                  );{"\n"}
-                  echo $date-&gt;<span className="text-[#6CB6FF]">toAD</span>();{"\n"}
-                  <span className="text-[#77746E]">// {dateInfo.gregIso}</span>
-                </code>
-              </pre>
-            )}
+            <CodeSample code={snippets[codeTab]} language={codeTab} />
           </div>
 
           {/* Language Selector Pills */}

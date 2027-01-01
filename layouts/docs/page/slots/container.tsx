@@ -9,6 +9,7 @@ export function Container(props: ComponentProps<"article">) {
 
   return (
     <article
+      role="main"
       id="nd-page"
       data-full={full}
       {...props}

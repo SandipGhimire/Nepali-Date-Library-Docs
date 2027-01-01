@@ -27,21 +27,20 @@ import {
   getADMonthOptions,
   getADDayOptions,
 } from "./converter-utils";
+import { adParts, fromADParts, type NepalToday } from "@/lib/nepal-date";
 
-export function ConvertTab() {
+export function ConvertTab({ today }: { today: NepalToday }) {
   const [mode, setMode] = useState<"BS_TO_AD" | "AD_TO_BS">("BS_TO_AD");
 
   // BS state (defaults to today)
-  const todayBS = useMemo(() => getTodayBS(), []);
-  const [bsYear, setBsYear] = useState<number>(todayBS.year);
-  const [bsMonth, setBsMonth] = useState<number>(todayBS.month);
-  const [bsDay, setBsDay] = useState<number>(todayBS.day);
+  const [bsYear, setBsYear] = useState<number>(today.bs.year);
+  const [bsMonth, setBsMonth] = useState<number>(today.bs.month);
+  const [bsDay, setBsDay] = useState<number>(today.bs.day);
 
   // AD state (defaults to today)
-  const todayAD = useMemo(() => getTodayAD(), []);
-  const [adYear, setAdYear] = useState<number>(todayAD.year);
-  const [adMonth, setAdMonth] = useState<number>(todayAD.month);
-  const [adDay, setAdDay] = useState<number>(todayAD.day);
+  const [adYear, setAdYear] = useState<number>(today.ad.year);
+  const [adMonth, setAdMonth] = useState<number>(today.ad.month);
+  const [adDay, setAdDay] = useState<number>(today.ad.day);
 
   // Copy state
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
@@ -103,9 +102,7 @@ export function ConvertTab() {
         const bsDevanagari = `${toDevanagariNumerals(bsYear)} ${monthInfo.np} ${toDevanagariNumerals(validBsDay)}, ${dayOfWeek.np}`;
         const bsEnglish = `${validBsDay} ${monthInfo.en} ${bsYear}, ${dayOfWeek.en}`;
 
-        const adYearVal = adDate.getFullYear();
-        const adMonthVal = adDate.getMonth();
-        const adDayVal = adDate.getDate();
+        const { year: adYearVal, month: adMonthVal, day: adDayVal } = adParts(adDate);
         const adFormatted = `${adYearVal}-${padZero(adMonthVal + 1)}-${padZero(adDayVal)}`;
         const adFull = `${dayOfWeek.en}, ${GREGORIAN_MONTHS[adMonthVal]} ${adDayVal}, ${adYearVal}`;
 
@@ -118,7 +115,7 @@ export function ConvertTab() {
               dayOfWeek,
               fiscalYear: fy.fiscalYear,
               fiscalYearNp: fy.fiscalYearNp,
-              quarter: fy.quarterName,
+              quarter: `Q${fy.quarter} of 4`,
               isLeapYear: bsDate.isLeapYear(),
               monthDays: maxBSDays,
             },
@@ -127,8 +124,7 @@ export function ConvertTab() {
         };
       } else {
         // AD to BS
-        const jsDate = new Date(adYear, adMonth, validAdDay);
-        const bsDate = new NepaliDate(jsDate);
+        const bsDate = fromADParts(adYear, adMonth, validAdDay);
         const fy = getFiscalYearDetails(bsDate);
         const dayOfWeek = WEEK_DAYS[bsDate.getDay()];
         const monthInfo = NEPALI_MONTHS[bsDate.getMonth()];
@@ -149,7 +145,7 @@ export function ConvertTab() {
               dayOfWeek,
               fiscalYear: fy.fiscalYear,
               fiscalYearNp: fy.fiscalYearNp,
-              quarter: fy.quarterName,
+              quarter: `Q${fy.quarter} of 4`,
               isLeapYear: bsDate.isLeapYear(),
               monthDays: getDaysInBSMonth(bsYearVal, bsMonthVal),
             },
@@ -214,6 +210,7 @@ export function ConvertTab() {
           <button
             type="button"
             onClick={handleSwapMode}
+            data-umami-event="swap-direction"
             className="inline-flex items-center gap-1.5 rounded-xl border border-fd-border bg-fd-card px-3.5 py-2 text-xs font-semibold text-fd-foreground shadow-xs transition-all hover:bg-fd-accent hover:border-fd-primary/50 active:scale-95"
             title="Swap conversion direction"
           >
@@ -242,9 +239,9 @@ export function ConvertTab() {
                 IN
               </div>
               <div>
-                <h3 className="text-sm font-bold text-fd-foreground">
+                <h2 className="text-sm font-bold text-fd-foreground">
                   {mode === "BS_TO_AD" ? "Nepali Date (Bikram Sambat)" : "English Date (Gregorian)"}
-                </h3>
+                </h2>
                 <p className="text-[11px] text-fd-muted-foreground">Select year, month, and day</p>
               </div>
             </div>
@@ -365,18 +362,18 @@ export function ConvertTab() {
         <div className="lg:col-span-6 rounded-2xl sm:rounded-3xl border border-fd-border/80 bg-fd-card p-5 sm:p-7 shadow-xs">
           <div className="flex items-center justify-between pb-4 border-b border-fd-border/60">
             <div className="flex items-center gap-2.5">
-              <div className="flex size-8 items-center justify-center rounded-lg bg-[#E1804B]/15 text-[#E1804B] font-bold text-xs">
+              <div className="flex size-8 items-center justify-center rounded-lg bg-[#E1804B]/15 text-fd-primary font-bold text-xs">
                 OUT
               </div>
               <div>
-                <h3 className="text-sm font-bold text-fd-foreground">
+                <h2 className="text-sm font-bold text-fd-foreground">
                   {mode === "BS_TO_AD" ? "Converted English Date (Gregorian)" : "Converted Nepali Date (Bikram Sambat)"}
-                </h3>
+                </h2>
                 <p className="text-[11px] text-fd-muted-foreground">Standardized conversion result</p>
               </div>
             </div>
 
-            <span className="text-xs font-mono font-bold text-[#E1804B] bg-[#E1804B]/10 px-2.5 py-1 rounded-md">
+            <span className="text-xs font-mono font-bold text-fd-primary bg-[#E1804B]/10 px-2.5 py-1 rounded-md">
               {mode === "BS_TO_AD" ? "AD Result" : "BS Result"}
             </span>
           </div>
@@ -404,7 +401,7 @@ export function ConvertTab() {
                     {copiedKey === "iso" ? (
                       <>
                         <Check className="size-3.5 text-emerald-500" />
-                        <span className="text-emerald-500 text-[11px]">Copied</span>
+                        <span className="text-emerald-800 dark:text-emerald-400 text-[11px]">Copied</span>
                       </>
                     ) : (
                       <>
@@ -473,7 +470,7 @@ export function ConvertTab() {
                     Nepali Quarter
                   </span>
                   <span className="font-semibold text-fd-foreground mt-0.5 block truncate">
-                    {result.meta.quarter.split(" ")[0]} ({result.meta.quarter.split(" ")[2]})
+                    {result.meta.quarter}
                   </span>
                   <span className="text-[11px] text-fd-muted-foreground block">
                     {result.meta.monthDays} Days in Month

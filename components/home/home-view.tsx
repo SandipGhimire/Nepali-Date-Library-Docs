@@ -22,6 +22,9 @@ import {
 import { GithubStarButton } from "@/components/github-star";
 import { WovenBackground } from "@/components/home/woven-background";
 import { HeroVisual } from "@/components/home/hero-visual";
+import { CodeSample } from "@/components/code-sample";
+import { TOUR_SAMPLES } from "@/lib/code-samples.mjs";
+import type { NepalToday } from "@/lib/nepal-date";
 import { Footer } from "@/components/home/footer";
 import { AdSenseBanner } from "@/components/ads/adsense-banner";
 
@@ -117,7 +120,7 @@ const features = [
 
 const languages = [
   { name: "TypeScript", color: "border-sky-500/30 text-sky-600 dark:text-sky-400 bg-sky-500/5" },
-  { name: "Node.js", color: "border-emerald-500/30 text-emerald-600 dark:text-emerald-400 bg-emerald-500/5" },
+  { name: "Node.js", color: "border-emerald-500/30 text-emerald-800 dark:text-emerald-400 bg-emerald-500/5" },
   { name: "Python", color: "border-yellow-500/30 text-yellow-600 dark:text-yellow-400 bg-yellow-500/5" },
   { name: "PHP", color: "border-indigo-500/30 text-indigo-600 dark:text-indigo-400 bg-indigo-500/5" },
   { name: "Browser", color: "border-amber-500/30 text-amber-600 dark:text-amber-400 bg-amber-500/5" },
@@ -131,70 +134,9 @@ const stats = [
 ];
 
 const codeExamples = {
-  ts: {
-    filename: "index.ts",
-    language: "NodeJS / TypeScript",
-    code: `import { NepaliDate } from "nepali-date-library";
-
-// 1. Current Nepali Date
-const date = new NepaliDate();
-console.log(date.format("YYYY-MM-DD")); // e.g. 2081-06-29
-
-// 2. Conversion from Gregorian (AD)
-const bsDate = NepaliDate.fromAD(new Date("2024-10-15"));
-console.log(bsDate.format("DD MMMM YYYY")); // 29 Ashwin 2081
-
-// 3. Date Arithmetic & Manipulation
-bsDate.addDays(30);
-console.log("Future date:", bsDate.format("YYYY-MM-DD"));
-
-// 4. Fiscal Year Calculation
-const fiscalYear = bsDate.getFiscalYear();
-console.log("Fiscal Year:", fiscalYear); // 2081/82`,
-  },
-  python: {
-    filename: "app.py",
-    language: "Python",
-    code: `from nepali_date_library import NepaliDate
-from datetime import date
-
-# 1. Current Nepali Date
-today = NepaliDate()
-print(today.format("YYYY-MM-DD")) # e.g. 2081-06-29
-
-# 2. Conversion from Gregorian (AD)
-bs_date = NepaliDate.from_ad(date(2024, 10, 15))
-print(bs_date.format("DD MMMM YYYY")) # 29 Ashwin 2081
-
-# 3. Date Arithmetic & Manipulation
-bs_date.add_days(30)
-print("Future date:", bs_date.format("YYYY-MM-DD"))
-
-# 4. Fiscal Year Calculation
-print("Fiscal Year:", bs_date.get_fiscal_year()) # 2081/82`,
-  },
-  php: {
-    filename: "index.php",
-    language: "PHP",
-    code: `<?php
-use NepaliDateLibrary\\NepaliDate;
-use DateTime;
-
-// 1. Current Nepali Date
-$today = new NepaliDate();
-echo $today->format("YYYY-MM-DD"); // e.g. 2081-06-29
-
-// 2. Conversion from Gregorian (AD)
-$bsDate = NepaliDate::fromAD(new DateTime("2024-10-15"));
-echo $bsDate->format("DD MMMM YYYY"); // 29 Ashwin 2081
-
-// 3. Date Arithmetic & Manipulation
-$bsDate->addDays(30);
-echo "Future date: " . $bsDate->format("YYYY-MM-DD");
-
-// 4. Fiscal Year Calculation
-echo "Fiscal Year: " . $bsDate->getFiscalYear(); // 2081/82`,
-  },
+  ts: { filename: "index.ts", language: "NodeJS / TypeScript", code: TOUR_SAMPLES.ts },
+  python: { filename: "app.py", language: "Python", code: TOUR_SAMPLES.python },
+  php: { filename: "index.php", language: "PHP", code: TOUR_SAMPLES.php },
 };
 
 const installOptions = {
@@ -225,7 +167,7 @@ const installOptions = {
   },
 };
 
-export function HomeView() {
+export function HomeView({ today, faq }: { today: NepalToday; faq: React.ReactNode }) {
   const [copied, setCopied] = useState(false);
   const [codeCopied, setCodeCopied] = useState(false);
   const [activeTab, setActiveTab] = useState<"ts" | "python" | "php">("ts");
@@ -288,7 +230,7 @@ export function HomeView() {
             {/* Action CTAs */}
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <Link
-                href="/docs"
+                href="/docs/origination"
                 className="inline-flex items-center justify-center gap-2 rounded-xl bg-fd-primary px-5 py-3 text-sm font-semibold text-fd-primary-foreground shadow-md shadow-fd-primary/15 transition-all hover:bg-fd-primary/90 hover:scale-[1.01] active:scale-[0.98]"
               >
                 <span>Get Started</span>
@@ -340,12 +282,14 @@ export function HomeView() {
                 </div>
                 <button
                   onClick={handleCopy}
+                  data-umami-event="copy-install"
+                  data-umami-event-manager={pmTab}
                   className="inline-flex items-center gap-1.5 rounded-md border border-fd-border/60 bg-fd-background/80 px-2.5 py-1 text-xs font-medium text-fd-muted-foreground transition-all hover:text-fd-foreground hover:bg-fd-accent"
                 >
                   {copied ? (
                     <>
                       <Check className="h-3.5 w-3.5 text-emerald-500" />
-                      <span className="text-emerald-500">Copied</span>
+                      <span className="text-emerald-800 dark:text-emerald-400">Copied</span>
                     </>
                   ) : (
                     <>
@@ -380,7 +324,7 @@ export function HomeView() {
 
           {/* Right Column: Visual Showcase (100% Live 3D TSX Component) */}
           <div className="hidden md:flex w-full md:w-[52%] lg:w-[55%] items-center justify-end relative self-stretch overflow-visible">
-            <HeroVisual />
+            <HeroVisual today={today} />
           </div>
         </div>
       </section>
@@ -456,138 +400,7 @@ export function HomeView() {
 
           {/* Syntax Highlighted Code Viewer */}
           <div className="p-5 font-mono text-xs sm:text-[13px] leading-[1.7] overflow-x-auto text-zinc-300 text-left">
-            {activeTab === "ts" && (
-              <pre className="m-0 p-0">
-                <code>
-                  <span className="text-[#C470D7]">import</span> {"{ "}
-                  <span className="text-[#E1804B] font-semibold">NepaliDate</span>
-                  {" } "}
-                  <span className="text-[#C470D7]">from</span>{" "}
-                  <span className="text-[#55B987]">"nepali-date-library"</span>;{"\n\n"}
-                  <span className="text-[#77746E] italic">// 1. Current Nepali Date</span>
-                  {"\n"}
-                  <span className="text-[#C470D7]">const</span> <span className="text-[#6CB6FF]">date</span> ={" "}
-                  <span className="text-[#C470D7]">new</span>{" "}
-                  <span className="text-[#E1804B] font-semibold">NepaliDate</span>();{"\n"}
-                  console.<span className="text-[#6CB6FF]">log</span>(date.
-                  <span className="text-[#6CB6FF]">format</span>(<span className="text-[#55B987]">"YYYY-MM-DD"</span>));{" "}
-                  <span className="text-[#77746E] italic">// e.g. 2081-06-29</span>
-                  {"\n\n"}
-                  <span className="text-[#77746E] italic">// 2. Conversion from Gregorian (AD)</span>
-                  {"\n"}
-                  <span className="text-[#C470D7]">const</span> <span className="text-[#6CB6FF]">bsDate</span> ={" "}
-                  <span className="text-[#E1804B] font-semibold">NepaliDate</span>.
-                  <span className="text-[#6CB6FF]">fromAD</span>(<span className="text-[#C470D7]">new</span>{" "}
-                  <span className="text-[#E1804B] font-semibold">Date</span>(
-                  <span className="text-[#55B987]">"2024-10-15"</span>));{"\n"}
-                  console.<span className="text-[#6CB6FF]">log</span>(bsDate.
-                  <span className="text-[#6CB6FF]">format</span>(<span className="text-[#55B987]">"DD MMMM YYYY"</span>
-                  )); <span className="text-[#77746E] italic">// 29 Ashwin 2081</span>
-                  {"\n\n"}
-                  <span className="text-[#77746E] italic">// 3. Date Arithmetic & Manipulation</span>
-                  {"\n"}
-                  bsDate.<span className="text-[#6CB6FF]">addDays</span>(<span className="text-[#E8B65B]">30</span>);
-                  {"\n"}
-                  console.<span className="text-[#6CB6FF]">log</span>(
-                  <span className="text-[#55B987]">"Future date:"</span>, bsDate.
-                  <span className="text-[#6CB6FF]">format</span>(<span className="text-[#55B987]">"YYYY-MM-DD"</span>));
-                  {"\n\n"}
-                  <span className="text-[#77746E] italic">// 4. Fiscal Year Calculation</span>
-                  {"\n"}
-                  <span className="text-[#C470D7]">const</span> <span className="text-[#6CB6FF]">fiscalYear</span> =
-                  bsDate.<span className="text-[#6CB6FF]">getFiscalYear</span>();{"\n"}
-                  console.<span className="text-[#6CB6FF]">log</span>(
-                  <span className="text-[#55B987]">"Fiscal Year:"</span>, fiscalYear);{" "}
-                  <span className="text-[#77746E] italic">// 2081/82</span>
-                </code>
-              </pre>
-            )}
-
-            {activeTab === "python" && (
-              <pre className="m-0 p-0">
-                <code>
-                  <span className="text-[#C470D7]">from</span> nepali_date_library{" "}
-                  <span className="text-[#C470D7]">import</span>{" "}
-                  <span className="text-[#E1804B] font-semibold">NepaliDate</span>
-                  {"\n"}
-                  <span className="text-[#C470D7]">from</span> datetime <span className="text-[#C470D7]">import</span>{" "}
-                  <span className="text-[#E1804B] font-semibold">date</span>
-                  {"\n\n"}
-                  <span className="text-[#77746E] italic"># 1. Current Nepali Date</span>
-                  {"\n"}
-                  <span className="text-[#6CB6FF]">today</span> ={" "}
-                  <span className="text-[#E1804B] font-semibold">NepaliDate</span>(){"\n"}
-                  <span className="text-[#6CB6FF]">print</span>(today.<span className="text-[#6CB6FF]">format</span>(
-                  <span className="text-[#55B987]">"YYYY-MM-DD"</span>)){" "}
-                  <span className="text-[#77746E] italic"># e.g. 2081-06-29</span>
-                  {"\n\n"}
-                  <span className="text-[#77746E] italic"># 2. Conversion from Gregorian (AD)</span>
-                  {"\n"}
-                  <span className="text-[#6CB6FF]">bs_date</span> ={" "}
-                  <span className="text-[#E1804B] font-semibold">NepaliDate</span>.
-                  <span className="text-[#6CB6FF]">from_ad</span>(date(<span className="text-[#E8B65B]">2024</span>,{" "}
-                  <span className="text-[#E8B65B]">10</span>, <span className="text-[#E8B65B]">15</span>)){"\n"}
-                  <span className="text-[#6CB6FF]">print</span>(bs_date.<span className="text-[#6CB6FF]">format</span>(
-                  <span className="text-[#55B987]">"DD MMMM YYYY"</span>)){" "}
-                  <span className="text-[#77746E] italic"># 29 Ashwin 2081</span>
-                  {"\n\n"}
-                  <span className="text-[#77746E] italic"># 3. Date Arithmetic & Manipulation</span>
-                  {"\n"}
-                  bs_date.<span className="text-[#6CB6FF]">add_days</span>(<span className="text-[#E8B65B]">30</span>)
-                  {"\n"}
-                  <span className="text-[#6CB6FF]">print</span>(<span className="text-[#55B987]">"Future date:"</span>,
-                  bs_date.<span className="text-[#6CB6FF]">format</span>(
-                  <span className="text-[#55B987]">"YYYY-MM-DD"</span>)){"\n\n"}
-                  <span className="text-[#77746E] italic"># 4. Fiscal Year Calculation</span>
-                  {"\n"}
-                  <span className="text-[#6CB6FF]">print</span>(<span className="text-[#55B987]">"Fiscal Year:"</span>,
-                  bs_date.<span className="text-[#6CB6FF]">get_fiscal_year</span>()){" "}
-                  <span className="text-[#77746E] italic"># 2081/82</span>
-                </code>
-              </pre>
-            )}
-
-            {activeTab === "php" && (
-              <pre className="m-0 p-0">
-                <code>
-                  <span className="text-[#C470D7]">&lt;?php</span>
-                  {"\n"}
-                  <span className="text-[#C470D7]">use</span> NepaliDateLibrary\
-                  <span className="text-[#E1804B] font-semibold">NepaliDate</span>;{"\n\n"}
-                  <span className="text-[#77746E] italic">// 1. Current Nepali Date</span>
-                  {"\n"}
-                  <span className="text-[#6CB6FF]">$date</span> = <span className="text-[#C470D7]">new</span>{" "}
-                  <span className="text-[#E1804B] font-semibold">NepaliDate</span>();{"\n"}
-                  <span className="text-[#C470D7]">echo</span> $date-&gt;<span className="text-[#6CB6FF]">format</span>(
-                  <span className="text-[#55B987]">"YYYY-MM-DD"</span>) . PHP_EOL;{" "}
-                  <span className="text-[#77746E] italic">// e.g. 2081-06-29</span>
-                  {"\n\n"}
-                  <span className="text-[#77746E] italic">// 2. Conversion from Gregorian (AD)</span>
-                  {"\n"}
-                  <span className="text-[#6CB6FF]">$bsDate</span> ={" "}
-                  <span className="text-[#E1804B] font-semibold">NepaliDate</span>::
-                  <span className="text-[#6CB6FF]">fromAD</span>(<span className="text-[#C470D7]">new</span>{" "}
-                  <span className="text-[#E1804B] font-semibold">DateTime</span>(
-                  <span className="text-[#55B987]">"2024-10-15"</span>));{"\n"}
-                  <span className="text-[#C470D7]">echo</span> $bsDate-&gt;
-                  <span className="text-[#6CB6FF]">format</span>(<span className="text-[#55B987]">"DD MMMM YYYY"</span>)
-                  . PHP_EOL; <span className="text-[#77746E] italic">// 29 Ashwin 2081</span>
-                  {"\n\n"}
-                  <span className="text-[#77746E] italic">// 3. Date Arithmetic & Manipulation</span>
-                  {"\n"}
-                  $bsDate-&gt;<span className="text-[#6CB6FF]">addDays</span>(<span className="text-[#E8B65B]">30</span>
-                  );{"\n"}
-                  <span className="text-[#C470D7]">echo</span> <span className="text-[#55B987]">"Future date: "</span> .
-                  $bsDate-&gt;<span className="text-[#6CB6FF]">format</span>(
-                  <span className="text-[#55B987]">"YYYY-MM-DD"</span>);{"\n\n"}
-                  <span className="text-[#77746E] italic">// 4. Fiscal Year Calculation</span>
-                  {"\n"}
-                  <span className="text-[#C470D7]">echo</span> <span className="text-[#55B987]">"Fiscal Year: "</span> .
-                  $bsDate-&gt;<span className="text-[#6CB6FF]">getFiscalYear</span>();{" "}
-                  <span className="text-[#77746E] italic">// 2081/82</span>
-                </code>
-              </pre>
-            )}
+            <CodeSample code={codeExamples[activeTab].code} language={activeTab} />
           </div>
         </div>
       </section>
@@ -717,6 +530,8 @@ export function HomeView() {
           </div>
         </div>
       </section>
+
+      {faq}
 
       {/* Sponsor / Ad Banner Section */}
       <section className="mx-auto w-full max-w-4xl px-6 py-4">

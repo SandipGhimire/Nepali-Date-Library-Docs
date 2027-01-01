@@ -2,6 +2,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
+import { TOUR_SAMPLES } from "../lib/code-samples.mjs";
+import { getLastCommitDate } from "./git-dates.mjs";
 
 const require = createRequire(import.meta.url);
 const __filename = fileURLToPath(import.meta.url);
@@ -9,6 +11,8 @@ const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.resolve(__dirname, "..");
 const CONTENT_DOCS_DIR = path.join(ROOT_DIR, "content", "docs");
 const PUBLIC_DIR = path.join(ROOT_DIR, "public");
+
+const lastCommitDate = getLastCommitDate(ROOT_DIR);
 
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || "https://nepali-pkg.date";
@@ -70,53 +74,6 @@ function fileToUrl(relativePath) {
   return `/docs/${url}`;
 }
 
-/**
- * Calculates priority based on URL depth and importance
- */
-function getPriority(url) {
-  if (url === "/" || url === "/converter" || url === "/calendar") return "1.0";
-  if (
-    url === "/docs/origination" ||
-    url === "/docs/overview" ||
-    url === "/docs/installation" ||
-    url === "/docs/examples" ||
-    url === "/docs"
-  ) {
-    return "0.9";
-  }
-  if (
-    url === "/docs/nodejs" ||
-    url === "/docs/python" ||
-    url === "/docs/php" ||
-    url.endsWith("/quick-start") ||
-    url.endsWith("/installation")
-  ) {
-    return "0.85";
-  }
-  if (
-    url.endsWith("/date-converter") ||
-    url.endsWith("/fiscal-year") ||
-    url.endsWith("/class") ||
-    url.endsWith("/static") ||
-    url.endsWith("/methods") ||
-    url.endsWith("/constants")
-  ) {
-    return "0.8";
-  }
-  return "0.7";
-}
-
-/**
- * Calculates change frequency
- */
-function getChangeFreq(url) {
-  if (url === "/" || url === "/converter" || url === "/calendar") return "daily";
-  if (url.startsWith("/docs/nodejs") || url.startsWith("/docs/python") || url.startsWith("/docs/php")) {
-    return "weekly";
-  }
-  return "weekly";
-}
-
 console.log("🔍 Scanning documentation files for SEO & AI indexing...");
 
 const mdxFiles = getMdxFiles(CONTENT_DOCS_DIR);
@@ -124,7 +81,6 @@ const docPages = [];
 
 for (const file of mdxFiles) {
   const content = fs.readFileSync(file.fullPath, "utf-8");
-  const stats = fs.statSync(file.fullPath);
   const frontmatter = parseFrontmatter(content);
   const url = fileToUrl(file.relativePath);
 
@@ -150,7 +106,7 @@ for (const file of mdxFiles) {
     url,
     title,
     description,
-    lastmod: stats.mtime.toISOString().split("T")[0],
+    lastmod: lastCommitDate([path.relative(ROOT_DIR, file.fullPath)]),
     fullPath: file.fullPath,
     content,
   });
@@ -165,8 +121,6 @@ const sortedDocPages = Array.from(uniqueDocMap.values()).sort((a, b) =>
   a.url.localeCompare(b.url)
 );
 
-const today = new Date().toISOString().split("T")[0];
-
 // All pages including static routes
 const allPages = [
   {
@@ -174,35 +128,27 @@ const allPages = [
     title: "Nepali Date - Bikram Sambat Library & Converter (BS to AD)",
     description:
       "Universal Bikram Sambat (BS) date engine for NodeJS, Python, and PHP. Convert between BS and AD, manipulate dates, and compute fiscal years.",
-    lastmod: today,
-    priority: "1.0",
-    changefreq: "daily",
+    lastmod: lastCommitDate(["app/(home)/page.tsx", "components/home"]),
   },
   {
     url: "/converter",
     title: "Nepali Date Converter - BS to AD & AD to BS Converter Online",
     description:
       "Instant bidirectional Bikram Sambat (BS) to Gregorian (AD) date converter, age calculator, date difference, and Nepal fiscal quarters inspector.",
-    lastmod: today,
-    priority: "1.0",
-    changefreq: "daily",
+    lastmod: lastCommitDate(["app/(home)/converter", "components/converter"]),
   },
   {
     url: "/calendar",
     title: "Nepali Calendar (Bikram Sambat Patro) | Online BS & AD Calendar",
     description:
       "Free interactive online Nepali Calendar (Bikram Sambat / BS Patro). Clean monthly grid with dual Nepali and English dates, red Saturday & Sunday weekend highlights, and today date indicator.",
-    lastmod: today,
-    priority: "1.0",
-    changefreq: "daily",
+    lastmod: lastCommitDate(["app/(home)/calendar", "components/calendar"]),
   },
   ...sortedDocPages.map((p) => ({
     url: p.url,
     title: p.title,
     description: p.description,
     lastmod: p.lastmod,
-    priority: getPriority(p.url),
-    changefreq: getChangeFreq(p.url),
   })),
 ];
 
@@ -215,15 +161,12 @@ fs.mkdirSync(path.join(PUBLIC_DIR, ".well-known"), { recursive: true });
 // 1. Generate sitemap.xml
 console.log("🗺️  Generating public/sitemap.xml...");
 const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${allPages
   .map(
     (page) => `  <url>
-    <loc>${SITE_URL}${page.url}</loc>
-    <lastmod>${page.lastmod}</lastmod>
-    <changefreq>${page.changefreq}</changefreq>
-    <priority>${page.priority}</priority>
+    <loc>${SITE_URL}${page.url}</loc>${page.lastmod ? `
+    <lastmod>${page.lastmod}</lastmod>` : ""}
   </url>`
   )
   .join("\n")}
@@ -318,7 +261,7 @@ const llmsTxt = `# Nepali Date Library
 - Website: ${SITE_URL}
 - Date Converter Suite: ${SITE_URL}/converter
 - Nepali Calendar (Patro): ${SITE_URL}/calendar
-- Full Documentation: ${SITE_URL}/docs
+- Full Documentation: ${SITE_URL}/docs/overview
 - Complete AI Reference: ${SITE_URL}/llms-full.txt
 - GitHub Organization: https://github.com/SandipGhimire/Nepali-Date
 
@@ -346,61 +289,17 @@ const llmsTxt = `# Nepali Date Library
 
 ### NodeJS / TypeScript
 \`\`\`typescript
-import { NepaliDate } from "nepali-date-library";
-
-// Current Nepali date
-const today = new NepaliDate();
-console.log(today.format("YYYY-MM-DD")); // e.g. 2081-06-29
-
-// Convert AD to BS
-const bs = NepaliDate.fromAD(new Date("2024-10-15"));
-console.log(bs.format("DD MMMM YYYY")); // 29 Ashwin 2081
-
-// Date manipulation
-bs.addDays(30);
-
-// Nepal Fiscal Year
-console.log(bs.getFiscalYear()); // 2081/82
+${TOUR_SAMPLES.ts}
 \`\`\`
 
 ### Python
 \`\`\`python
-from nepali_date_library import NepaliDate
-from datetime import date
-
-# Current Nepali date
-today = NepaliDate()
-print(today.format("YYYY-MM-DD"))
-
-# Convert AD to BS
-bs = NepaliDate.from_ad(date(2024, 10, 15))
-print(bs.format("DD MMMM YYYY"))
-
-# Date manipulation
-bs.add_days(30)
-
-# Nepal Fiscal Year
-print(bs.get_fiscal_year()) # 2081/82
+${TOUR_SAMPLES.python}
 \`\`\`
 
 ### PHP
 \`\`\`php
-use NepaliDateLibrary\\NepaliDate;
-use DateTime;
-
-// Current Nepali date
-$today = new NepaliDate();
-echo $today->format("YYYY-MM-DD");
-
-// Convert AD to BS
-$bs = NepaliDate::fromAD(new DateTime("2024-10-15"));
-echo $bs->format("DD MMMM YYYY");
-
-// Date manipulation
-$bs->addDays(30);
-
-// Nepal Fiscal Year
-echo $bs->getFiscalYear(); // 2081/82
+${TOUR_SAMPLES.php}
 \`\`\`
 
 ## Key Documentation Sections
@@ -613,342 +512,37 @@ fs.writeFileSync(
   "utf-8"
 );
 
-// 6. Generate Machine-Readable Agent Readiness Artifacts
-console.log("🤖 Generating Agent Readiness & Autonomous AI protocol files...");
+// 6. Generate discovery files for agents. List only things that exist: tests/site.test.mjs follows every link.
+console.log("🤖 Generating agent discovery files...");
 
 const wellKnownDir = path.join(PUBLIC_DIR, ".well-known");
-const mcpDir = path.join(wellKnownDir, "mcp");
-const skillsDir = path.join(wellKnownDir, "skills");
-const agentSkillsDir = path.join(wellKnownDir, "agent-skills");
+const writeJson = (name, data) =>
+  fs.writeFileSync(path.join(wellKnownDir, name), JSON.stringify(data, null, 2), "utf-8");
 
-[wellKnownDir, mcpDir, skillsDir, agentSkillsDir].forEach((dir) => {
-  if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
-});
-
-// RFC 9727 API Catalog
-const apiCatalog = {
+// RFC 9727 API catalog. The search endpoint is the only HTTP API on this site.
+writeJson("api-catalog", {
   linkset: [
     {
-      anchor: `${SITE_URL}/api`,
-      item: { href: SITE_URL },
-      "service-desc": {
-        href: `${SITE_URL}/.well-known/mcp/server-card.json`,
-        type: "application/json",
-      },
-      "service-doc": {
-        href: `${SITE_URL}/docs/overview`,
-        type: "text/html",
-      },
-    },
-    {
-      anchor: `${SITE_URL}/converter`,
-      item: { href: `${SITE_URL}/converter` },
-      "service-desc": {
-        href: `${SITE_URL}/.well-known/skills/index.json`,
-        type: "application/json",
-      },
-      "service-doc": {
-        href: `${SITE_URL}/docs/api-reference/conversion-utilities`,
-        type: "text/html",
-      },
-    },
-    {
-      anchor: `${SITE_URL}/calendar`,
-      item: { href: `${SITE_URL}/calendar` },
-      "service-desc": {
-        href: `${SITE_URL}/.well-known/mcp.json`,
-        type: "application/json",
-      },
-      "service-doc": {
-        href: `${SITE_URL}/docs/reference/nepali-calendar-system`,
-        type: "text/html",
-      },
+      anchor: `${SITE_URL}/api/search`,
+      "service-doc": [{ href: `${SITE_URL}/auth.md`, type: "text/markdown" }],
     },
   ],
-};
-fs.writeFileSync(
-  path.join(wellKnownDir, "api-catalog"),
-  JSON.stringify(apiCatalog, null, 2),
-  "utf-8"
-);
+});
 
-// MCP Server Card (SEP-2127)
-const mcpServerCard = {
-  $schema: "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
-  name: "date.nepali-pkg/nepali-date-mcp",
-  version: "1.1.16",
-  title: "Nepali Date Library & Calendar MCP Server",
-  description:
-    "Autonomous MCP server providing Bikram Sambat (BS) to Gregorian (AD) date conversions, Nepali calendar queries, fiscal year quarter lookups, and Devanagari date formatting.",
-  websiteUrl: SITE_URL,
-  repository: {
-    url: "https://github.com/SandipGhimire/NepaliDate",
-  },
-  transport: {
-    type: "streamable-http",
-    endpoint: `${SITE_URL}/api/mcp`,
-  },
-  protocolVersion: "2025-11-25",
-  capabilities: {
-    resources: {},
-    tools: {},
-  },
-  _meta: {
-    publisher: {
-      name: "Sandip Ghimire",
-      supportUrl: "https://github.com/SandipGhimire/NepaliDate/issues",
-    },
-  },
-};
-fs.writeFileSync(
-  path.join(mcpDir, "server-card.json"),
-  JSON.stringify(mcpServerCard, null, 2),
-  "utf-8"
-);
-fs.writeFileSync(
-  path.join(wellKnownDir, "mcp.json"),
-  JSON.stringify(mcpServerCard, null, 2),
-  "utf-8"
-);
+const authMd = `# Access for agents
 
-// A2A Agent Card
-const agentCard = {
-  $schema: "https://agent2agent.info/schemas/v1/agent-card.json",
-  name: "NepaliDateAgent",
-  version: "1.1.16",
-  displayName: "Nepali Date & Patro AI Agent",
-  description:
-    "Specialized agent for Bikram Sambat date calculations, Gregorian-Bikram Sambat bidirectional conversions, Nepali calendar queries, and Nepali government fiscal accounting.",
-  homepage: SITE_URL,
-  provider: {
-    name: "Sandip Ghimire",
-    url: "https://github.com/SandipGhimire",
-  },
-  capabilities: {
-    conversational: true,
-    tools: true,
-    skills: [
-      "bs-to-ad-converter",
-      "ad-to-bs-converter",
-      "nepali-calendar-lookup",
-      "fiscal-year-calculator",
-    ],
-  },
-  protocols: ["a2a", "mcp"],
-  authentication: {
-    type: "none",
-  },
-  endpoints: {
-    catalog: `${SITE_URL}/.well-known/api-catalog`,
-    skills: `${SITE_URL}/.well-known/skills/index.json`,
-    mcp: `${SITE_URL}/.well-known/mcp/server-card.json`,
-    llms: `${SITE_URL}/llms.txt`,
-  },
-};
-fs.writeFileSync(
-  path.join(wellKnownDir, "agent-card.json"),
-  JSON.stringify(agentCard, null, 2),
-  "utf-8"
-);
-fs.writeFileSync(
-  path.join(wellKnownDir, "agent.json"),
-  JSON.stringify(agentCard, null, 2),
-  "utf-8"
-);
+Everything on this site is public and read-only. No account, API key or token is needed.
 
-// Agent Skills Index
-const skillsIndex = {
-  version: "1.0.0",
-  name: "nepali-date-skills",
-  description:
-    "Standard agent skills for Bikram Sambat calendar, date conversions, and fiscal accounting.",
-  skills: [
-    {
-      id: "bs-to-ad",
-      name: "Convert BS Date to AD Date",
-      description:
-        "Converts a Bikram Sambat (Nepali) date string (YYYY-MM-DD) into Gregorian (AD) equivalent.",
-      parameters: {
-        bsDate: {
-          type: "string",
-          description:
-            "Nepali date in YYYY-MM-DD format (1976-01-01 to 2100-12-31)",
-        },
-      },
-      documentation: `${SITE_URL}/docs/api-reference/conversion-utilities`,
-    },
-    {
-      id: "ad-to-bs",
-      name: "Convert AD Date to BS Date",
-      description:
-        "Converts a Gregorian (English/AD) date string into Bikram Sambat (BS) equivalent.",
-      parameters: {
-        adDate: {
-          type: "string",
-          description: "Gregorian date in YYYY-MM-DD format",
-        },
-      },
-      documentation: `${SITE_URL}/docs/api-reference/conversion-utilities`,
-    },
-    {
-      id: "nepali-calendar-days",
-      name: "Get Monthly Nepali Calendar Grid",
-      description:
-        "Returns 42-day calendar matrix for any Bikram Sambat year and month with Saturday and Sunday detection.",
-      parameters: {
-        year: { type: "number", description: "BS year (1976 - 2100)" },
-        month: {
-          type: "number",
-          description: "0-indexed BS month (0=Baisakh ... 11=Chaitra)",
-        },
-      },
-      documentation: `${SITE_URL}/calendar`,
-    },
-    {
-      id: "nepali-fiscal-year",
-      name: "Nepali Government Fiscal Year Calculator",
-      description:
-        "Calculates Nepali government fiscal year and current quarter (Q1 Shrawan-Ashoj, Q2 Kartik-Poush, Q3 Magh-Chaitra, Q4 Baisakh-Ashadh).",
-      documentation: `${SITE_URL}/docs/guides/fiscal-year-accounting`,
-    },
-  ],
-};
-fs.writeFileSync(
-  path.join(skillsDir, "index.json"),
-  JSON.stringify(skillsIndex, null, 2),
-  "utf-8"
-);
-fs.writeFileSync(
-  path.join(agentSkillsDir, "index.json"),
-  JSON.stringify(skillsIndex, null, 2),
-  "utf-8"
-);
+- Documentation index: \`${SITE_URL}/llms.txt\`
+- Full documentation as text: \`${SITE_URL}/llms-full.txt\`
+- Documentation search (JSON): \`${SITE_URL}/api/search?query=fiscal\`
+- Any page as Markdown: request it with the header \`Accept: text/markdown\`
 
-// Agent Auth Spec (Markdown & Machine-Readable)
-const authMd = `# Agent Authentication & Access Specification
-
-## Overview
-Nepali Date Library provides zero-friction, public, and open access for all autonomous AI agents, LLM assistants, search crawlers, and automated workflows.
-
-## Authentication Model
-- **Auth Type**: None (Public Open Access)
-- **API Keys**: Not required
-- **Bearer Tokens**: Not required
-- **OAuth Credentials**: Not required
-- **Rate Limits**: 60 requests/minute per IP (sufficient for real-time agent queries)
-- **License**: MIT Open Source
-
-## Machine-Readable Endpoints
-- Search Index: \`${SITE_URL}/api/search\`
-- LLM Knowledge Base: \`${SITE_URL}/llms.txt\`
-- Full AI Documentation: \`${SITE_URL}/llms-full.txt\`
-- MCP Server Card: \`${SITE_URL}/.well-known/mcp/server-card.json\`
-- Agent Skills Index: \`${SITE_URL}/.well-known/skills/index.json\`
-- A2A Agent Card: \`${SITE_URL}/.well-known/agent-card.json\`
-- API Catalog: \`${SITE_URL}/.well-known/api-catalog\`
+There is no hosted date conversion API or MCP server. To convert dates, use the library for
+Node.js, Python or PHP: ${SITE_URL}/docs/installation
 `;
 fs.writeFileSync(path.join(wellKnownDir, "auth.md"), authMd, "utf-8");
 fs.writeFileSync(path.join(PUBLIC_DIR, "auth.md"), authMd, "utf-8");
-
-// OAuth / OIDC Public Endpoints
-const oauthMetadata = {
-  issuer: SITE_URL,
-  authorization_endpoint: SITE_URL,
-  token_endpoint: SITE_URL,
-  response_types_supported: ["none"],
-  grant_types_supported: ["none"],
-  service_documentation: `${SITE_URL}/docs`,
-  ui_locales_supported: ["en", "ne"],
-  claims_supported: [],
-  notes:
-    "All Nepali Date Library resources are publicly accessible with no authentication required.",
-};
-fs.writeFileSync(
-  path.join(wellKnownDir, "oauth-authorization-server"),
-  JSON.stringify(oauthMetadata, null, 2),
-  "utf-8"
-);
-fs.writeFileSync(
-  path.join(wellKnownDir, "openid-configuration"),
-  JSON.stringify(oauthMetadata, null, 2),
-  "utf-8"
-);
-
-// OAuth Protected Resource (RFC 9728)
-const oauthProtectedResource = {
-  resource: SITE_URL,
-  authorization_servers: [],
-  scopes_supported: ["public:read"],
-  bearer_methods_supported: ["header"],
-  resource_documentation: `${SITE_URL}/docs/overview`,
-};
-fs.writeFileSync(
-  path.join(wellKnownDir, "oauth-protected-resource"),
-  JSON.stringify(oauthProtectedResource, null, 2),
-  "utf-8"
-);
-
-// Web Bot Auth (HTTP Message Signatures Directory)
-const botAuth = {
-  version: "1.0",
-  policy: "permissive",
-  description:
-    "Nepali Date Library welcomes all authenticated and autonomous AI web agents conforming to IETF HTTP message signatures.",
-  keys: [],
-};
-fs.writeFileSync(
-  path.join(wellKnownDir, "http-message-signatures-directory"),
-  JSON.stringify(botAuth, null, 2),
-  "utf-8"
-);
-
-// Agent Resource Descriptor (ARD)
-const ard = {
-  version: "1.0",
-  id: "nepali-date-library",
-  title: "Nepali Date Library & Calendar",
-  description:
-    "Universal multi-language ecosystem for Bikram Sambat Nepali dates.",
-  access: "open",
-  endpoints: {
-    site: SITE_URL,
-    docs: `${SITE_URL}/docs`,
-    converter: `${SITE_URL}/converter`,
-    calendar: `${SITE_URL}/calendar`,
-    search: `${SITE_URL}/api/search`,
-    llms: `${SITE_URL}/llms.txt`,
-  },
-};
-fs.writeFileSync(
-  path.join(wellKnownDir, "ard.json"),
-  JSON.stringify(ard, null, 2),
-  "utf-8"
-);
-
-// WebMCP
-const webmcp = {
-  version: "1.0",
-  name: "NepaliDateWebMCP",
-  description:
-    "Browser-accessible Model Context Protocol endpoints for client-side agents.",
-  capabilities: {
-    tools: [
-      {
-        name: "convertDate",
-        description: "Convert date between BS and AD",
-      },
-      {
-        name: "getCalendar",
-        description: "Get Bikram Sambat monthly calendar",
-      },
-    ],
-  },
-};
-fs.writeFileSync(
-  path.join(wellKnownDir, "webmcp.json"),
-  JSON.stringify(webmcp, null, 2),
-  "utf-8"
-);
 
 console.log("✅ All dynamic SEO & AI indexing files generated successfully!");
 

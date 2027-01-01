@@ -11,7 +11,7 @@ const config = {
       {
         source: "/docs",
         destination: "/docs/origination",
-        permanent: false,
+        permanent: true,
       },
     ];
   },
@@ -23,7 +23,7 @@ const config = {
           {
             key: "Link",
             value:
-              '</llms.txt>; rel="help", </llms-full.txt>; rel="alternate"; type="text/plain", </.well-known/api-catalog>; rel="service-desc"',
+              '</llms.txt>; rel="help", </llms-full.txt>; rel="alternate"; type="text/plain", </.well-known/api-catalog>; rel="api-catalog"',
           },
           {
             key: "Content-Signal",

@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import fs from "fs";
 import path from "path";
+import { conversionSamples } from "@/lib/code-samples.mjs";
+
+const samples = conversionSamples("2081-06-29", "2024-10-15");
 
 export async function GET(request: NextRequest) {
   const searchParams = request.nextUrl.searchParams;
@@ -27,35 +30,23 @@ Accurate, bidirectional date conversion utility for Nepali Bikram Sambat (BS) an
 - **BS to AD Conversion**: Convert any Bikram Sambat date (1976-01-01 BS to 2100-12-31 BS) to standard ISO Gregorian date.
 - **AD to BS Conversion**: Convert any English calendar date into Bikram Sambat Nepali date.
 - **Leap Year & Variable Month Support**: Exact mapping for dynamic Bikram Sambat month lengths (29 to 32 days).
-- **Multi-Language Libraries**: Available for NodeJS (\`npm i nepali-date-library\`), Python (\`pip install nepali-date-library\`), and PHP (\`composer require sandip/nepali-date-library\`).
+- **Multi-Language Libraries**: Available for NodeJS (\`npm i nepali-date-library\`), Python (\`pip install nepali-date-library\`), and PHP (\`composer require sghimire/nepali-date-library\`).
 
 ## Quick Code Examples
 
 ### NodeJS / TypeScript
 \`\`\`ts
-import { NepaliDate, BStoAD, ADtoBS } from "nepali-date-library";
-
-// Convert BS to AD
-const englishDate = BStoAD("2081-07-05"); // "2024-10-21"
-
-// Convert AD to BS
-const nepaliDate = ADtoBS("2024-10-21"); // "2081-07-05"
+${samples.ts}
 \`\`\`
 
 ### Python
 \`\`\`python
-from nepali_date import NepaliDate
-
-d = NepaliDate(2081, 7, 5)
-print(d.to_english_date()) # 2024-10-21
+${samples.python}
 \`\`\`
 
 ### PHP
 \`\`\`php
-use Sandip\\NepaliDate\\NepaliDate;
-
-$d = new NepaliDate(2081, 7, 5);
-echo $d->toEnglishDate(); // 2024-10-21
+${samples.php}
 \`\`\`
 `;
     } else if (reqPath === "/calendar") {

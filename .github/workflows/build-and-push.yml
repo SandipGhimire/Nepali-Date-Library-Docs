@@ -63,6 +63,20 @@ jobs:
           NODE_ENV: production
           NEXT_PUBLIC_SITE_URL: "https://nepali-pkg.date"
           NEXT_PUBLIC_ADSENSE_CLIENT_ID: ${{ inputs.adsense_client_id || secrets.NEXT_PUBLIC_ADSENSE_CLIENT_ID || vars.NEXT_PUBLIC_ADSENSE_CLIENT_ID || 'ca-pub-8151465607564713' }}
+          NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION: ${{ vars.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }}
+          NEXT_PUBLIC_BING_SITE_VERIFICATION: ${{ vars.NEXT_PUBLIC_BING_SITE_VERIFICATION }}
+          NEXT_PUBLIC_UMAMI_SRC: ${{ vars.NEXT_PUBLIC_UMAMI_SRC }}
+          NEXT_PUBLIC_UMAMI_WEBSITE_ID: ${{ vars.NEXT_PUBLIC_UMAMI_WEBSITE_ID }}
+
+      - name: Fetch the Python and PHP libraries for the code sample tests
+        run: |
+          # Outside the workspace, so the release commit does not pick them up
+          git clone --quiet --depth 1 https://github.com/SandipGhimire/Nepali-Date-Library-Python.git ../Python
+          git clone --quiet --depth 1 https://github.com/SandipGhimire/Nepali-Date-Library-PHP.git ../PHP
+          composer install --no-dev --no-interaction --quiet --working-dir=../PHP
+
+      - name: Test the production build
+        run: pnpm test
 
       - name: Prepare branch and push compiled build
         run: |

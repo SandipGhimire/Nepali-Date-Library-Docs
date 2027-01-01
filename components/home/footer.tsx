@@ -10,8 +10,8 @@ export function Footer({ className }: { className?: string }) {
           {/* Brand Column */}
           <div className="lg:col-span-2 space-y-4">
             <div className="flex items-center gap-3 select-none">
-              <img src="/Logo/Dark/Logo.svg" alt="Nepali Date Logo" className="h-10 w-auto sm:h-12 dark:hidden drop-shadow-xs" />
-              <img src="/Logo/Light/Logo.svg" alt="Nepali Date Logo" className="h-10 w-auto sm:h-12 hidden dark:block drop-shadow-xs" />
+              <img src="/Logo/Dark/Logo.svg" width={1192} height={1274} alt="Nepali Date Logo" className="h-10 w-auto sm:h-12 dark:hidden drop-shadow-xs" />
+              <img src="/Logo/Light/Logo.svg" width={1192} height={1274} alt="Nepali Date Logo" className="h-10 w-auto sm:h-12 hidden dark:block drop-shadow-xs" />
               <div className="flex flex-col text-left justify-center">
                 <span className="text-xl font-bold tracking-tight text-fd-foreground">Nepali Date</span>
                 <span className="text-xs text-fd-muted-foreground font-medium tracking-normal mt-0.5">
@@ -27,9 +27,9 @@ export function Footer({ className }: { className?: string }) {
 
           {/* Column 1: Ecosystem */}
           <div>
-            <h4 className="text-xs font-mono font-semibold uppercase tracking-wider text-fd-foreground">
+            <h2 className="text-xs font-mono font-semibold uppercase tracking-wider text-fd-foreground">
               Implementations
-            </h4>
+            </h2>
             <ul className="mt-4 space-y-2.5 text-xs text-fd-muted-foreground">
               <li>
                 <Link href="/docs/nodejs" className="hover:text-fd-foreground transition-colors">
@@ -56,9 +56,9 @@ export function Footer({ className }: { className?: string }) {
 
           {/* Column 2: Tools & Features */}
           <div>
-            <h4 className="text-xs font-mono font-semibold uppercase tracking-wider text-fd-foreground">
+            <h2 className="text-xs font-mono font-semibold uppercase tracking-wider text-fd-foreground">
               Tools & Features
-            </h4>
+            </h2>
             <ul className="mt-4 space-y-2.5 text-xs text-fd-muted-foreground">
               <li>
                 <Link href="/converter" className="hover:text-fd-foreground text-fd-primary font-medium transition-colors">

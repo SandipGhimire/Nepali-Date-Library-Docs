@@ -1,21 +1,11 @@
-# Agent Authentication & Access Specification
+# Access for agents
 
-## Overview
-Nepali Date Library provides zero-friction, public, and open access for all autonomous AI agents, LLM assistants, search crawlers, and automated workflows.
+Everything on this site is public and read-only. No account, API key or token is needed.
 
-## Authentication Model
-- **Auth Type**: None (Public Open Access)
-- **API Keys**: Not required
-- **Bearer Tokens**: Not required
-- **OAuth Credentials**: Not required
-- **Rate Limits**: 60 requests/minute per IP (sufficient for real-time agent queries)
-- **License**: MIT Open Source
+- Documentation index: `https://nepali-pkg.date/llms.txt`
+- Full documentation as text: `https://nepali-pkg.date/llms-full.txt`
+- Documentation search (JSON): `https://nepali-pkg.date/api/search?query=fiscal`
+- Any page as Markdown: request it with the header `Accept: text/markdown`
 
-## Machine-Readable Endpoints
-- Search Index: `https://nepali-pkg.date/api/search`
-- LLM Knowledge Base: `https://nepali-pkg.date/llms.txt`
-- Full AI Documentation: `https://nepali-pkg.date/llms-full.txt`
-- MCP Server Card: `https://nepali-pkg.date/.well-known/mcp/server-card.json`
-- Agent Skills Index: `https://nepali-pkg.date/.well-known/skills/index.json`
-- A2A Agent Card: `https://nepali-pkg.date/.well-known/agent-card.json`
-- API Catalog: `https://nepali-pkg.date/.well-known/api-catalog`
+There is no hosted date conversion API or MCP server. To convert dates, use the library for
+Node.js, Python or PHP: https://nepali-pkg.date/docs/installation

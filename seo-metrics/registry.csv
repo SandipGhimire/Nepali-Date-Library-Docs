@@ -1,0 +1,14 @@
+date,registry,metric,value
+2027-01-01,npm,downloads last week,1061
+2027-01-01,pypi,downloads last month,74
+2027-01-01,packagist,downloads total,53
+2027-01-01,npm,position: nepali date,2
+2027-01-01,packagist,position: nepali date,17
+2027-01-01,npm,position: nepali date converter,21
+2027-01-01,packagist,position: nepali date converter,11
+2027-01-01,npm,position: bikram sambat,
+2027-01-01,packagist,position: bikram sambat,11
+2027-01-01,npm,position: nepali calendar,
+2027-01-01,packagist,position: nepali calendar,9
+2027-01-01,npm,position: nepali datepicker,
+2027-01-01,packagist,position: nepali datepicker,

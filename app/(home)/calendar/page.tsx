@@ -3,9 +3,13 @@ import { Footer } from "@/components/home/footer";
 import { CalendarView } from "@/components/calendar/calendar-view";
 import { AdSenseBanner } from "@/components/ads/adsense-banner";
 import type { Metadata } from "next";
+import { connection } from "next/server";
+import { FAQ } from "@/components/home/faq";
+import { getNepalToday } from "@/lib/nepal-date";
 import {
   SITE_URL,
   SITE_NAME,
+  getOgImage,
   getCalendarWebAppSchema,
   getFAQSchema,
 } from "@/lib/seo";
@@ -16,24 +20,6 @@ export const metadata: Metadata = {
   },
   description:
     "Free interactive online Nepali Calendar (Bikram Sambat / BS Patro). Clean monthly grid with dual Nepali and English dates, red Saturday & Sunday weekend highlights, and today date indicator.",
-  keywords: [
-    "nepali calendar",
-    "nepali calendar online",
-    "nepali patro",
-    "bikram sambat calendar",
-    "bs calendar",
-    "nepali date calendar",
-    "today nepali calendar",
-    "aajako nepali date",
-    "nepali calendar with english dates",
-    "nepali patro online",
-    "bikram sambat patro",
-    "nepali calendar 2081",
-    "nepali calendar 2082",
-    "nepali calendar 2083",
-    "nepali calendar 2084",
-    "nepali calendar saturday holiday",
-  ],
   alternates: {
     canonical: `${SITE_URL}/calendar`,
   },
@@ -44,21 +30,14 @@ export const metadata: Metadata = {
       "Interactive Bikram Sambat (BS) monthly calendar grid. Features dual Nepali & English dates, red weekend highlights for Saturday and Sunday, and instant date details.",
     url: `${SITE_URL}/calendar`,
     siteName: SITE_NAME,
-    images: [
-      {
-        url: `${SITE_URL}/Logo/Dark/Logo.png`,
-        width: 1200,
-        height: 630,
-        alt: "Nepali Calendar - Bikram Sambat Patro Suite",
-      },
-    ],
+    images: [getOgImage("/calendar", "Nepali Calendar")],
   },
   twitter: {
     card: "summary_large_image",
     title: "Nepali Calendar (Bikram Sambat Patro) | Online BS & AD Calendar",
     description:
       "Clean interactive Bikram Sambat (BS) monthly calendar with dual Nepali and English dates, red weekend highlights, and fiscal year details.",
-    images: [`${SITE_URL}/Logo/Dark/Logo.png`],
+    images: [getOgImage("/calendar", "Nepali Calendar")],
   },
 };
 
@@ -90,7 +69,10 @@ const calendarFAQs = [
   },
 ];
 
-export default function CalendarPage() {
+export default async function CalendarPage() {
+  // Render per request: a prerendered page would keep showing the build date as today.
+  await connection();
+  const today = getNepalToday();
   const webAppSchema = getCalendarWebAppSchema();
   const faqSchema = getFAQSchema(calendarFAQs);
 
@@ -110,7 +92,7 @@ export default function CalendarPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
 
-      <main className="flex flex-1 flex-col w-full">
+      <div className="flex flex-1 flex-col w-full">
         {/* Top Header Banner with Woven Background Pattern */}
         <section className="relative isolate overflow-hidden border-b border-fd-border/70 text-center">
           <WovenBackground className="h-full" />
@@ -138,11 +120,13 @@ export default function CalendarPage() {
         {/* Content Section: Plain Default Background with Calendar Grid */}
         <section className="relative w-full flex-1 bg-fd-background px-4 sm:px-6 py-8 sm:py-12 md:py-16">
           <div className="mx-auto w-full max-w-5xl">
-            <CalendarView />
+            <CalendarView today={today} />
             <AdSenseBanner className="mt-12" />
           </div>
         </section>
-      </main>
+
+        <FAQ items={calendarFAQs} />
+      </div>
 
       {/* Shared Footer */}
       <Footer />

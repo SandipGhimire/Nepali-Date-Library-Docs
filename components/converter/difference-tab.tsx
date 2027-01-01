@@ -144,7 +144,7 @@ export function DifferenceTab() {
               <span className="flex size-7 items-center justify-center rounded-lg bg-fd-primary/10 text-fd-primary font-bold text-xs">
                 1
               </span>
-              <h3 className="text-sm font-bold text-fd-foreground">Start Date (Date 1)</h3>
+              <h2 className="text-sm font-bold text-fd-foreground">Start Date (Date 1)</h2>
             </div>
             <button
               type="button"
@@ -189,10 +189,10 @@ export function DifferenceTab() {
         <div className="rounded-2xl sm:rounded-3xl border border-fd-border/80 bg-fd-card p-5 sm:p-6 shadow-xs">
           <div className="flex items-center justify-between pb-3.5 border-b border-fd-border/60">
             <div className="flex items-center gap-2">
-              <span className="flex size-7 items-center justify-center rounded-lg bg-[#E1804B]/15 text-[#E1804B] font-bold text-xs">
+              <span className="flex size-7 items-center justify-center rounded-lg bg-[#E1804B]/15 text-fd-primary font-bold text-xs">
                 2
               </span>
-              <h3 className="text-sm font-bold text-fd-foreground">End Date (Date 2)</h3>
+              <h2 className="text-sm font-bold text-fd-foreground">End Date (Date 2)</h2>
             </div>
             <button
               type="button"

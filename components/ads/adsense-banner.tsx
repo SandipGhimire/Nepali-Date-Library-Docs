@@ -53,7 +53,7 @@ export function AdSenseBanner({
       {/* Tiny clean sponsor label */}
       <div className="mb-1.5 flex items-center justify-center gap-2 select-none pointer-events-none">
         <span className="h-px flex-1 max-w-[20px] bg-fd-border/60" />
-        <span className="text-[9px] font-mono uppercase tracking-widest text-fd-muted-foreground/60">
+        <span className="text-[9px] font-mono uppercase tracking-widest text-fd-muted-foreground">
           Advertisement
         </span>
         <span className="h-px flex-1 max-w-[20px] bg-fd-border/60" />

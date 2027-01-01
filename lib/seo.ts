@@ -1,96 +1,21 @@
+import npmPackage from "nepali-date-library/package.json" with { type: "json" };
+
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || "https://nepali-pkg.date";
 
 export const SITE_NAME = "Nepali Date Library";
 
-export const DEFAULT_TITLE =
-  "Nepali Date | Nepali Package Date - Bikram Sambat Library & Converter (BS to AD)";
+export const DEFAULT_TITLE = "Nepali Date Library & Converter - BS to AD, AD to BS";
 
 export const DEFAULT_DESCRIPTION =
-  "Nepali Date (Nepali Package Date / nepali-pkg.date) is a universal multi-language library and online converter for Bikram Sambat (BS) dates. Bidirectional BS to AD / AD to BS conversion, extensible custom calendar maps, fiscal year quarters, and Devanagari formatting across NodeJS, Python, and PHP.";
+  "Convert Nepali dates (Bikram Sambat) to English and back, online or in code. Free library for Node.js, Python and PHP with fiscal year support.";
 
-export const SEO_KEYWORDS = [
-  // Brand & Core Search Terms
-  "nepali date",
-  "nepali package date",
-  "nepali pkg date",
-  "nepali-pkg.date",
-  "nepali date package",
-  "nepali date pkg",
-  // Primary Converter & Calendar Keywords
-  "date converter",
-  "nepali date converter",
-  "bikram sambat date converter",
-  "bikram sambat converter",
-  "bs to ad converter",
-  "ad to bs converter",
-  "nepali date to english date converter",
-  "english date to nepali date converter",
-  "convert nepali date to english",
-  "convert english date to nepali",
-  "nepali date converter online",
-  "free nepali date converter",
-  "nepali calendar converter",
-  "bs date converter",
-  "ad date converter",
-  "nepali miti converter",
-  "bs to ad",
-  "ad to bs",
-  "bs date",
-  "ad date",
+export const OG_SIZE = { width: 1200, height: 630 };
 
-  // Calendar & Patro Terms
-  "nepali date",
-  "nepali calendar",
-  "bikram sambat",
-  "bikram sambat calendar",
-  "bs calendar",
-  "nepali patro",
-  "nepali patro online",
-  "nepali miti",
-  "today nepali date",
-  "aajako nepali date",
-  "aajako miti",
-  "nepali date today",
-  "nepali date picker",
-  "bikram sambat to gregorian converter",
-  "gregorian to bikram sambat converter",
-  "bikram sambat calendar 1976 to 2100",
-
-  // Multi-Language Library Keywords
-  "nepali date library",
-  "nepalidate",
-  "nepali date npm",
-  "nepali-date-library",
-  "nepali date nodejs",
-  "nepali date typescript",
-  "nepali date javascript",
-  "nepali date python",
-  "nepali-date-library python",
-  "nepali date pip",
-  "nepali date pypi",
-  "nepali date php",
-  "nepali date composer",
-  "sghimire nepali date library",
-  "nepali date laravel",
-  "nepali calendar api",
-  "nepali date api",
-
-  // Capabilities, Arithmetic & Fiscal Year
-  "nepali fiscal year calculator",
-  "nepal government fiscal year",
-  "nepali fiscal year quarter",
-  "aarthik barsha",
-  "shrawan to ashadh fiscal year",
-  "nepali date arithmetic",
-  "add days to nepali date",
-  "nepali date difference calculator",
-  "nepali age calculator",
-  "bikram sambat leap year",
-  "devanagari date format",
-  "nepali date validation",
-  "nepali time and date",
-];
+/** Social image for a page path: "/", "/converter" or "/docs/...". Drawn by app/og/[...slug]/route.tsx. */
+export function getOgImage(path: string, alt: string) {
+  return { url: `${SITE_URL}/og${path === "/" ? "/home" : path}.png`, ...OG_SIZE, alt };
+}
 
 export const AUTHOR_INFO = {
   name: "Sandip Ghimire",
@@ -99,7 +24,7 @@ export const AUTHOR_INFO = {
 };
 
 /**
- * Generates JSON-LD schema for WebSite with search action
+ * Generates JSON-LD schema for WebSite
  */
 export function getWebSiteSchema() {
   return {
@@ -109,12 +34,7 @@ export function getWebSiteSchema() {
     alternateName: ["Nepali Date", "Nepali Package Date", "nepali-pkg.date"],
     url: SITE_URL,
     description: DEFAULT_DESCRIPTION,
-    inLanguage: ["en", "ne"],
-    potentialAction: {
-      "@type": "SearchAction",
-      target: `${SITE_URL}/docs?search={search_term_string}`,
-      "query-input": "required name=search_term_string",
-    },
+    inLanguage: "en",
     publisher: {
       "@type": "Person",
       name: AUTHOR_INFO.name,
@@ -141,7 +61,7 @@ export function getSoftwareApplicationSchema() {
     },
     description: DEFAULT_DESCRIPTION,
     url: SITE_URL,
-    softwareVersion: "1.1.16",
+    softwareVersion: npmPackage.version,
     license: "https://opensource.org/licenses/MIT",
     author: {
       "@type": "Person",
